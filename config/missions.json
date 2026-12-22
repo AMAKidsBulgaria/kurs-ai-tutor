@@ -1,0 +1,6554 @@
+{
+ "bunny": {
+  "still": "assets/img/obs/missions/bunny.webp",
+  "hop": "assets/video/buddy/bunny_hop"
+ },
+ "scenes": {
+  "bridge": {
+   "off": "assets/img/obs/missions_orion2/abridge3_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1024
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/abridge3_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/abridge3_loop0.mp4",
+     "assets/img/obs/missions_orion2/abridge3_loop1.mp4",
+     "assets/img/obs/missions_orion2/abridge3_loop2.mp4",
+     "assets/img/obs/missions_orion2/abridge3_loop3.mp4",
+     "assets/img/obs/missions_orion2/abridge3_loop4.mp4",
+     "assets/img/obs/missions_orion2/abridge3_loop5.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/abridge3_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/abridge3_joy.mp4"
+  },
+  "village": {
+   "off": "assets/img/obs/missions_orion2/village3_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    820
+   ],
+   "sound": "glass",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/village3_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0,
+     36.167,
+     41.333,
+     46.5
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/village3_loop0.mp4",
+     "assets/img/obs/missions_orion2/village3_loop1.mp4",
+     "assets/img/obs/missions_orion2/village3_loop2.mp4",
+     "assets/img/obs/missions_orion2/village3_loop3.mp4",
+     "assets/img/obs/missions_orion2/village3_loop4.mp4",
+     "assets/img/obs/missions_orion2/village3_loop5.mp4",
+     "assets/img/obs/missions_orion2/village3_loop6.mp4",
+     "assets/img/obs/missions_orion2/village3_loop7.mp4",
+     "assets/img/obs/missions_orion2/village3_loop8.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/village3_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/village3_joy.mp4",
+   "guide": [
+    420,
+    1000
+   ]
+  },
+  "stairs": {
+   "off": "assets/img/obs/missions_orion2/stairs3_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    900
+   ],
+   "guide": [
+    250,
+    1000
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/stairs3_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0,
+     36.167
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/stairs3_loop0.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop1.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop2.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop3.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop4.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop5.mp4",
+     "assets/img/obs/missions_orion2/stairs3_loop6.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/stairs3_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/stairs3_joy.mp4"
+  }
+ },
+ "worlds": {
+  "orion": {
+   "snowman": {
+    "off": "assets/img/obs/missions_orion2/sno_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     0,
+     186,
+     823,
+     1007
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion2/sno_1.webp",
+      "x": 16,
+      "y": 425,
+      "w": 687,
+      "h": 402
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/sno_2.webp",
+      "x": 367,
+      "y": 377,
+      "w": 196,
+      "h": 164
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/sno_3.webp",
+      "x": 470,
+      "y": 434,
+      "w": 58,
+      "h": 49
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/sno_4.webp",
+      "x": 16,
+      "y": 306,
+      "w": 679,
+      "h": 451
+     }
+    ],
+    "sound": "wood",
+    "seq": {
+     "src": "assets/img/obs/missions_orion2/snowman_seq.mp4",
+     "cuts": [
+      0.0,
+      3.3,
+      6.98,
+      9.69,
+      13.45
+     ],
+     "lands": [
+      2.75,
+      6.42,
+      9.14,
+      12.9
+     ],
+     "focus": [
+      0.2679036458333333,
+      0.58251953125
+     ],
+     "loops": [
+      "assets/img/obs/missions_orion2/sloop0.mp4",
+      "assets/img/obs/missions_orion2/sloop1.mp4",
+      "assets/img/obs/missions_orion2/sloop2.mp4",
+      "assets/img/obs/missions_orion2/sloop3.mp4"
+     ]
+    },
+    "fin": "assets/img/obs/missions_orion2/fin_snowman.mp4"
+   },
+   "tree": {
+    "off": "assets/img/obs/missions_orion2/tre_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     48.0,
+     0,
+     736.0,
+     836.0
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion2/tre_1.webp",
+      "x": 155,
+      "y": 559,
+      "w": 474,
+      "h": 170
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/tre_2.webp",
+      "x": 163,
+      "y": 415,
+      "w": 442,
+      "h": 170
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/tre_3.webp",
+      "x": 231,
+      "y": 295,
+      "w": 322,
+      "h": 146
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/tre_4.webp",
+      "x": 279,
+      "y": 219,
+      "w": 234,
+      "h": 102
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/tre_5.webp",
+      "x": 287,
+      "y": 131,
+      "w": 230,
+      "h": 114
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/tre_6.webp",
+      "x": 263,
+      "y": 0,
+      "w": 270,
+      "h": 157
+     }
+    ],
+    "sound": "bell",
+    "loops": [
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree4.mp4",
+      "baked": 4
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_tree4.mp4",
+      "baked": 4
+     }
+    ],
+    "fin": "assets/img/obs/missions_orion2/fin_tree.mp4"
+   },
+   "sky": {
+    "off": "assets/img/obs/missions_orion2/aur_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     0,
+     0,
+     1155,
+     736
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion2/aur_1.webp",
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 496
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/aur_2.webp",
+      "x": 0,
+      "y": 0,
+      "w": 405,
+      "h": 549
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/aur_3.webp",
+      "x": 0,
+      "y": 0,
+      "w": 612,
+      "h": 569
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/aur_4.webp",
+      "x": 0,
+      "y": 0,
+      "w": 819,
+      "h": 572
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/aur_5.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1070,
+      "h": 573
+     }
+    ],
+    "sound": "glass",
+    "loops": [
+     {
+      "src": "assets/img/obs/missions_orion2/loop_sky0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_sky1.mp4",
+      "baked": 1
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_sky2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_sky3.mp4",
+      "baked": 3
+     },
+     {
+      "src": "assets/img/obs/missions_orion2/loop_sky4.mp4",
+      "baked": 4
+     }
+    ],
+    "fin": "assets/img/obs/missions_orion2/fin_sky.mp4"
+   }
+  },
+  "orion_v1": {
+   "bridge": {
+    "off": "assets/img/obs/missions_orion/les_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     192.0,
+     356.0,
+     780.0,
+     848.0
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion/les_1.webp",
+      "x": 335,
+      "y": 627,
+      "w": 302,
+      "h": 114
+     },
+     {
+      "src": "assets/img/obs/missions_orion/les_2.webp",
+      "x": 331,
+      "y": 583,
+      "w": 318,
+      "h": 102
+     },
+     {
+      "src": "assets/img/obs/missions_orion/les_3.webp",
+      "x": 335,
+      "y": 551,
+      "w": 338,
+      "h": 94
+     },
+     {
+      "src": "assets/img/obs/missions_orion/les_4.webp",
+      "x": 323,
+      "y": 519,
+      "w": 342,
+      "h": 94
+     },
+     {
+      "src": "assets/img/obs/missions_orion/les_5.webp",
+      "x": 299,
+      "y": 487,
+      "w": 366,
+      "h": 94
+     },
+     {
+      "src": "assets/img/obs/missions_orion/les_6.webp",
+      "x": 299,
+      "y": 463,
+      "w": 346,
+      "h": 90
+     }
+    ],
+    "sound": "wood",
+    "seq": {
+     "src": "assets/img/obs/missions_orion/planks_seq.mp4",
+     "cuts": [
+      0.0,
+      2.47,
+      4.77,
+      8.57,
+      11.49,
+      16.53,
+      19.83
+     ],
+     "lands": [
+      1.92,
+      4.22,
+      8.02,
+      10.94,
+      16.53,
+      19.28
+     ],
+     "focus": [
+      0.31640625,
+      0.587890625
+     ],
+     "loops": [
+      "assets/img/obs/missions_orion/bloop0.mp4",
+      "assets/img/obs/missions_orion/bloop1.mp4",
+      "assets/img/obs/missions_orion/bloop2.mp4",
+      "assets/img/obs/missions_orion/bloop3.mp4",
+      "assets/img/obs/missions_orion/bloop4.mp4",
+      "assets/img/obs/missions_orion/bloop5.mp4"
+     ]
+    },
+    "fin": "assets/img/obs/missions_orion/fin_bridge.mp4"
+   },
+   "village": {
+    "off": "assets/img/obs/missions_orion/vil_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     104.0,
+     116.0,
+     1288.0,
+     752.0
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion/vil_1.webp",
+      "x": 211,
+      "y": 515,
+      "w": 114,
+      "h": 130
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_2.webp",
+      "x": 263,
+      "y": 279,
+      "w": 122,
+      "h": 118
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_3.webp",
+      "x": 439,
+      "y": 287,
+      "w": 98,
+      "h": 106
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_4.webp",
+      "x": 595,
+      "y": 283,
+      "w": 102,
+      "h": 98
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_5.webp",
+      "x": 615,
+      "y": 431,
+      "w": 74,
+      "h": 66
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_6.webp",
+      "x": 703,
+      "y": 223,
+      "w": 106,
+      "h": 98
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_7.webp",
+      "x": 819,
+      "y": 291,
+      "w": 70,
+      "h": 94
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_8.webp",
+      "x": 931,
+      "y": 307,
+      "w": 102,
+      "h": 98
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_9.webp",
+      "x": 1015,
+      "y": 263,
+      "w": 94,
+      "h": 90
+     },
+     {
+      "src": "assets/img/obs/missions_orion/vil_10.webp",
+      "x": 1103,
+      "y": 323,
+      "w": 78,
+      "h": 86
+     }
+    ],
+    "sound": "glass",
+    "loops": [
+     {
+      "src": "assets/img/obs/missions_orion/loop_village0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village4.mp4",
+      "baked": 4
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village4.mp4",
+      "baked": 4
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village6.mp4",
+      "baked": 6
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village6.mp4",
+      "baked": 6
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village8.mp4",
+      "baked": 8
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_village8.mp4",
+      "baked": 8
+     }
+    ],
+    "fin": "assets/img/obs/missions_orion/fin_village.mp4"
+   },
+   "stairs": {
+    "off": "assets/img/obs/missions_orion/sta_off.webp",
+    "W": 1536,
+    "H": 1024,
+    "focus": [
+     248.0,
+     132.0,
+     796.0,
+     788.0
+    ],
+    "pieces": [
+     {
+      "src": "assets/img/obs/missions_orion/sta_1.webp",
+      "x": 355,
+      "y": 451,
+      "w": 334,
+      "h": 230
+     },
+     {
+      "src": "assets/img/obs/missions_orion/sta_2.webp",
+      "x": 359,
+      "y": 391,
+      "w": 290,
+      "h": 162
+     },
+     {
+      "src": "assets/img/obs/missions_orion/sta_3.webp",
+      "x": 371,
+      "y": 351,
+      "w": 246,
+      "h": 134
+     },
+     {
+      "src": "assets/img/obs/missions_orion/sta_4.webp",
+      "x": 383,
+      "y": 311,
+      "w": 214,
+      "h": 122
+     },
+     {
+      "src": "assets/img/obs/missions_orion/sta_5.webp",
+      "x": 399,
+      "y": 267,
+      "w": 186,
+      "h": 114
+     },
+     {
+      "src": "assets/img/obs/missions_orion/sta_6.webp",
+      "x": 407,
+      "y": 239,
+      "w": 166,
+      "h": 94
+     }
+    ],
+    "sound": "bell",
+    "loops": [
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs0.mp4",
+      "baked": 0
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs1.mp4",
+      "baked": 1
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs2.mp4",
+      "baked": 2
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs3.mp4",
+      "baked": 3
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs4.mp4",
+      "baked": 4
+     },
+     {
+      "src": "assets/img/obs/missions_orion/loop_stairs5.mp4",
+      "baked": 5
+     }
+    ],
+    "fin": "assets/img/obs/missions_orion/fin_stairs.mp4"
+   }
+  }
+ },
+ "special": {
+  "twins": {
+   "off": "assets/img/obs/missions_orion2/tw_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    220,
+    300,
+    1300,
+    720
+   ],
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/tw_1.webp",
+     "x": 436,
+     "y": 502,
+     "w": 136,
+     "h": 102
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/tw_2.webp",
+     "x": 556,
+     "y": 504,
+     "w": 145,
+     "h": 98
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/tw_3.webp",
+     "x": 685,
+     "y": 510,
+     "w": 142,
+     "h": 92
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/tw_4.webp",
+     "x": 811,
+     "y": 505,
+     "w": 140,
+     "h": 97
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/tw_5.webp",
+     "x": 935,
+     "y": 502,
+     "w": 141,
+     "h": 102
+    }
+   ],
+   "sound": "glass",
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/twins_seq.mp4",
+    "cuts": [
+     0.0,
+     4.38,
+     7.89,
+     11.98,
+     16.33,
+     20.29
+    ],
+    "lands": [
+     3.83,
+     7.34,
+     11.43,
+     15.78,
+     19.74
+    ],
+    "focus": [
+     0.4947916666666667,
+     0.498046875
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/twloop0.mp4",
+     "assets/img/obs/missions_orion2/twloop1.mp4",
+     "assets/img/obs/missions_orion2/twloop2.mp4",
+     "assets/img/obs/missions_orion2/twloop3.mp4",
+     "assets/img/obs/missions_orion2/twloop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_twins.mp4"
+  },
+  "igloo": {
+   "off": "assets/img/obs/missions_orion2/igloo5_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1024
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo5_seq.mp4",
+    "cuts": [
+     0.0,
+     4.458,
+     8.917,
+     13.375,
+     17.833,
+     22.292
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo5_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo5_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo5_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo5_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo5_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/igloo5_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/igloo5_joy.mp4"
+  },
+  "slide": {
+   "off": "assets/img/obs/missions_orion2/oslide_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    640
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/oslide_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/oslide_loop0.mp4",
+     "assets/img/obs/missions_orion2/oslide_loop1.mp4",
+     "assets/img/obs/missions_orion2/oslide_loop2.mp4",
+     "assets/img/obs/missions_orion2/oslide_loop3.mp4",
+     "assets/img/obs/missions_orion2/oslide_loop4.mp4"
+    ],
+    "notes": [
+     523.25,
+     659.25,
+     783.99,
+     1046.5,
+     1318.51
+    ],
+    "noteAt": 3.2
+   },
+   "fin": "assets/img/obs/missions_orion2/oslide_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/oslide_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     1318.51,
+     0.6
+    ],
+    [
+     1046.5,
+     0.82
+    ],
+    [
+     783.99,
+     1.04
+    ],
+    [
+     659.25,
+     1.26
+    ],
+    [
+     523.25,
+     1.48
+    ],
+    [
+     523.25,
+     2.4
+    ],
+    [
+     783.99,
+     2.6999999999999997
+    ],
+    [
+     1318.51,
+     3.0
+    ]
+   ]
+  },
+  "bells": {
+   "off": "assets/img/obs/missions_orion2/obells_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    820
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/obells_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/obells_loop0.mp4",
+     "assets/img/obs/missions_orion2/obells_loop1.mp4",
+     "assets/img/obs/missions_orion2/obells_loop2.mp4",
+     "assets/img/obs/missions_orion2/obells_loop3.mp4",
+     "assets/img/obs/missions_orion2/obells_loop4.mp4"
+    ],
+    "notes": [
+     523.25,
+     587.33,
+     659.25,
+     783.99,
+     880.0
+    ],
+    "noteAt": 2.2
+   },
+   "fin": "assets/img/obs/missions_orion2/obells_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/obells_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     523.25,
+     0.6
+    ],
+    [
+     587.33,
+     1.5
+    ],
+    [
+     659.25,
+     2.0
+    ],
+    [
+     783.99,
+     2.7
+    ],
+    [
+     880.0,
+     3.5
+    ],
+    [
+     523.25,
+     4.5
+    ],
+    [
+     659.25,
+     4.8
+    ],
+    [
+     783.99,
+     5.1
+    ],
+    [
+     1046.5,
+     5.4
+    ]
+   ]
+  },
+  "baskets": {
+   "off": "assets/img/obs/missions_orion2/obaskets_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    820
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/obaskets_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     2.08,
+     7.75,
+     12.73,
+     18.25,
+     22.84
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/obaskets_loop0.mp4",
+     "assets/img/obs/missions_orion2/obaskets_loop1.mp4",
+     "assets/img/obs/missions_orion2/obaskets_loop2.mp4",
+     "assets/img/obs/missions_orion2/obaskets_loop3.mp4",
+     "assets/img/obs/missions_orion2/obaskets_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/obaskets_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/obaskets_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "nest": {
+   "off": "assets/img/obs/missions_orion2/onest_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    50,
+    1536,
+    960
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/onest_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     3.08,
+     7.59,
+     13.33,
+     18.08,
+     23.25
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/onest_loop0.mp4",
+     "assets/img/obs/missions_orion2/onest_loop1.mp4",
+     "assets/img/obs/missions_orion2/onest_loop2.mp4",
+     "assets/img/obs/missions_orion2/onest_loop3.mp4",
+     "assets/img/obs/missions_orion2/onest_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/onest_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/onest_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "lights": {
+   "off": "assets/img/obs/missions_orion2/lights_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/lights_1.webp",
+     "x": 435,
+     "y": 422,
+     "w": 158,
+     "h": 136
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/lights_2.webp",
+     "x": 510,
+     "y": 422,
+     "w": 175,
+     "h": 139
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/lights_3.webp",
+     "x": 631,
+     "y": 422,
+     "w": 175,
+     "h": 140
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/lights_4.webp",
+     "x": 733,
+     "y": 422,
+     "w": 163,
+     "h": 140
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/lights_5.webp",
+     "x": 831,
+     "y": 422,
+     "w": 124,
+     "h": 130
+    }
+   ],
+   "sound": "glass",
+   "focus": [
+    295,
+    282,
+    1095,
+    742
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/lights_seq.mp4",
+    "cuts": [
+     0.0,
+     5.08,
+     7.47,
+     12.55,
+     17.63,
+     22.39
+    ],
+    "lands": [
+     3.25,
+     6.92,
+     9.38,
+     14.63,
+     21.84
+    ],
+    "focus": [
+     0.4524739583333333,
+     0.5
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/lights_loop0.mp4",
+     "assets/img/obs/missions_orion2/lights_loop1.mp4",
+     "assets/img/obs/missions_orion2/lights_loop2.mp4",
+     "assets/img/obs/missions_orion2/lights_loop3.mp4",
+     "assets/img/obs/missions_orion2/lights_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_lights.mp4"
+  },
+  "fish": {
+   "off": "assets/img/obs/missions_orion2/fish_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/fish_1.webp",
+     "x": 327,
+     "y": 692,
+     "w": 165,
+     "h": 146
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/fish_2.webp",
+     "x": 403,
+     "y": 689,
+     "w": 185,
+     "h": 149
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/fish_3.webp",
+     "x": 499,
+     "y": 691,
+     "w": 188,
+     "h": 147
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/fish_4.webp",
+     "x": 607,
+     "y": 689,
+     "w": 201,
+     "h": 149
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/fish_5.webp",
+     "x": 729,
+     "y": 687,
+     "w": 179,
+     "h": 148
+    }
+   ],
+   "sound": "glass",
+   "focus": [
+    187,
+    547,
+    1048,
+    1018
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/fish_seq.mp4",
+    "cuts": [
+     0.0,
+     5.0,
+     10.0,
+     14.42,
+     17.98,
+     21.61
+    ],
+    "lands": [
+     4.58,
+     9.78,
+     13.88,
+     17.42,
+     21.06
+    ],
+    "focus": [
+     0.4020182291666667,
+     0.76416015625
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/fish_loop0.mp4",
+     "assets/img/obs/missions_orion2/fish_loop1.mp4",
+     "assets/img/obs/missions_orion2/fish_loop2.mp4",
+     "assets/img/obs/missions_orion2/fish_loop3.mp4",
+     "assets/img/obs/missions_orion2/fish_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_fish.mp4"
+  },
+  "stars": {
+   "off": "assets/img/obs/missions_orion2/stars_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/stars_1.webp",
+     "x": 449,
+     "y": 215,
+     "w": 196,
+     "h": 243
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/stars_2.webp",
+     "x": 449,
+     "y": 167,
+     "w": 242,
+     "h": 204
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/stars_3.webp",
+     "x": 513,
+     "y": 230,
+     "w": 258,
+     "h": 228
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/stars_4.webp",
+     "x": 603,
+     "y": 167,
+     "w": 235,
+     "h": 202
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/stars_5.webp",
+     "x": 643,
+     "y": 220,
+     "w": 195,
+     "h": 238
+    }
+   ],
+   "sound": "bell",
+   "focus": [
+    309,
+    27,
+    978,
+    638
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/stars_seq.mp4",
+    "cuts": [
+     0.0,
+     4.3,
+     9.3,
+     13.06,
+     14.52,
+     17.99
+    ],
+    "lands": [
+     3.75,
+     9.08,
+     12.51,
+     13.98,
+     17.44
+    ],
+    "focus": [
+     0.4189453125,
+     0.32470703125
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/stars_loop0.mp4",
+     "assets/img/obs/missions_orion2/stars_loop1.mp4",
+     "assets/img/obs/missions_orion2/stars_loop2.mp4",
+     "assets/img/obs/missions_orion2/stars_loop3.mp4",
+     "assets/img/obs/missions_orion2/stars_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_stars.mp4"
+  },
+  "igloo_v1": {
+   "off": "assets/img/obs/missions_orion2/igloo_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo_1.webp",
+     "x": 197,
+     "y": 678,
+     "w": 618,
+     "h": 137
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo_2.webp",
+     "x": 197,
+     "y": 591,
+     "w": 521,
+     "h": 95
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo_3.webp",
+     "x": 197,
+     "y": 504,
+     "w": 521,
+     "h": 94
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo_4.webp",
+     "x": 197,
+     "y": 417,
+     "w": 626,
+     "h": 94
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo_5.webp",
+     "x": 198,
+     "y": 250,
+     "w": 615,
+     "h": 176
+    }
+   ],
+   "sound": "wood",
+   "focus": [
+    57,
+    110,
+    963,
+    995
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo_seq.mp4",
+    "cuts": [
+     0.0,
+     4.18,
+     9.02,
+     13.15,
+     17.08,
+     22.16
+    ],
+    "lands": [
+     3.62,
+     8.47,
+     12.6,
+     16.52,
+     19.87
+    ],
+    "focus": [
+     0.33203125,
+     0.53955078125
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_igloo.mp4"
+  },
+  "igloo_v2": {
+   "off": "assets/img/obs/missions_orion2/igloo2_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    100,
+    150,
+    1100,
+    900
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo2_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo2_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo2_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo2_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo2_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo2_seq.mp4",
+    "cuts": [
+     0.0,
+     5.083,
+     10.166,
+     15.249,
+     20.332,
+     25.415
+    ],
+    "lands": [
+     4.48,
+     9.57,
+     14.65,
+     19.73,
+     24.81
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.04,
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo2_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo2_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo2_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo2_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo2_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/igloo2_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/igloo2_joy.mp4"
+  },
+  "igloo_v3": {
+   "off": "assets/img/obs/missions_orion2/igloo3_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    100,
+    150,
+    1100,
+    900
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "live": {
+    "src": "assets/img/obs/missions_orion2/igloo3_live.mp4",
+    "over": [
+     "assets/img/obs/missions_orion2/igloo3_moons.png",
+     "assets/img/obs/missions_orion2/igloo3_lantern.png"
+    ]
+   },
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo3_seq.mp4",
+    "cuts": [
+     0.0,
+     10.083,
+     20.166,
+     30.249,
+     40.332,
+     50.415
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.04,
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo3_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop4.mp4"
+    ],
+    "masks": [
+     "assets/img/obs/missions_orion2/igloo3_m0.png",
+     "assets/img/obs/missions_orion2/igloo3_m1.png",
+     "assets/img/obs/missions_orion2/igloo3_m2.png",
+     "assets/img/obs/missions_orion2/igloo3_m3.png",
+     "assets/img/obs/missions_orion2/igloo3_m4.png",
+     "assets/img/obs/missions_orion2/igloo3_m5.png"
+    ],
+    "stepMasks": [
+     "assets/img/obs/missions_orion2/igloo3_st0.png",
+     "assets/img/obs/missions_orion2/igloo3_st1.png",
+     "assets/img/obs/missions_orion2/igloo3_st2.png",
+     "assets/img/obs/missions_orion2/igloo3_st3.png",
+     "assets/img/obs/missions_orion2/igloo3_st4.png"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/igloo3_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/igloo3_joy.mp4",
+   "finMask": "assets/img/obs/missions_orion2/igloo3_mfin.png",
+   "joyMask": "assets/img/obs/missions_orion2/igloo3_mjoy.png"
+  },
+  "igloo_v4": {
+   "off": "assets/img/obs/missions_orion2/igloo4_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1024
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo4_seq.mp4",
+    "cuts": [
+     0.0,
+     4.5,
+     9.0,
+     13.5,
+     17.5,
+     23.5
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo4_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo4_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo4_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo4_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo4_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/igloo4_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/igloo4_joy.mp4"
+  },
+  "igloo_v3b": {
+   "off": "assets/img/obs/missions_orion2/igloo3_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    100,
+    150,
+    1100,
+    900
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "live": {
+    "src": "assets/img/obs/missions_orion2/igloo3_live.mp4",
+    "over": [
+     "assets/img/obs/missions_orion2/igloo3_moons.png",
+     "assets/img/obs/missions_orion2/igloo3_lantern.png"
+    ]
+   },
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/igloo3_seq.mp4",
+    "cuts": [
+     0.0,
+     10.083,
+     20.166,
+     30.249,
+     40.332,
+     50.415
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.04,
+    "loops": [
+     "assets/img/obs/missions_orion2/igloo3_loop0.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop1.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop2.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop3.mp4",
+     "assets/img/obs/missions_orion2/igloo3_loop4.mp4"
+    ],
+    "masks": [
+     "assets/img/obs/missions_orion2/igloo3_m0.png",
+     "assets/img/obs/missions_orion2/igloo3_m1.png",
+     "assets/img/obs/missions_orion2/igloo3_m2.png",
+     "assets/img/obs/missions_orion2/igloo3_m3.png",
+     "assets/img/obs/missions_orion2/igloo3_m4.png",
+     "assets/img/obs/missions_orion2/igloo3_m5.png"
+    ],
+    "stepMasks": [
+     "assets/img/obs/missions_orion2/igloo3_st0.png",
+     "assets/img/obs/missions_orion2/igloo3_st1.png",
+     "assets/img/obs/missions_orion2/igloo3_st2.png",
+     "assets/img/obs/missions_orion2/igloo3_st3.png",
+     "assets/img/obs/missions_orion2/igloo3_st4.png"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/igloo3_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/igloo3_joy.mp4",
+   "finMask": "assets/img/obs/missions_orion2/igloo3_mfin.png",
+   "joyMask": "assets/img/obs/missions_orion2/igloo3_mjoy.png"
+  },
+  "bridge_v2": {
+   "off": "assets/img/obs/missions3/les_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    240.0,
+    324.0,
+    712.0,
+    848.0
+   ],
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions3/les_1.webp",
+     "x": 347,
+     "y": 643,
+     "w": 198,
+     "h": 98
+    },
+    {
+     "src": "assets/img/obs/missions3/les_2.webp",
+     "x": 363,
+     "y": 599,
+     "w": 186,
+     "h": 86
+    },
+    {
+     "src": "assets/img/obs/missions3/les_3.webp",
+     "x": 359,
+     "y": 563,
+     "w": 210,
+     "h": 78
+    },
+    {
+     "src": "assets/img/obs/missions3/les_4.webp",
+     "x": 375,
+     "y": 527,
+     "w": 210,
+     "h": 82
+    },
+    {
+     "src": "assets/img/obs/missions3/les_5.webp",
+     "x": 391,
+     "y": 487,
+     "w": 214,
+     "h": 86
+    },
+    {
+     "src": "assets/img/obs/missions3/les_6.webp",
+     "x": 407,
+     "y": 431,
+     "w": 194,
+     "h": 102
+    }
+   ],
+   "sound": "wood",
+   "fin": "assets/img/obs/missions3/fin2_bridge.mp4",
+   "seq": {
+    "src": "assets/img/obs/missions3/planks_seq.mp4",
+    "cuts": [
+     0,
+     4.58,
+     8.12,
+     12.79,
+     17.04,
+     21.54,
+     25.12
+    ],
+    "lands": [
+     4.03,
+     7.57,
+     12.24,
+     16.49,
+     20.99,
+     24.57
+    ],
+    "focus": [
+     0.3098958333333333,
+     0.572265625
+    ],
+    "loops": [
+     "assets/img/obs/missions3/bloop0.mp4",
+     "assets/img/obs/missions3/bloop1.mp4",
+     "assets/img/obs/missions3/bloop2.mp4",
+     "assets/img/obs/missions3/bloop3.mp4",
+     "assets/img/obs/missions3/bloop4.mp4",
+     "assets/img/obs/missions3/bloop5.mp4"
+    ]
+   }
+  },
+  "village_v2": {
+   "off": "assets/img/obs/missions3/vil_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    112.0,
+    60.0,
+    1152.0,
+    576.0
+   ],
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions3/vil_1.webp",
+     "x": 219,
+     "y": 363,
+     "w": 102,
+     "h": 106
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_2.webp",
+     "x": 323,
+     "y": 223,
+     "w": 118,
+     "h": 110
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_3.webp",
+     "x": 403,
+     "y": 359,
+     "w": 82,
+     "h": 102
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_4.webp",
+     "x": 539,
+     "y": 307,
+     "w": 102,
+     "h": 110
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_5.webp",
+     "x": 631,
+     "y": 167,
+     "w": 110,
+     "h": 110
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_6.webp",
+     "x": 707,
+     "y": 315,
+     "w": 86,
+     "h": 102
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_7.webp",
+     "x": 839,
+     "y": 363,
+     "w": 90,
+     "h": 94
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_8.webp",
+     "x": 935,
+     "y": 255,
+     "w": 94,
+     "h": 94
+    },
+    {
+     "src": "assets/img/obs/missions3/vil_9.webp",
+     "x": 979,
+     "y": 375,
+     "w": 66,
+     "h": 82
+    }
+   ],
+   "sound": "glass",
+   "fin": "assets/img/obs/missions3/fin2_village.mp4",
+   "loops": [
+    {
+     "src": "assets/img/obs/missions3/loop_village0.mp4",
+     "baked": 0
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village0.mp4",
+     "baked": 0
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village2.mp4",
+     "baked": 2
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village3.mp4",
+     "baked": 3
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village4.mp4",
+     "baked": 4
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village5.mp4",
+     "baked": 5
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village6.mp4",
+     "baked": 6
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village7.mp4",
+     "baked": 7
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_village8.mp4",
+     "baked": 8
+    }
+   ]
+  },
+  "stairs_v2": {
+   "off": "assets/img/obs/missions3/sta2_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    250,
+    200,
+    800,
+    760
+   ],
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions3/sta2_1.webp",
+     "x": 323,
+     "y": 534,
+     "w": 332,
+     "h": 93
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_2.webp",
+     "x": 332,
+     "y": 482,
+     "w": 325,
+     "h": 66
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_3.webp",
+     "x": 324,
+     "y": 432,
+     "w": 333,
+     "h": 64
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_4.webp",
+     "x": 323,
+     "y": 387,
+     "w": 334,
+     "h": 59
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_5.webp",
+     "x": 323,
+     "y": 347,
+     "w": 334,
+     "h": 54
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_6.webp",
+     "x": 324,
+     "y": 314,
+     "w": 333,
+     "h": 47
+    },
+    {
+     "src": "assets/img/obs/missions3/sta2_7.webp",
+     "x": 328,
+     "y": 275,
+     "w": 329,
+     "h": 53
+    }
+   ],
+   "sound": "bell",
+   "fin": "assets/img/obs/missions3/fin2_stairs.mp4",
+   "loops": [
+    {
+     "src": "assets/img/obs/missions3/loop_stairs0.mp4",
+     "baked": 0
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs1.mp4",
+     "baked": 1
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs2.mp4",
+     "baked": 2
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs3.mp4",
+     "baked": 3
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs4.mp4",
+     "baked": 4
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs5.mp4",
+     "baked": 5
+    },
+    {
+     "src": "assets/img/obs/missions3/loop_stairs6.mp4",
+     "baked": 6
+    }
+   ]
+  },
+  "abells": {
+   "off": "assets/img/obs/missions_orion2/abells_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    900
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/abells_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/abells_loop0.mp4",
+     "assets/img/obs/missions_orion2/abells_loop1.mp4",
+     "assets/img/obs/missions_orion2/abells_loop2.mp4",
+     "assets/img/obs/missions_orion2/abells_loop3.mp4",
+     "assets/img/obs/missions_orion2/abells_loop4.mp4",
+     "assets/img/obs/missions_orion2/abells_loop5.mp4"
+    ],
+    "notes": [
+     523.25,
+     587.33,
+     659.25,
+     783.99,
+     880.0,
+     1046.5
+    ],
+    "noteAt": 2.6
+   },
+   "fin": "assets/img/obs/missions_orion2/abells_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/abells_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     523.25,
+     0.4
+    ],
+    [
+     587.33,
+     0.9
+    ],
+    [
+     659.25,
+     1.4
+    ],
+    [
+     783.99,
+     1.9
+    ],
+    [
+     880.0,
+     2.4
+    ],
+    [
+     783.99,
+     2.9
+    ],
+    [
+     659.25,
+     3.4
+    ],
+    [
+     783.99,
+     3.9
+    ],
+    [
+     880.0,
+     4.4
+    ],
+    [
+     1046.5,
+     5.2
+    ]
+   ]
+  },
+  "aboat": {
+   "off": "assets/img/obs/missions_orion2/aboat_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1000
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/aboat_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/aboat_loop0.mp4",
+     "assets/img/obs/missions_orion2/aboat_loop1.mp4",
+     "assets/img/obs/missions_orion2/aboat_loop2.mp4",
+     "assets/img/obs/missions_orion2/aboat_loop3.mp4",
+     "assets/img/obs/missions_orion2/aboat_loop4.mp4"
+    ],
+    "notes": [
+     587.33,
+     659.25,
+     783.99,
+     880.0,
+     1174.66
+    ],
+    "noteAt": 2.4
+   },
+   "fin": "assets/img/obs/missions_orion2/aboat_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/aboat_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     587.33,
+     0.5
+    ],
+    [
+     783.99,
+     1.0
+    ],
+    [
+     1174.66,
+     1.5
+    ],
+    [
+     880.0,
+     2.2
+    ],
+    [
+     1174.66,
+     2.7
+    ]
+   ]
+  },
+  "apath": {
+   "off": "assets/img/obs/missions_orion2/apath_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1000
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/apath_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0,
+     36.167
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/apath_loop0.mp4",
+     "assets/img/obs/missions_orion2/apath_loop1.mp4",
+     "assets/img/obs/missions_orion2/apath_loop2.mp4",
+     "assets/img/obs/missions_orion2/apath_loop3.mp4",
+     "assets/img/obs/missions_orion2/apath_loop4.mp4",
+     "assets/img/obs/missions_orion2/apath_loop5.mp4",
+     "assets/img/obs/missions_orion2/apath_loop6.mp4"
+    ],
+    "notes": [
+     523.25,
+     587.33,
+     659.25,
+     698.46,
+     783.99,
+     880.0,
+     987.77
+    ],
+    "noteAt": 2.4
+   },
+   "fin": "assets/img/obs/missions_orion2/apath_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/apath_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     523.25,
+     0.4
+    ],
+    [
+     587.33,
+     0.75
+    ],
+    [
+     659.25,
+     1.1
+    ],
+    [
+     698.46,
+     1.4499999999999997
+    ],
+    [
+     783.99,
+     1.7999999999999998
+    ],
+    [
+     880.0,
+     2.15
+    ],
+    [
+     987.77,
+     2.4999999999999996
+    ],
+    [
+     1046.5,
+     3.0
+    ]
+   ]
+  },
+  "atree": {
+   "off": "assets/img/obs/missions_orion2/atree_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    900
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/atree_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0,
+     36.167
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/atree_loop0.mp4",
+     "assets/img/obs/missions_orion2/atree_loop1.mp4",
+     "assets/img/obs/missions_orion2/atree_loop2.mp4",
+     "assets/img/obs/missions_orion2/atree_loop3.mp4",
+     "assets/img/obs/missions_orion2/atree_loop4.mp4",
+     "assets/img/obs/missions_orion2/atree_loop5.mp4",
+     "assets/img/obs/missions_orion2/atree_loop6.mp4"
+    ],
+    "notes": [
+     783.99,
+     880.0,
+     987.77,
+     1046.5,
+     1174.66,
+     1318.5,
+     1568.0
+    ],
+    "noteAt": 2.6
+   },
+   "fin": "assets/img/obs/missions_orion2/atree_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/atree_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     783.99,
+     0.5
+    ],
+    [
+     880.0,
+     0.9
+    ],
+    [
+     987.77,
+     1.3
+    ],
+    [
+     1046.5,
+     1.7000000000000002
+    ],
+    [
+     1174.66,
+     2.1
+    ],
+    [
+     1318.5,
+     2.5
+    ],
+    [
+     1568.0,
+     2.9000000000000004
+    ],
+    [
+     1568.0,
+     3.5
+    ],
+    [
+     1174.66,
+     3.8
+    ],
+    [
+     987.77,
+     4.1
+    ],
+    [
+     783.99,
+     4.4
+    ]
+   ]
+  },
+  "ajar": {
+   "off": "assets/img/obs/missions_orion2/ajar_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    900
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/ajar_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833,
+     31.0,
+     36.167
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/ajar_loop0.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop1.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop2.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop3.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop4.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop5.mp4",
+     "assets/img/obs/missions_orion2/ajar_loop6.mp4"
+    ],
+    "notes": [
+     783.99,
+     880.0,
+     987.77,
+     1046.5,
+     1174.66,
+     1318.5,
+     1568.0
+    ],
+    "noteAt": 2.6
+   },
+   "fin": "assets/img/obs/missions_orion2/ajar_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/ajar_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     783.99,
+     0.5
+    ],
+    [
+     880.0,
+     0.9
+    ],
+    [
+     987.77,
+     1.3
+    ],
+    [
+     1046.5,
+     1.7000000000000002
+    ],
+    [
+     1174.66,
+     2.1
+    ],
+    [
+     1318.5,
+     2.5
+    ],
+    [
+     1568.0,
+     2.9000000000000004
+    ],
+    [
+     1568.0,
+     3.5
+    ],
+    [
+     1174.66,
+     3.8
+    ],
+    [
+     987.77,
+     4.1
+    ],
+    [
+     783.99,
+     4.4
+    ]
+   ]
+  },
+  "aswing": {
+   "off": "assets/img/obs/missions_orion2/aswing_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    1000
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/aswing_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/aswing_loop0.mp4",
+     "assets/img/obs/missions_orion2/aswing_loop1.mp4",
+     "assets/img/obs/missions_orion2/aswing_loop2.mp4",
+     "assets/img/obs/missions_orion2/aswing_loop3.mp4",
+     "assets/img/obs/missions_orion2/aswing_loop4.mp4"
+    ],
+    "notes": [
+     587.33,
+     659.25,
+     783.99,
+     880.0,
+     1174.66
+    ],
+    "noteAt": 2.4
+   },
+   "fin": "assets/img/obs/missions_orion2/aswing_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/aswing_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     587.33,
+     0.5
+    ],
+    [
+     783.99,
+     1.0
+    ],
+    [
+     1174.66,
+     1.5
+    ],
+    [
+     880.0,
+     2.2
+    ],
+    [
+     1174.66,
+     2.7
+    ]
+   ]
+  },
+  "aclouds": {
+   "off": "assets/img/obs/missions_orion2/aclouds_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    640
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/aclouds_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/aclouds_loop0.mp4",
+     "assets/img/obs/missions_orion2/aclouds_loop1.mp4",
+     "assets/img/obs/missions_orion2/aclouds_loop2.mp4",
+     "assets/img/obs/missions_orion2/aclouds_loop3.mp4",
+     "assets/img/obs/missions_orion2/aclouds_loop4.mp4"
+    ],
+    "notes": [
+     587.33,
+     659.25,
+     783.99,
+     880.0,
+     1174.66
+    ],
+    "noteAt": 2.4
+   },
+   "fin": "assets/img/obs/missions_orion2/aclouds_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/aclouds_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     587.33,
+     0.5
+    ],
+    [
+     659.25,
+     0.95
+    ],
+    [
+     783.99,
+     1.4
+    ],
+    [
+     880.0,
+     1.85
+    ],
+    [
+     1174.66,
+     2.3
+    ],
+    [
+     1174.66,
+     4.5
+    ],
+    [
+     783.99,
+     4.75
+    ],
+    [
+     1174.66,
+     5.0
+    ],
+    [
+     880.0,
+     5.25
+    ],
+    [
+     1174.66,
+     5.5
+    ],
+    [
+     1567.98,
+     6.0
+    ]
+   ]
+  },
+  "aballoon": {
+   "off": "assets/img/obs/missions_orion2/aballoon_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    0,
+    1536,
+    760
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/aballoon_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/aballoon_loop0.mp4",
+     "assets/img/obs/missions_orion2/aballoon_loop1.mp4",
+     "assets/img/obs/missions_orion2/aballoon_loop2.mp4",
+     "assets/img/obs/missions_orion2/aballoon_loop3.mp4",
+     "assets/img/obs/missions_orion2/aballoon_loop4.mp4"
+    ],
+    "notes": [
+     587.33,
+     659.25,
+     783.99,
+     880.0,
+     1174.66
+    ],
+    "noteAt": 2.4
+   },
+   "fin": "assets/img/obs/missions_orion2/aballoon_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/aballoon_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [
+    [
+     587.33,
+     0.5
+    ],
+    [
+     783.99,
+     1.0
+    ],
+    [
+     1174.66,
+     1.5
+    ],
+    [
+     880.0,
+     2.2
+    ],
+    [
+     1174.66,
+     2.7
+    ]
+   ]
+  },
+  "slide_v1": {
+   "off": "assets/img/obs/missions_orion2/slide_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/slide_1.webp",
+     "x": 151,
+     "y": 228,
+     "w": 399,
+     "h": 511
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/slide_2.webp",
+     "x": 167,
+     "y": 226,
+     "w": 567,
+     "h": 567
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/slide_3.webp",
+     "x": 274,
+     "y": 227,
+     "w": 637,
+     "h": 567
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/slide_4.webp",
+     "x": 451,
+     "y": 228,
+     "w": 594,
+     "h": 568
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/slide_5.webp",
+     "x": 640,
+     "y": 273,
+     "w": 408,
+     "h": 525
+    }
+   ],
+   "sound": "glass",
+   "focus": [
+    11,
+    86,
+    1188,
+    978
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/slide_seq.mp4",
+    "cuts": [
+     0.0,
+     3.92,
+     7.31,
+     12.39,
+     16.69,
+     20.82
+    ],
+    "lands": [
+     3.38,
+     6.76,
+     8.1,
+     16.14,
+     20.27
+    ],
+    "focus": [
+     0.3902994791666667,
+     0.51953125
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/slide_loop0.mp4",
+     "assets/img/obs/missions_orion2/slide_loop1.mp4",
+     "assets/img/obs/missions_orion2/slide_loop2.mp4",
+     "assets/img/obs/missions_orion2/slide_loop3.mp4",
+     "assets/img/obs/missions_orion2/slide_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_slide.mp4"
+  },
+  "bells_v1": {
+   "off": "assets/img/obs/missions_orion2/bells_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/bells_1.webp",
+     "x": 367,
+     "y": 216,
+     "w": 184,
+     "h": 308
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/bells_2.webp",
+     "x": 368,
+     "y": 216,
+     "w": 245,
+     "h": 309
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/bells_3.webp",
+     "x": 455,
+     "y": 218,
+     "w": 249,
+     "h": 307
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/bells_4.webp",
+     "x": 553,
+     "y": 218,
+     "w": 252,
+     "h": 307
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/bells_5.webp",
+     "x": 643,
+     "y": 219,
+     "w": 212,
+     "h": 306
+    }
+   ],
+   "sound": "bell",
+   "focus": [
+    227,
+    76,
+    995,
+    705
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/bells_seq.mp4",
+    "cuts": [
+     0.0,
+     5.0,
+     8.84,
+     12.68,
+     16.65,
+     20.78
+    ],
+    "lands": [
+     4.46,
+     8.29,
+     12.13,
+     16.1,
+     20.23
+    ],
+    "focus": [
+     0.3977864583333333,
+     0.38134765625
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/bells_loop0.mp4",
+     "assets/img/obs/missions_orion2/bells_loop1.mp4",
+     "assets/img/obs/missions_orion2/bells_loop2.mp4",
+     "assets/img/obs/missions_orion2/bells_loop3.mp4",
+     "assets/img/obs/missions_orion2/bells_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_bells.mp4"
+  },
+  "baskets_v1": {
+   "off": "assets/img/obs/missions_orion2/baskets_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/baskets_1.webp",
+     "x": 197,
+     "y": 423,
+     "w": 176,
+     "h": 187
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/baskets_2.webp",
+     "x": 273,
+     "y": 423,
+     "w": 212,
+     "h": 187
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/baskets_3.webp",
+     "x": 389,
+     "y": 423,
+     "w": 215,
+     "h": 187
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/baskets_4.webp",
+     "x": 509,
+     "y": 423,
+     "w": 220,
+     "h": 187
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/baskets_5.webp",
+     "x": 620,
+     "y": 422,
+     "w": 175,
+     "h": 188
+    }
+   ],
+   "sound": "wood",
+   "focus": [
+    57,
+    282,
+    935,
+    790
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/baskets_seq.mp4",
+    "cuts": [
+     0.0,
+     5.0,
+     9.3,
+     14.3,
+     18.73,
+     22.78
+    ],
+    "lands": [
+     4.78,
+     8.75,
+     13.97,
+     18.18,
+     22.22
+    ],
+    "focus": [
+     0.3229166666666667,
+     0.5234375
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/baskets_loop0.mp4",
+     "assets/img/obs/missions_orion2/baskets_loop1.mp4",
+     "assets/img/obs/missions_orion2/baskets_loop2.mp4",
+     "assets/img/obs/missions_orion2/baskets_loop3.mp4",
+     "assets/img/obs/missions_orion2/baskets_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_baskets.mp4"
+  },
+  "nest_v1": {
+   "off": "assets/img/obs/missions_orion2/nest_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/nest_1.webp",
+     "x": 283,
+     "y": 633,
+     "w": 191,
+     "h": 234
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/nest_2.webp",
+     "x": 304,
+     "y": 715,
+     "w": 304,
+     "h": 153
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/nest_3.webp",
+     "x": 343,
+     "y": 633,
+     "w": 250,
+     "h": 192
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/nest_4.webp",
+     "x": 513,
+     "y": 633,
+     "w": 236,
+     "h": 230
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/nest_5.webp",
+     "x": 541,
+     "y": 641,
+     "w": 210,
+     "h": 227
+    }
+   ],
+   "sound": "glass",
+   "focus": [
+    143,
+    493,
+    891,
+    1024
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/nest_seq.mp4",
+    "cuts": [
+     0.0,
+     3.8,
+     7.77,
+     11.07,
+     15.24,
+     18.46
+    ],
+    "lands": [
+     3.25,
+     7.22,
+     10.52,
+     14.69,
+     17.91
+    ],
+    "focus": [
+     0.3365885416666667,
+     0.74072265625
+    ],
+    "loops": [
+     "assets/img/obs/missions_orion2/nest_loop0.mp4",
+     "assets/img/obs/missions_orion2/nest_loop1.mp4",
+     "assets/img/obs/missions_orion2/nest_loop2.mp4",
+     "assets/img/obs/missions_orion2/nest_loop3.mp4",
+     "assets/img/obs/missions_orion2/nest_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/fin_nest.mp4"
+  },
+  "ship": {
+   "off": "assets/img/obs/missions_orion2/oship_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    80,
+    1536,
+    1000
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/oship_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.6,
+     6.77,
+     11.93,
+     17.1,
+     22.27
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/oship_loop0.mp4",
+     "assets/img/obs/missions_orion2/oship_loop1.mp4",
+     "assets/img/obs/missions_orion2/oship_loop2.mp4",
+     "assets/img/obs/missions_orion2/oship_loop3.mp4",
+     "assets/img/obs/missions_orion2/oship_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/oship_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/oship_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "osnow": {
+   "off": "assets/img/obs/missions_orion2/osnow_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/osnow_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.67,
+     7.59,
+     12.5,
+     17.83,
+     22.5
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/osnow_loop0.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop1.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop2.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop3.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/osnow_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/osnow_joy.mp4",
+   "guide": [
+    120,
+    1010
+   ],
+   "melody": []
+  },
+  "otwins": {
+   "off": "assets/img/obs/missions_orion2/otwins_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/otwins_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     2.4,
+     7.57,
+     12.73,
+     17.9,
+     23.07
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/otwins_loop0.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop1.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop2.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop3.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/otwins_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/otwins_joy.mp4",
+   "guide": [
+    150,
+    1010
+   ],
+   "melody": []
+  },
+  "ship_v2": {
+   "off": "assets/img/obs/missions_orion2/oship_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    80,
+    1536,
+    1000
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/oship_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.25,
+     6.42,
+     12.33,
+     16.5,
+     21.87
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/oship_loop0.mp4",
+     "assets/img/obs/missions_orion2/oship_loop1.mp4",
+     "assets/img/obs/missions_orion2/oship_loop2.mp4",
+     "assets/img/obs/missions_orion2/oship_loop3.mp4",
+     "assets/img/obs/missions_orion2/oship_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/oship_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/oship_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "ship_v3": {
+   "off": "assets/img/obs/missions_orion2/oship_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    80,
+    1536,
+    1000
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/oship_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.6,
+     6.77,
+     11.93,
+     17.1,
+     22.27
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/oship_loop0.mp4",
+     "assets/img/obs/missions_orion2/oship_loop1.mp4",
+     "assets/img/obs/missions_orion2/oship_loop2.mp4",
+     "assets/img/obs/missions_orion2/oship_loop3.mp4",
+     "assets/img/obs/missions_orion2/oship_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/oship_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/oship_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "osnow_v1": {
+   "off": "assets/img/obs/missions_orion2/osnow_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/osnow_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.67,
+     7.59,
+     12.5,
+     17.83,
+     22.5
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/osnow_loop0.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop1.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop2.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop3.mp4",
+     "assets/img/obs/missions_orion2/osnow_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/osnow_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/osnow_joy.mp4",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": []
+  },
+  "otwins_v1": {
+   "off": "assets/img/obs/missions_orion2/otwins_off.webp",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/otwins_seq.mp4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     2.4,
+     7.57,
+     12.73,
+     17.9,
+     23.07
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/otwins_loop0.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop1.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop2.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop3.mp4",
+     "assets/img/obs/missions_orion2/otwins_loop4.mp4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/otwins_fin.mp4",
+   "finLoop": "assets/img/obs/missions_orion2/otwins_joy.mp4",
+   "guide": [
+    390,
+    1010
+   ],
+   "melody": []
+  },
+  "oballoon": {
+   "off": "assets/img/obs/missions_orion2/oballoon_off.webp?v=3",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_orion2/oballoon_seq.mp4?v=3",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.33,
+     8.33,
+     13.17,
+     15.83,
+     21.0
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_orion2/oballoon_loop0.mp4?v=3",
+     "assets/img/obs/missions_orion2/oballoon_loop1.mp4?v=3",
+     "assets/img/obs/missions_orion2/oballoon_loop2.mp4?v=3",
+     "assets/img/obs/missions_orion2/oballoon_loop3.mp4?v=3",
+     "assets/img/obs/missions_orion2/oballoon_loop4.mp4?v=3"
+    ]
+   },
+   "fin": "assets/img/obs/missions_orion2/oballoon_fin.mp4?v=3",
+   "finLoop": "assets/img/obs/missions_orion2/oballoon_joy.mp4?v=3",
+   "guide": [
+    1420,
+    1015
+   ],
+   "melody": []
+  },
+  "ptower": {
+   "off": "assets/img/obs/missions_pleiades/ptower_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/ptower_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     2.17,
+     7.83,
+     13.33,
+     17.67,
+     23.67
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/ptower_loop0.mp4?v=2",
+     "assets/img/obs/missions_pleiades/ptower_loop1.mp4?v=2",
+     "assets/img/obs/missions_pleiades/ptower_loop2.mp4?v=2",
+     "assets/img/obs/missions_pleiades/ptower_loop3.mp4?v=2",
+     "assets/img/obs/missions_pleiades/ptower_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/ptower_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_pleiades/ptower_joy.mp4?v=2",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pclouds": {
+   "off": "assets/img/obs/missions_pleiades/pclouds_off.webp?v=5",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    0,
+    60,
+    1536,
+    980
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pclouds_seq.mp4?v=5",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     0.83,
+     5.67,
+     11.67,
+     16.0,
+     21.17
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pclouds_loop0.mp4?v=5",
+     "assets/img/obs/missions_pleiades/pclouds_loop1.mp4?v=5",
+     "assets/img/obs/missions_pleiades/pclouds_loop2.mp4?v=5",
+     "assets/img/obs/missions_pleiades/pclouds_loop3.mp4?v=5",
+     "assets/img/obs/missions_pleiades/pclouds_loop4.mp4?v=5"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pclouds_fin.mp4?v=5",
+   "finLoop": "assets/img/obs/missions_pleiades/pclouds_joy.mp4?v=5",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pmill": {
+   "off": "assets/img/obs/missions_pleiades/pmill_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    150,
+    40,
+    1250,
+    820
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pmill_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     1.0,
+     6.83,
+     11.0,
+     16.67,
+     20.83
+    ],
+    "focus": [
+     0.32,
+     0.4
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pmill_loop0.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pmill_loop1.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pmill_loop2.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pmill_loop3.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pmill_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pmill_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_pleiades/pmill_joy.mp4?v=2",
+   "guide": [
+    230,
+    1000
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pkites": {
+   "off": "assets/img/obs/missions_pleiades/pkites_off.webp?v=6",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    40,
+    70,
+    1500,
+    843
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pkites_seq.mp4?v=6",
+    "cuts": [
+     0.0,
+     5.042,
+     10.083,
+     15.125,
+     20.167,
+     25.208
+    ],
+    "lands": [
+     3.13,
+     8.17,
+     13.21,
+     18.25,
+     23.29
+    ],
+    "focus": [
+     0.45,
+     0.4
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pkites_loop0.mp4?v=6",
+     "assets/img/obs/missions_pleiades/pkites_loop1.mp4?v=6",
+     "assets/img/obs/missions_pleiades/pkites_loop2.mp4?v=6",
+     "assets/img/obs/missions_pleiades/pkites_loop3.mp4?v=6",
+     "assets/img/obs/missions_pleiades/pkites_loop4.mp4?v=6"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pkites_fin.mp4?v=6",
+   "finLoop": "assets/img/obs/missions_pleiades/pkites_joy.mp4?v=6",
+   "guide": [
+    105,
+    1015
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "plaundry": {
+   "off": "assets/img/obs/missions_pleiades/plaundry_off.webp?v=3",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    30,
+    40,
+    1500,
+    830
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/plaundry_seq.mp4?v=3",
+    "cuts": [
+     0.0,
+     5.042,
+     10.083,
+     15.125,
+     20.167,
+     25.208
+    ],
+    "lands": [
+     3.13,
+     8.17,
+     13.21,
+     18.25,
+     23.29
+    ],
+    "focus": [
+     0.55,
+     0.3
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/plaundry_loop0.mp4?v=3",
+     "assets/img/obs/missions_pleiades/plaundry_loop1.mp4?v=3",
+     "assets/img/obs/missions_pleiades/plaundry_loop2.mp4?v=3",
+     "assets/img/obs/missions_pleiades/plaundry_loop3.mp4?v=3",
+     "assets/img/obs/missions_pleiades/plaundry_loop4.mp4?v=3"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/plaundry_fin.mp4?v=3",
+   "finLoop": "assets/img/obs/missions_pleiades/plaundry_joy.mp4?v=3",
+   "guide": [
+    105,
+    1015
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pgarden": {
+   "off": "assets/img/obs/missions_pleiades/pgarden_off.webp?v=4",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    900
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pgarden_seq.mp4?v=4",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     3.67,
+     8.79,
+     13.29,
+     18.63,
+     23.67
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pgarden_loop0.mp4?v=4",
+     "assets/img/obs/missions_pleiades/pgarden_loop1.mp4?v=4",
+     "assets/img/obs/missions_pleiades/pgarden_loop2.mp4?v=4",
+     "assets/img/obs/missions_pleiades/pgarden_loop3.mp4?v=4",
+     "assets/img/obs/missions_pleiades/pgarden_loop4.mp4?v=4"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pgarden_fin.mp4?v=4",
+   "finLoop": "assets/img/obs/missions_pleiades/pgarden_joy.mp4?v=4",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pbubbles": {
+   "off": "assets/img/obs/missions_pleiades/pbubbles_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    10,
+    1520,
+    760
+   ],
+   "sound": "glass",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pbubbles_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     4.38,
+     10.0,
+     14.67,
+     19.79,
+     24.25
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pbubbles_loop0.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pbubbles_loop1.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pbubbles_loop2.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pbubbles_loop3.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pbubbles_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pbubbles_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_pleiades/pbubbles_joy.mp4?v=2",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pfalls": {
+   "off": "assets/img/obs/missions_pleiades/pfalls_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    0,
+    1520,
+    750
+   ],
+   "sound": "glass",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pfalls_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     4.83,
+     9.08,
+     14.67,
+     17.83,
+     24.96
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pfalls_loop0.mp4?v=1",
+     "assets/img/obs/missions_pleiades/pfalls_loop1.mp4?v=1",
+     "assets/img/obs/missions_pleiades/pfalls_loop2.mp4?v=1",
+     "assets/img/obs/missions_pleiades/pfalls_loop3.mp4?v=1",
+     "assets/img/obs/missions_pleiades/pfalls_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pfalls_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_pleiades/pfalls_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "ppost": {
+   "off": "assets/img/obs/missions_pleiades/ppost_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    40,
+    1520,
+    820
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/ppost_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     4.38,
+     9.63,
+     14.67,
+     19.96,
+     25.0
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/ppost_loop0.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppost_loop1.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppost_loop2.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppost_loop3.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppost_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/ppost_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_pleiades/ppost_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "ppicnic": {
+   "off": "assets/img/obs/missions_pleiades/ppicnic_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    30,
+    1520,
+    830
+   ],
+   "sound": "wood",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/ppicnic_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     5.167,
+     10.333,
+     15.5,
+     20.667,
+     25.833
+    ],
+    "lands": [
+     3.62,
+     8.38,
+     13.63,
+     18.67,
+     23.58
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/ppicnic_loop0.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppicnic_loop1.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppicnic_loop2.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppicnic_loop3.mp4?v=1",
+     "assets/img/obs/missions_pleiades/ppicnic_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/ppicnic_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_pleiades/ppicnic_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pfair": {
+   "off": "assets/img/obs/missions_pleiades/pfair_off.webp?v=3",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    100,
+    1520,
+    980
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pfair_seq.mp4?v=4",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.83,
+     18.88,
+     28.0,
+     36.21
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pfair_loop0.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pfair_loop1.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pfair_loop2.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pfair_loop3.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pfair_loop4.mp4?v=3"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pfair_fin.mp4?v=4",
+   "finLoop": "assets/img/obs/missions_pleiades/pfair_joy.mp4?v=4",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "ptrain": {
+   "off": "assets/img/obs/missions_pleiades/ptrain_off.webp?v=8",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    40,
+    1520,
+    960
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/ptrain_seq.mp4?v=8",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     5.0,
+     13.08,
+     20.33,
+     26.5,
+     36.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/ptrain_loop0.mp4?v=8",
+     "assets/img/obs/missions_pleiades/ptrain_loop1.mp4?v=8",
+     "assets/img/obs/missions_pleiades/ptrain_loop2.mp4?v=8",
+     "assets/img/obs/missions_pleiades/ptrain_loop3.mp4?v=8",
+     "assets/img/obs/missions_pleiades/ptrain_loop4.mp4?v=8"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/ptrain_fin.mp4?v=8",
+   "finLoop": "assets/img/obs/missions_pleiades/ptrain_joy.mp4?v=8",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "pparade": {
+   "off": "assets/img/obs/missions_pleiades/pparade_off.webp?v=3",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    0,
+    1520,
+    880
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pparade_seq.mp4?v=3",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     2.3,
+     9.59,
+     17.48,
+     24.18,
+     31.47
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pparade_loop0.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pparade_loop1.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pparade_loop2.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pparade_loop3.mp4?v=3",
+     "assets/img/obs/missions_pleiades/pparade_loop4.mp4?v=3"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pparade_fin.mp4?v=3",
+   "finLoop": "assets/img/obs/missions_pleiades/pparade_joy.mp4?v=3",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "psisters": {
+   "off": "assets/img/obs/missions_pleiades/psisters_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    50,
+    1520,
+    726
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/psisters_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     1.8,
+     9.09,
+     16.38,
+     23.68,
+     30.97
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/psisters_loop0.mp4?v=2",
+     "assets/img/obs/missions_pleiades/psisters_loop1.mp4?v=2",
+     "assets/img/obs/missions_pleiades/psisters_loop2.mp4?v=2",
+     "assets/img/obs/missions_pleiades/psisters_loop3.mp4?v=2",
+     "assets/img/obs/missions_pleiades/psisters_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/psisters_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_pleiades/psisters_joy.mp4?v=2",
+   "guide": [
+    90,
+    1010
+   ],
+   "melody": []
+  },
+  "pship": {
+   "off": "assets/img/obs/missions_pleiades/pship_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    0,
+    1520,
+    640
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_pleiades/pship_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     2.6,
+     9.89,
+     17.18,
+     24.48,
+     31.77
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_pleiades/pship_loop0.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pship_loop1.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pship_loop2.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pship_loop3.mp4?v=2",
+     "assets/img/obs/missions_pleiades/pship_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_pleiades/pship_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_pleiades/pship_joy.mp4?v=2",
+   "guide": [
+    1450,
+    1000
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "alost": {
+   "off": "assets/img/obs/missions_andromeda/alost_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    0,
+    1520,
+    880
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/alost_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.5,
+     11.79,
+     19.08,
+     26.38,
+     33.67
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/alost_loop0.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost_loop1.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost_loop2.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost_loop3.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/alost_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_andromeda/alost_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": []
+  },
+  "alost2": {
+   "off": "assets/img/obs/missions_andromeda/alost2_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    0,
+    1520,
+    880
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/alost2_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0
+    ],
+    "lands": [
+     3.3,
+     9.3,
+     15.3,
+     21.3,
+     27.3
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/alost2_loop0.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost2_loop1.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost2_loop2.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost2_loop3.mp4?v=1",
+     "assets/img/obs/missions_andromeda/alost2_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/alost2_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_andromeda/alost2_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": []
+  },
+  "acomet": {
+   "off": "assets/img/obs/missions_andromeda/acomet_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/acomet_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.5,
+     11.79,
+     19.08,
+     26.38,
+     33.67
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/acomet_loop0.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acomet_loop1.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acomet_loop2.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acomet_loop3.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acomet_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/acomet_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_andromeda/acomet_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "ahide": {
+   "off": "assets/img/obs/missions_andromeda/ahide_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/ahide_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     3.0,
+     10.29,
+     17.58,
+     24.88,
+     32.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/ahide_loop0.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahide_loop1.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahide_loop2.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahide_loop3.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahide_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/ahide_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_andromeda/ahide_joy.mp4?v=2",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "acastle": {
+   "off": "assets/img/obs/missions_andromeda/acastle_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/acastle_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.29,
+     18.58,
+     25.88,
+     33.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/acastle_loop0.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acastle_loop1.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acastle_loop2.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acastle_loop3.mp4?v=1",
+     "assets/img/obs/missions_andromeda/acastle_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/acastle_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_andromeda/acastle_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "afriends": {
+   "off": "assets/img/obs/missions_andromeda/afriends_off.webp?v=3",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/afriends_seq.mp4?v=3",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.29,
+     18.58,
+     25.88,
+     33.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/afriends_loop0.mp4?v=3",
+     "assets/img/obs/missions_andromeda/afriends_loop1.mp4?v=3",
+     "assets/img/obs/missions_andromeda/afriends_loop2.mp4?v=3",
+     "assets/img/obs/missions_andromeda/afriends_loop3.mp4?v=3",
+     "assets/img/obs/missions_andromeda/afriends_loop4.mp4?v=3"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/afriends_fin.mp4?v=3",
+   "finLoop": "assets/img/obs/missions_andromeda/afriends_joy.mp4?v=3",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "awhale": {
+   "off": "assets/img/obs/missions_andromeda/awhale_off.webp?v=1",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/awhale_seq.mp4?v=1",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.29,
+     18.58,
+     25.88,
+     33.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/awhale_loop0.mp4?v=1",
+     "assets/img/obs/missions_andromeda/awhale_loop1.mp4?v=1",
+     "assets/img/obs/missions_andromeda/awhale_loop2.mp4?v=1",
+     "assets/img/obs/missions_andromeda/awhale_loop3.mp4?v=1",
+     "assets/img/obs/missions_andromeda/awhale_loop4.mp4?v=1"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/awhale_fin.mp4?v=1",
+   "finLoop": "assets/img/obs/missions_andromeda/awhale_joy.mp4?v=1",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "anight": {
+   "off": "assets/img/obs/missions_andromeda/anight_off.webp?v=6",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/anight_seq.mp4?v=6",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.29,
+     18.58,
+     25.88,
+     33.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/anight_loop0.mp4?v=6",
+     "assets/img/obs/missions_andromeda/anight_loop1.mp4?v=6",
+     "assets/img/obs/missions_andromeda/anight_loop2.mp4?v=6",
+     "assets/img/obs/missions_andromeda/anight_loop3.mp4?v=6",
+     "assets/img/obs/missions_andromeda/anight_loop4.mp4?v=6"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/anight_fin.mp4?v=6",
+   "finLoop": "assets/img/obs/missions_andromeda/anight_joy.mp4?v=6",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  },
+  "ahouse": {
+   "off": "assets/img/obs/missions_andromeda/ahouse_off.webp?v=2",
+   "W": 1536,
+   "H": 1024,
+   "focus": [
+    20,
+    60,
+    1520,
+    842
+   ],
+   "sound": "bell",
+   "pieces": [
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "src": "assets/img/obs/missions_pleiades/../missions_orion2/igloo3_blank.png",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "h": 2
+    }
+   ],
+   "seq": {
+    "src": "assets/img/obs/missions_andromeda/ahouse_seq.mp4?v=2",
+    "cuts": [
+     0.0,
+     7.292,
+     14.583,
+     21.875,
+     29.167,
+     36.458
+    ],
+    "lands": [
+     4.0,
+     11.29,
+     18.58,
+     25.88,
+     33.17
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0,
+    "loops": [
+     "assets/img/obs/missions_andromeda/ahouse_loop0.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahouse_loop1.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahouse_loop2.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahouse_loop3.mp4?v=2",
+     "assets/img/obs/missions_andromeda/ahouse_loop4.mp4?v=2"
+    ]
+   },
+   "fin": "assets/img/obs/missions_andromeda/ahouse_fin.mp4?v=2",
+   "finLoop": "assets/img/obs/missions_andromeda/ahouse_joy.mp4?v=2",
+   "guide": [
+    240,
+    1010
+   ],
+   "melody": [],
+   "fit": true
+  }
+ },
+ "at": {
+  "19": "otwins",
+  "12": "igloo",
+  "13": "slide",
+  "14": "bells",
+  "15": "baskets",
+  "16": "nest",
+  "17": "ship",
+  "18": "osnow",
+  "20": "oballoon",
+  "1": "bridge",
+  "2": "abells",
+  "3": "village",
+  "4": "apath",
+  "5": "stairs",
+  "6": "atree",
+  "7": "ajar",
+  "8": "aboat",
+  "9": "aswing",
+  "10": "aballoon",
+  "11": "aclouds",
+  "21": "ptower",
+  "22": "pclouds",
+  "23": "pmill",
+  "24": "pkites",
+  "25": "plaundry",
+  "26": "pgarden",
+  "27": "pbubbles",
+  "28": "pfalls",
+  "29": "ppost",
+  "30": "ppicnic",
+  "31": "pfair",
+  "32": "ptrain",
+  "33": "pparade",
+  "34": "pship",
+  "35": "acomet",
+  "36": "ahide",
+  "37": "acastle",
+  "38": "afriends",
+  "39": "awhale",
+  "40": "ahouse",
+  "41": "anight"
+ }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Курсът с AI тутора</title>
+<!-- 23.12.2026 (собственичката): „страница с целия курс на обучение с AI тутора със старт от стаята в обсерваторията; уроците напред/назад за преглед; от друг компютър и телефон“.
+     Демо профилът „Ния“ (формат AI, 5 г.): за урок N уменията преди него се отбелязват като усвоени, фенерите 1…N−1 светят и обсерваторията тръгва от стаята. Данните остават в браузъра. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0d1030; --bar: #161a45; --ink: #f4f1ff; --mut: #b9b4dd; --acc: #F5C04A; --line: #ffffff22; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 700 15px "Nunito", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  header { display: flex; align-items: center; gap: 8px; padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); background: var(--bar); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 6px 0 0; white-space: nowrap; color: var(--acc); }
+  button, select { font: inherit; color: var(--ink); background: #ffffff14; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; min-height: 36px; cursor: pointer; }
+  button:hover, select:hover { background: #ffffff22; }
+  button:disabled { opacity: .35; cursor: default; }
+  select { max-width: min(62vw, 380px); }
+  select option { background: var(--bar); }
+  .nav { display: flex; gap: 6px; align-items: center; }
+  .tools { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+  .hint { color: var(--mut); font-size: 13px; padding: 4px 10px 6px; background: var(--bar); }
+  main { flex: 1; position: relative; min-height: 0; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .load { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--mut); font-size: 18px; z-index: 2; }
+  .load[hidden] { display: none; }
+  @media (max-width: 640px) { header { flex-wrap: nowrap; gap: 5px; padding-left: 6px; padding-right: 6px; } header h1, .hint { display: none; } .tools { margin-left: 0; gap: 5px; } .tools .lbl { display: none; } select#pick { max-width: 34vw; min-width: 0; } body { overflow-x: hidden; } button, select { padding: 6px 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Курсът с AI тутора</h1>
+  <div class="nav">
+    <button id="prev" type="button" aria-label="Предишният урок">◀</button>
+    <select id="pick" aria-label="Урок"></select>
+    <button id="next" type="button" aria-label="Следващият урок">▶</button>
+  </div>
+  <div class="tools">
+    <button id="room" type="button" title="Урокът отначало – от стаята">⟲ <span class="lbl">Отначало</span></button>
+    <button id="part" type="button" title="Добавя следващата част от мисията (като при верен отговор)">★ <span class="lbl">Част от мисията</span></button>
+    <select id="guide" aria-label="Водач"><option value="zori">Зори</option><option value="zorko">Зорко</option></select>
+  </div>
+</header>
+<div class="hint" id="hint">Урокът започва от стаята в обсерваторията: натисни „Продължи“, за да тръгнеш към планетата. „★ Част от мисията“ показва следващата част, без да решаваш задачи.</div>
+<main>
+  <div class="load" id="load">Зареждам урока…</div>
+  <iframe id="obs" title="Обсерваторията" allow="autoplay; fullscreen"></iframe>
+</main>
+<script>
+(() => {
+  // уроците на AI тутора (вариант Б, 5–6 г.): планетата и първото умение на всеки урок (SKILL_LESSON в js/obs/app.js)
+  const PL = [["Аврора", 1, 11], ["Орион", 12, 20], ["Плеяди", 21, 34], ["Андромеда", 35, 41]];
+  const SK = { 1: "P1", 2: "P3", 3: "P4", 4: "P5", 5: "PN", 6: "P7", 7: "P8", 8: "P9", 9: "T1", 10: "PT", 11: "CH", 12: "B4", 13: "MB4", 14: "B3", 15: "MB3", 16: "B2", 17: "MB2", 18: "B1", 19: "MB1", 20: "BN",
+    21: "F0", 22: "F98", 23: "MF98", 24: "F76", 25: "MF76", 26: "F5", 27: "MF5", 28: "F43", 29: "MF43", 30: "F21", 31: "MF21", 32: "FX", 33: "MFX", 34: "FN", 35: "FB98", 36: "MFB98", 37: "FB76", 38: "MFB76", 39: "AZP", 40: "AZM", 41: "AZ" };
+  const NIGHT = new Set([11, 20, 34, 39, 40, 41]), N = 41, P_ID = "nia";
+  const $ = (s) => document.querySelector(s), fr = $("#obs"), pick = $("#pick"), load = $("#load");
+  const reg = (n) => PL.findIndex(([, a, z]) => n >= a && n <= z);
+  for (let n = 1; n <= N; n++) { const o = document.createElement("option"); o.value = n; o.textContent = `Урок ${n} · ${PL[reg(n)][0]}${NIGHT.has(n) ? " · Звездна нощ" : ""}`; pick.appendChild(o); }
+  const store = (k, v) => { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  let cur = Math.min(N, Math.max(1, +(new URLSearchParams(location.search).get("u") || location.hash.replace("#u", "") || get("kurs.lesson") || 1))) || 1;
+  $("#guide").value = get("kurs.guide") || "zori";
+  const base = () => `observatory.html?p=${P_ID}&scene=1`;
+  const wait = (test, ms = 15000) => new Promise((res, rej) => { const t0 = Date.now(); (function loop() { let ok = false; try { ok = test(); } catch (e) {} if (ok) return res(); if (Date.now() - t0 > ms) return rej(new Error("timeout")); setTimeout(loop, 150); })(); });
+  // в обсерваторията (същият адрес): профилът – урок n е текущият, всичко преди него е усвоено, планетите преди него са посетени
+  function setup(w, n, guide) {
+    const P = w.OBS.profile(), TU = w.MA_TUTOR, r = reg(n), names = ["aurora", "orion", "pleiades", "andromeda"];
+    P.format = "ai"; P.formatSet = true; P.group = "5"; P.guide = guide; P.av = P.av || "n1"; P.seen = Object.assign({}, P.seen || {});
+    names.forEach((x, i) => { if (i <= r) P.seen[x] = 1; if (i < r) P.seen["pl_" + x] = 1; });
+    P.tutor = TU.newState(); const st = P.tutor, o = TU.BY[SK[n]].order, far = Date.now() + 30 * 864e5;
+    TU.SKILLS.forEach(s => { st.skills[s.id] = { id: s.id, status: s.order < o ? "mastered" : "locked", tries: [], tried: [], strategy: null, errRun: 0, sessionsNoProgress: 0, nextReview: s.order < o ? far : null }; });
+    st.lastCheck = Date.now(); TU.refresh(st);
+    P.b = {}; for (let i = 1; i < n; i++) P.b[i] = 3; P.classAt = n; P.cur = n; P.missions = {}; P.treports = [];
+    const db = JSON.parse(w.localStorage.getItem("obs.proto.v3") || "{}"); db[P_ID] = P; w.localStorage.setItem("obs.proto.v3", JSON.stringify(db)); w.localStorage.setItem("obs.scene.v1." + P_ID, "5");
+  }
+  let busy = 0;
+  async function open(n) {
+    cur = n; const my = ++busy; pick.value = n; $("#prev").disabled = n <= 1; $("#next").disabled = n >= N; load.hidden = false; load.textContent = `Зареждам урок ${n}…`;
+    store("kurs.lesson", String(n)); history.replaceState(null, "", "#u" + n);
+    fr.src = base() + "&reset=1&voice=0&k=" + Date.now();
+    try {
+      await new Promise(r => fr.onload = r); if (my !== busy) return;
+      await wait(() => fr.contentWindow.OBS && fr.contentWindow.MA_TUTOR && fr.contentWindow.OBS.profile()); if (my !== busy) return;
+      setup(fr.contentWindow, n, $("#guide").value);
+      fr.onload = () => { if (my === busy) load.hidden = true; };
+      fr.src = base() + "&k=" + Date.now();
+    } catch (e) { load.textContent = "Урокът не се зареди – опитай пак (⟲ Отначало)."; }
+  }
+  pick.onchange = () => open(+pick.value);
+  $("#prev").onclick = () => cur > 1 && open(cur - 1);
+  $("#next").onclick = () => cur < N && open(cur + 1);
+  $("#room").onclick = () => open(cur);
+  $("#guide").onchange = () => { store("kurs.guide", $("#guide").value); open(cur); };
+  $("#part").onclick = () => { try { const O = fr.contentWindow.OBS; if (O && O._mreward) O._mreward(1); } catch (e) {} };
+  addEventListener("keydown", (e) => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowLeft" && e.altKey) $("#prev").click(); if (e.key === "ArrowRight" && e.altKey) $("#next").click(); });
+  open(cur);
+})();
+</script>
+</body>
+</html>

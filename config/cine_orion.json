@@ -1,0 +1,155 @@
+{
+ "stations": [
+  {
+   "loop": "assets/cine/orion2/loop1.mp4",
+   "on": "assets/cine/orion2/st1_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st1_mask.png?v=2",
+   "depth": "assets/cine/orion2/st1_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.8275,
+    0.5713
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop2.mp4",
+   "on": "assets/cine/orion2/st2_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st2_mask.png?v=2",
+   "depth": "assets/cine/orion2/st2_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.8105,
+    0.5771
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop3.mp4",
+   "on": "assets/cine/orion2/st3_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st3_mask.png?v=2",
+   "depth": "assets/cine/orion2/st3_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7663,
+    0.5869
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop4.mp4",
+   "on": "assets/cine/orion2/st4_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st4_mask.png?v=2",
+   "depth": "assets/cine/orion2/st4_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.8066,
+    0.5234
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop5.mp4",
+   "on": "assets/cine/orion2/st5_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st5_mask.png?v=2",
+   "depth": "assets/cine/orion2/st5_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7031,
+    0.54
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop6.mp4",
+   "on": "assets/cine/orion2/st6_on.jpg",
+   "mask": "assets/cine/orion2/st6_mask.png",
+   "depth": "assets/cine/orion2/st6_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.8509,
+    0.5791
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop7.mp4",
+   "on": "assets/cine/orion2/st7_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st7_mask.png?v=2",
+   "depth": "assets/cine/orion2/st7_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.8542,
+    0.6553
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop8.mp4",
+   "on": "assets/cine/orion2/st8_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st8_mask.png?v=2",
+   "depth": "assets/cine/orion2/st8_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.819,
+    0.502
+   ]
+  },
+  {
+   "loop": "assets/cine/orion2/loop9.mp4",
+   "on": "assets/cine/orion2/st9_on.jpg?v=2",
+   "mask": "assets/cine/orion2/st9_mask.png?v=2",
+   "depth": "assets/cine/orion2/st9_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7396,
+    0.2998
+   ]
+  }
+ ],
+ "go": [
+  [
+   0,
+   1,
+   "assets/cine/orion2/go12.mp4"
+  ],
+  [
+   1,
+   2,
+   "assets/cine/orion2/go23.mp4"
+  ],
+  [
+   2,
+   3,
+   "assets/cine/orion2/go34.mp4"
+  ],
+  [
+   3,
+   4,
+   "assets/cine/orion2/go45.mp4"
+  ],
+  [
+   4,
+   5,
+   "assets/cine/orion2/go56.mp4"
+  ],
+  [
+   5,
+   6,
+   "assets/cine/orion2/go67.mp4"
+  ],
+  [
+   6,
+   7,
+   "assets/cine/orion2/go78.mp4"
+  ],
+  [
+   7,
+   8,
+   "assets/cine/orion2/go89.mp4"
+  ]
+ ],
+ "ride": true
+}

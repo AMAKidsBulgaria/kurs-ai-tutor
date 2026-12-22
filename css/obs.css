@@ -1,0 +1,638 @@
+/* Звездна обсерватория – нощ, злато, големи бутони за 5–6-годишни (таблет хоризонтално; работи и на телефон) */
+:root { --night: #12163A; --night2: #232A63; --gold: #F5C04A; --ink: #F7F1E3; --muted: #B9B4D8; --earth-on: #F2A23A; --off: #5A5F8E; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--night); color: var(--ink); font-family: "Nunito", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; overflow: hidden; }
+button { font-family: inherit; cursor: pointer; }
+.o-scr { position: fixed; inset: 0; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+/* профили */
+.o-profiles { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(ellipse at 50% 20%, var(--night2), var(--night) 70%); }
+.o-ptitle { font: 900 clamp(26px, 4vw, 40px) "Nunito"; color: var(--gold); text-align: center; }
+.o-plist { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.o-pcard { width: min(30vw, 200px); background: #ffffff10; border: 3px solid #ffffff26; border-radius: 24px; padding: 14px 10px; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.o-pcard img { height: min(26vh, 190px); }
+.o-pcard b { font-size: 24px; } .o-pcard span { color: var(--gold); font-weight: 800; }
+.o-pcard:active { transform: scale(.97); }
+.o-note { color: var(--muted); font-size: 13px; } .o-link { background: none; border: 0; color: var(--muted); text-decoration: underline; }
+/* обсерваторията */
+.o-home .o-bg { position: absolute; inset: 0; background: url(../assets/img/obs/home.jpg) center 60% / cover no-repeat; }
+.o-window { position: absolute; left: 50%; top: 4%; width: min(46vw, 66vh); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 10px #4a3420, 0 0 40px #F5C04A33; cursor: pointer; background: #0d1030; }
+.o-window .o-sky { width: 100%; height: 100%; }
+.o-top { position: absolute; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: center; }
+.o-me { display: flex; align-items: center; gap: 8px; background: #0d1030cc; border: 2px solid #ffffff30; border-radius: 99px; padding: 4px 14px 4px 4px; color: var(--ink); font-size: 18px; }
+.o-me img { height: 40px; width: 40px; object-fit: cover; object-position: top; border-radius: 50%; background: #ffffff20; }
+.o-area { background: #0d1030cc; border-radius: 99px; padding: 6px 14px; color: var(--gold); font-weight: 900; letter-spacing: .04em; }
+.o-stage { position: absolute; left: 0; right: 0; bottom: 4%; display: flex; justify-content: center; align-items: flex-end; gap: 4vw; pointer-events: none; }
+.o-stage .o-zori { height: min(42vh, 360px); filter: drop-shadow(0 10px 16px #0009); }
+.o-stage .o-kid { height: min(36vh, 300px); filter: drop-shadow(0 10px 16px #0009); }
+.o-home .o-say { position: absolute; left: 6%; bottom: 46%; max-width: 30vw; }
+.o-say { background: var(--ink); color: #2B2140; font: 800 clamp(16px, 2vw, 21px)/1.3 "Nunito"; border-radius: 18px; padding: 10px 16px; box-shadow: 0 6px 16px #0007; }
+.o-say:empty { display: none; }
+.o-cta { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 6%; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.o-go { background: var(--gold); color: #2B2140; border: 0; border-radius: 22px; padding: 14px 24px; font: 900 clamp(20px, 2.6vw, 28px) "Nunito"; box-shadow: 0 6px 0 #a87a1c, 0 10px 24px #0008; display: flex; flex-direction: column; align-items: flex-start; }
+.o-go small { font: 800 15px "Nunito"; opacity: .8; }
+.o-go.sm { font-size: 20px; padding: 10px 18px; }
+.o-go:active { transform: translateY(3px); box-shadow: 0 3px 0 #a87a1c; }
+.o-sec { background: #0d1030cc; color: var(--ink); border: 2px solid #ffffff40; border-radius: 18px; padding: 10px 18px; font: 800 18px "Nunito"; }
+/* небето */
+.o-sky { display: block; width: 100%; height: 100%; }
+.o-ln { stroke: #7F86B855; stroke-width: 2; stroke-dasharray: 5 7; } .o-ln.lit { stroke: #F5C04A99; stroke-dasharray: none; }
+.o-core { fill: #4A5088; } .o-core.lv1 { fill: #C9A24A; } .o-core.lv2 { fill: #EDB840; } .o-core.lv3 { fill: #FFD970; }
+.o-halo { fill: none; stroke: #FFE9A8; stroke-width: 2; stroke-dasharray: 3 5; opacity: .9; }
+.o-ring { fill: none; stroke: #fff; stroke-width: 2.5; animation: oring 1.6s ease-in-out infinite; }
+@keyframes oring { 50% { opacity: .25; } }
+.o-star { cursor: pointer; } .o-star.locked .o-core { fill: #2E3366; } .o-star.locked .o-lab { fill: #6E73A3; }
+.o-lab { font: 800 20px "Nunito"; fill: var(--ink); }
+.o-cname { font: 900 30px "Nunito"; fill: var(--gold); } .o-csub { font: 800 18px "Nunito"; fill: var(--muted); }
+.o-far circle { opacity: .7; } .o-far text { font: 800 20px "Nunito"; fill: #9AA0D0; } .o-far .o-farsub { font-size: 15px; fill: #6E73A3; }
+.o-star.pulse .o-core { animation: opulse 1s ease-in-out 3; transform-box: fill-box; transform-origin: center; }
+@keyframes opulse { 50% { transform: scale(1.8); } }
+/* картата */
+.o-map { background: radial-gradient(ellipse at 40% 30%, var(--night2), var(--night) 75%); display: flex; flex-direction: column; gap: 6px; }
+.o-maptop { display: flex; align-items: center; gap: 14px; }
+.o-back { background: #ffffff14; border: 2px solid #ffffff30; color: var(--ink); border-radius: 14px; padding: 8px 14px; font: 800 17px "Nunito"; }
+.o-mt { font: 900 30px "Nunito"; color: var(--gold); line-height: 1; } .o-ms { color: var(--muted); font-weight: 700; }
+.o-mapwrap { flex: 1; min-height: 0; overflow-x: auto; }
+.o-mapwrap .o-sky { min-width: 760px; }
+.o-card { position: absolute; right: max(16px, env(safe-area-inset-right)); top: 80px; width: min(340px, 90vw); background: #1C2150f2; border: 2px solid #ffffff30; border-radius: 22px; padding: 16px 18px; box-shadow: 0 10px 30px #000a; }
+.o-x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: var(--muted); font-size: 20px; }
+.o-ct { font: 900 26px "Nunito"; color: var(--gold); } .o-cs { color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.o-bars { display: grid; gap: 6px; margin: 8px 0 12px; } .o-bar { display: flex; align-items: center; gap: 10px; font-weight: 800; } .o-bar span { width: 76px; }
+.o-bar b { flex: 1; height: 12px; border-radius: 99px; background: #ffffff1c; } .o-bar b.on { background: var(--gold); box-shadow: 0 0 10px #F5C04A88; }
+.o-hl { color: #FFE9A8; font-weight: 800; }
+.o-legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-weight: 700; font-size: 14px; }
+.o-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.o-legend .lv1 { background: #C9A24A; } .o-legend .lv3 { background: #FFD970; box-shadow: 0 0 8px #FFD970; } .o-legend .halo { border: 2px dashed #FFE9A8; }
+/* мисията */
+.o-mis { background: radial-gradient(ellipse at 50% 0%, var(--night2), var(--night) 70%); display: flex; flex-direction: column; gap: 10px; }
+.o-mtop { display: flex; align-items: center; gap: 14px; }
+.o-pips { flex: 1; display: flex; gap: 8px; } .o-pips b { flex: 1; height: 12px; border-radius: 99px; background: #ffffff1f; } .o-pips b.d { background: var(--gold); } .o-pips b.c { background: #F5C04A88; animation: oring 1.6s infinite; }
+.o-mname { font: 900 20px "Nunito"; color: var(--gold); }
+.o-mbody { flex: 1; min-height: 0; display: flex; gap: 14px; align-items: center; }
+.o-mz { width: min(28vw, 260px); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.o-mz .o-zori { height: min(40vh, 300px); filter: drop-shadow(0 8px 14px #0008); }
+.o-mwork { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.o-flash { height: min(56vh, 420px); aspect-ratio: 280 / 560; display: grid; place-items: center; }
+.o-flash .o-ab { height: 100%; width: auto; }
+.o-q { font: 900 120px "Nunito"; color: #ffffff30; border: 4px dashed #ffffff26; border-radius: 24px; }
+.o-ab { display: block; touch-action: none; }
+.o-ab path { fill: var(--off); stroke: #0003; stroke-width: 3; } .o-ab path.on { fill: var(--earth-on); } .o-ab path.on.h { fill: var(--gold); }
+.o-b { transition: transform .3s cubic-bezier(.3,1.2,.5,1); cursor: pointer; }
+.o-abhost { height: min(54vh, 420px); } .o-abhost .o-ab { height: 100%; width: auto; }
+.o-ghost { height: min(40vh, 300px); opacity: .12; } .o-ghost .o-ab { height: 100%; width: auto; }
+.o-num { font: 900 clamp(48px, 8vw, 84px)/1 "Nunito"; min-height: 1.1em; color: #8FC7FF; } .o-num.minus { color: #FF9C8A; }
+.o-ch { display: flex; gap: 14px; } .o-ch button { width: 92px; height: 92px; border-radius: 24px; border: 3px solid #ffffff40; background: #ffffff14; color: var(--ink); font: 900 44px "Nunito"; }
+.o-ch button.ok { background: #2E9E5B; border-color: #2E9E5B; } .o-ch button.no { background: #B04A3A; border-color: #B04A3A; }
+.o-row { display: flex; gap: 10px; } .o-done { background: #2E9E5B; color: #fff; border: 0; border-radius: 18px; padding: 12px 26px; font: 900 24px "Nunito"; box-shadow: 0 5px 0 #1d6b3c; }
+.o-cnt { height: min(48vh, 340px); width: auto; max-width: 100%; }
+/* откритие */
+.o-end { background: var(--night); display: flex; align-items: flex-end; justify-content: center; gap: 20px; }
+.o-endsky { position: absolute; inset: 0; opacity: .9; } .o-endsky .o-sky { width: 100%; height: 100%; }
+.o-endbox { position: relative; background: #12163Ae6; border: 2px solid #ffffff2a; border-radius: 28px; padding: 18px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 92vw; }
+.o-endbox .o-zori { height: min(22vh, 180px); margin-top: -90px; }
+.o-res { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; } .o-res div { text-align: center; color: var(--muted); font-weight: 700; font-size: 14px; } .o-res b { display: block; color: var(--ink); font-size: 26px; }
+.o-stars { font-size: 44px; color: var(--gold); letter-spacing: .1em; text-shadow: 0 0 16px #F5C04A88; }
+@media (max-width: 760px), (max-height: 520px) {
+  .o-window { width: min(70vw, 40vh); top: 9%; }
+  .o-home .o-say { left: 16px; right: 16px; bottom: auto; top: calc(9% + min(70vw, 40vh) + 16px); max-width: none; }
+  .o-stage { justify-content: flex-start; padding-left: 4vw; } .o-stage .o-zori { height: 26vh; } .o-stage .o-kid { height: 22vh; }
+  .o-cta { bottom: 3%; left: 16px; right: 16px; align-items: stretch; } .o-cta .o-go { align-items: center; } .o-stage { bottom: 150px; justify-content: center; }
+  .o-mbody { flex-direction: column; } .o-mz { width: auto; flex-direction: row; } .o-mz .o-zori { height: 90px; }
+  .o-ch button { width: 74px; height: 74px; font-size: 36px; }
+}
+
+/* игри */
+.o-grow { flex: 1; min-width: 0; }
+.o-maptop { flex-wrap: wrap; }
+.o-gamesbg { background: radial-gradient(ellipse at 30% 0%, #2E3680, var(--night) 70%); }
+.o-gamesbg::before, .o-game::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(2px 2px at 12% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 18%, #fff, transparent), radial-gradient(2px 2px at 40% 70%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 25% 85%, #fff, transparent), radial-gradient(2px 2px at 58% 40%, #fff, transparent); background-size: 420px 300px; animation: otw 4s ease-in-out infinite alternate; opacity: .5; }
+@keyframes otw { to { opacity: .15; } }
+.o-glist { position: relative; flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-content: center; max-width: 1100px; width: 100%; margin: 0 auto; }
+.o-gcard { position: relative; min-height: 210px; border-radius: 28px; border: 3px solid #F5C04A55; background: linear-gradient(160deg, #ffffff18, #ffffff06); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; box-shadow: 0 10px 24px #0006; animation: oin .5s cubic-bezier(.3,1.4,.5,1) both; transition: transform .15s; }
+.o-gcard:hover { transform: translateY(-4px) scale(1.02); border-color: var(--gold); box-shadow: 0 0 0 4px #F5C04A33, 0 14px 30px #0008; }
+.o-gcard:active { transform: scale(.97); }
+.o-gcard b { font: 900 23px "Nunito"; color: var(--gold); text-align: center; } .o-gcard span { font-weight: 700; color: var(--muted); }
+@keyframes oin { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+.o-gic { width: 96px; height: 96px; } .o-gic svg { width: 100%; height: 100%; overflow: visible; } .o-gic.big { width: 150px; height: 150px; flex: 0 0 auto; }
+.ic-b1 { animation: obead 2.4s ease-in-out infinite; } .ic-b2 { animation: obead 2.4s ease-in-out .6s infinite; }
+@keyframes obead { 50% { transform: translateY(-6px); } }
+.ic-card { animation: ocard 3s ease-in-out infinite; transform-origin: 42px 80px; } .ic-card2 { animation: ocard 3s ease-in-out .4s infinite reverse; transform-origin: 58px 86px; }
+@keyframes ocard { 50% { transform: rotate(-8deg); } }
+.ic-tel { animation: otel 3s ease-in-out infinite; transform-origin: 45px 50px; } @keyframes otel { 50% { transform: rotate(6deg); } }
+.ic-tw, .ic-s1, .ic-s2, .ic-s3 { animation: otwi 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .ic-s2 { animation-delay: .5s; } .ic-s3 { animation-delay: 1s; }
+@keyframes otwi { 50% { transform: scale(.75); opacity: .6; } }
+/* настройки */
+.o-set { position: relative; flex: 1; min-height: 0; display: flex; gap: 22px; align-items: center; justify-content: center; overflow: auto; }
+.o-srows { display: grid; gap: 14px; max-width: 760px; }
+.o-srow { display: grid; gap: 6px; } .o-sk { font: 900 18px "Nunito"; color: var(--gold); }
+.o-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.o-chip { border: 2px solid #ffffff38; background: #ffffff12; color: var(--ink); border-radius: 16px; padding: 8px 14px; font: 800 16px "Nunito"; min-width: 52px; transition: transform .12s; }
+.o-chip.on { background: var(--gold); border-color: var(--gold); color: #2B2140; box-shadow: 0 0 14px #F5C04A77; transform: scale(1.05); }
+.o-sbar { position: relative; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.o-sbar .o-go { flex-direction: row; }
+/* в играта */
+.o-game { background: radial-gradient(ellipse at 50% 0%, #2E3680, var(--night) 70%); }
+.o-mtop { position: relative; } .o-mbody { position: relative; }
+.o-flash.r2 { aspect-ratio: 480 / 560; } .o-flash.r3 { aspect-ratio: 680 / 560; }
+.pop { animation: opop .35s cubic-bezier(.3,1.6,.5,1); } @keyframes opop { from { transform: scale(.4); opacity: 0; } }
+.o-zori.hop { animation: ohop .6s ease; } @keyframes ohop { 30% { transform: translateY(-26px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
+.o-cs { fill: var(--gold); filter: drop-shadow(0 0 8px #F5C04A); animation: opop .4s cubic-bezier(.3,1.6,.5,1) both, otwi 1.6s ease-in-out .4s infinite; transform-box: fill-box; transform-origin: center; }
+.o-burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.o-burst i { position: absolute; width: 18px; height: 18px; margin: -9px; background: var(--gold); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: oburst .9s ease-out forwards; }
+@keyframes oburst { from { transform: translate(0, 0) scale(.4); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); opacity: 0; } }
+.o-mwork { position: relative; }
+.o-gres { font: 800 20px "Nunito"; color: var(--muted); } .o-gres b { color: var(--ink); }
+.o-stars.big span { display: inline-block; font-size: 64px; color: #ffffff22; } .o-stars.big span.on { color: var(--gold); text-shadow: 0 0 18px #F5C04A; animation: opop .5s cubic-bezier(.3,1.6,.5,1) both; }
+@media (max-width: 760px) { .o-glist { grid-template-columns: 1fr 1fr; } .o-gcard { min-height: 150px; } .o-gic { width: 64px; height: 64px; } .o-set { flex-direction: column; } .o-gic.big { width: 90px; height: 90px; } }
+
+/* учебни екрани – спокойни (ниво 3): голям абакус, „бюро“ около задачата, анимация само при обратна връзка */
+.o-mis .o-mwork { background: linear-gradient(180deg, #1B2152, #151A44); border: 3px solid #6B4E2E; box-shadow: inset 0 0 0 3px #B88A4E33, 0 12px 30px #0007; border-radius: 30px; padding: 14px; }
+.o-mis .o-mz { width: min(22vw, 210px); } .o-mis .o-mz .o-zori { height: min(30vh, 230px); }
+.o-abhost { height: min(64vh, 560px) !important; }
+.o-flash { height: min(62vh, 500px); }
+.o-ab .o-b.go path { fill: var(--gold) !important; stroke: #fff; stroke-width: 6; }
+.o-arrow line { stroke: var(--gold); stroke-width: 10; stroke-linecap: round; } .o-arrow path { fill: var(--gold); }
+.o-vid { font: 800 14px "Nunito"; color: var(--muted); border: 2px dashed #ffffff30; border-radius: 12px; padding: 6px 12px; }
+.o-mis .o-num { min-height: 1.05em; }
+/* поправи телескопа */
+.o-fixrow { display: flex; align-items: center; gap: 24px; height: 100%; } .o-fixcol { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.o-telebox { width: min(26vw, 260px); } .o-telebox.big { width: min(60vw, 480px); } .o-tele { width: 100%; height: auto; overflow: visible; }
+.o-tele g { opacity: .18; transition: opacity .5s, transform .5s; } .o-tele g.on { opacity: 1; animation: opop .5s cubic-bezier(.3,1.6,.5,1); }
+.o-tele .t-leg path { stroke: #8D6A3E; stroke-width: 9; stroke-linecap: round; fill: none; } .o-tele .t-tube rect { fill: #C9A24A; } .o-tele .t-eye rect { fill: #B88A4E; }
+.o-tele .t-lens circle { fill: #8FC7FF; stroke: #C9A24A; stroke-width: 6; } .o-tele .t-beam path { fill: #FFE9A8; }
+.o-tele.done .t-beam { animation: otwi 1.4s ease-in-out infinite; } .o-tele.done .t-lens circle { fill: #FFE9A8; filter: drop-shadow(0 0 12px #F5C04A); }
+/* звездно броене на групи по 5 */
+.o-five { fill: #ffffff08; stroke: #F5C04A55; stroke-width: 3; stroke-dasharray: 8 8; }
+@media (max-width: 760px) { .o-mis .o-mz { width: auto; } .o-fixrow { flex-direction: column; gap: 8px; } .o-telebox { width: 120px; } }
+
+/* начален екран v2: проекция от телескопа, по-голям Зори, детето = „ти“, големи бутони */
+.o-window { box-shadow: 0 0 0 10px #4a3420, 0 0 0 16px #B88A4E55, 0 0 60px #F5C04A33; }
+.o-proj { position: absolute; inset: 0; animation: orot 240s linear infinite; } @keyframes orot { to { transform: rotate(360deg); } }
+.o-glass { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 30% 25%, #ffffff22, transparent 35%), radial-gradient(circle, transparent 55%, #05071acc 100%); }
+.o-sky .tw { animation: otwi 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.o-stage .o-zori { height: min(54vh, 460px); }
+.o-kidb { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto; color: var(--ink); }
+.o-kidb span { background: #0d1030cc; border: 2px solid #ffffff30; border-radius: 99px; padding: 2px 12px; font: 800 15px "Nunito"; }
+.o-stage .o-kid { height: min(34vh, 280px); }
+.o-me span { font: 700 12px "Nunito"; color: var(--muted); }
+.o-big2 { display: flex; gap: 10px; }
+.o-bigb { width: 120px; height: 104px; border-radius: 22px; background: #0d1030dd; border: 3px solid #F5C04A66; color: var(--ink); font: 900 18px "Nunito"; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 8px 18px #0008; }
+.o-bigb svg { width: 44px; height: 44px; } .o-bigb:active { transform: scale(.96); }
+.o-plist.av { max-width: 900px; } .o-pcard.sm { width: min(17vw, 140px); } .o-pcard.sm img { height: min(20vh, 150px); } .o-pcard.on { border-color: var(--gold); box-shadow: 0 0 0 4px #F5C04A55; }
+/* карта v2 */
+.o-mist text { font: 900 34px "Nunito"; fill: #B8A8F0; opacity: .7; }
+.o-far text { font: 900 28px "Nunito"; fill: #B8A8F0; opacity: .7; }
+.o-rev { fill: none; stroke: #9FE3B8; stroke-width: 2; opacity: .8; }
+.o-mind { fill: #FFE9A8; }
+.o-legend .lk { background: #4A5088; } .o-legend .rv { border: 2px solid #9FE3B8; background: transparent; } .o-legend .mind { color: #FFE9A8; font-style: normal; width: auto; height: auto; }
+@media (max-width: 760px), (max-height: 520px) { .o-stage .o-zori { height: 30vh; } .o-bigb { width: 50%; height: 64px; flex-direction: row; } .o-big2 { width: 100%; } .o-bigb svg { width: 30px; height: 30px; } .o-pcard.sm { width: 26vw; } }
+
+/* „Звездно броене“ v2 */
+.o-cbox { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; animation: ofade .25s ease-out; }
+.o-cbox .o-cnt { width: min(100%, 560px); height: auto; max-height: 100%; }
+.o-cbox.out { animation: oout .2s ease-in forwards; } @keyframes ofade { from { opacity: 0; } } @keyframes oout { to { opacity: 0; } }
+.o-cbox .o-cs { animation: oglow 1.2s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px #F5C04A); }
+@keyframes oglow { to { filter: drop-shadow(0 0 14px #F5C04A); } }
+.o-cq { font: 900 clamp(28px, 4.4vw, 44px) "Nunito"; color: var(--ink); text-align: center; }
+.o-ch.big button { width: clamp(88px, 14vw, 130px); height: clamp(88px, 14vw, 130px); font-size: clamp(40px, 6vw, 60px); border-radius: 28px; }
+.o-ch.big button.ok { background: #2E9E5B; border-color: #2E9E5B; }
+/* бутон за възрастен – задръж 1 сек. */
+.o-adult { position: relative; overflow: hidden; } .o-adult small { opacity: .7; font-size: 12px; }
+.o-adult i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #F5C04A44; } .o-adult.hold i { width: 100%; transition: width 1s linear; }
+.o-startz .o-zori { height: min(40vh, 320px); }
+/* по-малко движение: намалени / без */
+html.o-calm .o-proj, html.o-calm .o-sky .tw, html.o-calm .o-gamesbg::before, html.o-calm .o-game::before, html.o-calm [class^="ic-"], html.o-calm .o-cbox .o-cs { animation: none !important; }
+html.o-calm .o-burst { display: none; } html.o-calm .o-zori.hop { animation: none; }
+html.o-still *, html.o-still *::before, html.o-still *::after { animation: none !important; transition: none !important; }
+html.o-still .o-burst { display: none; }
+/* приспособяване към екрана (таблети с различни пропорции, телефони) */
+.o-scr { overflow: hidden; }
+.o-map, .o-mis { min-height: 0; }
+.o-mtop { flex-wrap: nowrap; min-width: 0; } .o-mtop .o-pips { min-width: 40px; } .o-mname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32vw; }
+.o-maptop { min-width: 0; } .o-maptop .o-mt { font-size: clamp(22px, 3vw, 30px); }
+.o-mbody { min-height: 0; } .o-mwork { min-height: 0; overflow: hidden; }
+.o-abhost { height: clamp(200px, calc(100dvh - 300px), 560px) !important; }
+.o-flash { height: clamp(180px, calc(100dvh - 330px), 500px); }
+.o-mis .o-mz .o-zori { height: clamp(90px, 30vh, 230px); }
+.o-set, .o-glist { overflow: auto; }
+.o-window { width: min(46vw, 62dvh); }
+.o-stage .o-zori { height: clamp(150px, 48dvh, 460px); } .o-stage .o-kid { height: clamp(110px, 30dvh, 280px); }
+.o-cta { max-width: 44vw; }
+@media (max-aspect-ratio: 4/3) and (min-width: 761px) {   /* 4:3 и изправени таблети */
+  .o-window { width: min(56vw, 46dvh); top: 7%; }
+  .o-home .o-say { left: 4%; bottom: auto; top: calc(7% + min(56vw, 46dvh) + 14px); max-width: 44vw; }
+  .o-stage { justify-content: flex-start; padding-left: 5vw; } .o-stage .o-zori { height: clamp(150px, 34dvh, 360px); }
+  .o-mis .o-mbody { flex-direction: column; } .o-mis .o-mz { width: auto; flex-direction: row; } .o-mis .o-mz .o-zori { height: 13dvh; }
+  .o-abhost { height: clamp(200px, calc(100dvh - 380px), 560px) !important; }
+  .o-mis.o-onplanet .o-mbody { align-items: flex-end; }   /* 23.12.2026: таблет 4:3 – прозорецът с упражненията вдясно, вляво – цялата картина на мисията */
+}
+@media (max-height: 520px) {   /* телефон легнал */
+  .o-mis .o-mz { display: none; } .o-mis .o-mbody { gap: 6px; } .o-abhost { height: calc(100dvh - 170px) !important; } .o-flash { height: calc(100dvh - 190px); }
+  .o-mis .o-num { font-size: 36px; } .o-ch button { width: 64px; height: 64px; font-size: 30px; }
+}
+@media (max-width: 760px) and (min-height: 521px) {   /* телефон изправен */
+  .o-abhost { height: clamp(180px, calc(100dvh - 430px), 480px) !important; } .o-flash { height: clamp(160px, calc(100dvh - 450px), 420px); }
+}
+@media (max-width: 760px) {   /* телефон: последна дума за началния екран */
+  .o-cta { max-width: none; } .o-cta .o-go { width: 100%; flex-direction: row; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .o-stage { bottom: 186px; } .o-stage .o-zori { height: clamp(120px, 26dvh, 240px); } .o-stage .o-kid { height: clamp(90px, 19dvh, 180px); }
+  .o-mtop .o-back { padding: 6px 10px; font-size: 15px; }
+}
+
+/* „Звездно броене“ v3 – съзвездия, меко светване, звездички в лентата */
+.o-cbox .o-cnt { width: min(100%, 520px); }
+.o-cbox .o-cs { fill: var(--gold); animation: oon .3s ease-out both, oglow 1.4s ease-in-out .3s infinite alternate; }
+@keyframes oon { from { opacity: 0; transform: scale(.6); } } 
+.o-clink { stroke: #F5C04A44; stroke-width: 2; stroke-dasharray: 3 6; }
+.o-cbox.out { animation: oout .3s ease-in forwards; }
+.o-cq.soft { color: var(--muted); font-size: clamp(22px, 3.4vw, 34px); animation: ofade .3s; }
+.o-pips b.star { background: none; height: 22px; margin-top: -5px; position: relative; } .o-pips b.star::after { content: "★"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); color: var(--gold); font-size: 22px; text-shadow: 0 0 10px #F5C04A; animation: opop .4s cubic-bezier(.3,1.6,.5,1); }
+.o-pips b.star::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 99px; background: #F5C04A55; }
+
+.o-again { font: 900 clamp(18px, 2.6vw, 26px) "Nunito"; color: #8FC7FF; background: #8FC7FF1f; border: 2px solid #8FC7FF66; border-radius: 99px; padding: 4px 16px; }
+.o-ch button.tried { opacity: .35; text-decoration: line-through; }
+
+/* Б: нощно небе с мъглявини за игровото поле – приглушено в центъра, без точки в зоната за броене */
+.o-mwork.o-skyfield { background:
+  radial-gradient(ellipse 55% 40% at 50% 46%, #141A4A 0%, #141A4A00 70%),
+  radial-gradient(ellipse 45% 35% at 16% 18%, #8E5BD455 0%, #8E5BD400 70%),
+  radial-gradient(ellipse 50% 32% at 86% 82%, #3FA8D644 0%, #3FA8D600 70%),
+  linear-gradient(180deg, #0E1240, #231F66 70%, #2E2770); border-color: #4a3a7a; overflow: hidden; }
+.o-mwork.o-skyfield::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(1px 1px at 8% 12%, #fff, transparent), radial-gradient(1px 1px at 22% 70%, #fff, transparent), radial-gradient(1.2px 1.2px at 90% 20%, #fff, transparent), radial-gradient(1px 1px at 78% 62%, #fff, transparent), radial-gradient(1px 1px at 12% 88%, #fff, transparent), radial-gradient(1.2px 1.2px at 64% 8%, #fff, transparent), radial-gradient(1px 1px at 95% 90%, #fff, transparent), radial-gradient(1px 1px at 38% 6%, #fff, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 42% 40% at 50% 46%, transparent 0 75%, #000 100%); mask-image: radial-gradient(ellipse 42% 40% at 50% 46%, transparent 0 75%, #000 100%); }
+.o-mwork.o-skyfield::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q50 14 100 24 T200 22 T300 20 T400 18 V60 H0Z' fill='%23120E2E'/%3E%3Cpath d='M300 22 a18 15 0 0 1 36 0z' fill='%231d1840'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+.o-mwork.o-skyfield > * { position: relative; z-index: 1; }
+.o-cbox .o-cs { filter: none; animation: oon .35s ease-out both, oglow2 1.6s ease-in-out .35s infinite alternate; }
+@keyframes oon { from { opacity: 0; transform: scale(.6); filter: none; } to { filter: drop-shadow(0 0 8px #FFD36A); } }
+@keyframes oglow2 { from { filter: drop-shadow(0 0 8px #FFD36A); } to { filter: drop-shadow(0 0 16px #FFD36A); } }
+/* А: кратко приближаване през телескопа (тъмна тръба с пръстени → небето) */
+.o-zoom { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.o-lens { width: 46vmin; height: 46vmin; border-radius: 50%; box-shadow: 0 0 0 12px #17181e, 0 0 0 16px #3a3d48, 0 0 0 32px #202229, 0 0 0 36px #3a3d48, 0 0 0 48px #0e0f13, 0 0 0 200vmax #05060f, inset 0 0 50px 14px #000d;
+  background: radial-gradient(circle at 34% 30%, #ffffff22, transparent 30%); animation: olens 1.3s cubic-bezier(.6,0,.3,1) forwards; }
+@keyframes olens { 0% { transform: scale(.55); } 45% { transform: scale(.75); } 100% { transform: scale(5.5); opacity: 0; } }
+/* В: тих астролаб на картата */
+.o-astro circle, .o-astro line { fill: none; stroke: #8FA0FF; stroke-opacity: .07; stroke-width: 2; }
+
+/* звездни сигнали: светещ сигнал → изгасен абакус с дискретно „?“ */
+.o-flash.o-sig { animation: ofade .25s ease-out; } .o-flash.o-sig .o-ab { filter: drop-shadow(0 0 18px #F5C04A55); }
+.o-flash .o-ab { transition: opacity 2.6s ease, filter 2.6s ease; } .o-flash.o-fadeab .o-ab { opacity: .1; filter: saturate(.2); }   /* наум: абакусът избледнява пред очите на детето */
+.o-flash.o-dim { position: relative; }
+#o-work .o-flash { min-height: 0; }   /* 23.12.2026: Safari не свива елемент с aspect-ratio във flex (min-height: auto) → на айфон бутоните с отговорите излизаха под екрана */ .o-flash.o-dim .o-ab { opacity: .35; filter: saturate(.3); }
+.o-flash.o-dim span { position: absolute; inset: 0; display: grid; place-items: center; font: 900 clamp(48px, 9vw, 90px) "Nunito"; color: #ffffff55; }
+/* „Поправи телескопа“ v2: абакусът в центъра, телескопът – ясен брояч горе вдясно, „Зори показва“ */
+.o-fix { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 0; }
+.o-fixhead { width: 100%; display: flex; align-items: center; justify-content: center; position: relative; min-height: 64px; }
+.o-fixgoal { font: 900 clamp(22px, 3vw, 32px) "Nunito"; color: var(--ink); display: flex; align-items: center; gap: 14px; } .o-fixgoal .o-num { font-size: clamp(44px, 7vw, 76px); min-height: 0; }
+.o-fix .o-telebox { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: clamp(90px, 13vw, 150px); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #0d1030aa; border: 2px solid #B88A4E88; border-radius: 18px; padding: 6px 8px 4px; }
+.o-fix .o-telebox span { font: 900 15px "Nunito"; color: #FFE9A8; letter-spacing: .04em; }
+.o-tele g { opacity: 1; } .o-tele g:not(.on) * { fill: none !important; stroke: #FFE9A8aa !important; stroke-width: 4 !important; stroke-dasharray: 8 7; }
+.o-tele .t-leg:not(.on) path { stroke-width: 6 !important; }
+.o-fixmsg { font: 900 clamp(18px, 2.4vw, 24px) "Nunito"; color: #FFE9A8; min-height: 1.2em; }
+.o-fix .o-abhost { height: clamp(220px, calc(100dvh - 330px), 720px) !important; }
+.o-fix .o-done:disabled { opacity: .45; box-shadow: none; }
+.o-focus { fill: #8FC7FF14; stroke: #8FC7FF; stroke-width: 8; stroke-dasharray: 22 14; animation: ofocus 1.2s ease-in-out infinite alternate; }
+@keyframes ofocus { from { opacity: .55; } to { opacity: 1; } }
+.o-finger rect { fill: #0d1030; stroke: var(--gold); stroke-width: 4; } .o-finger text { fill: #FFE9A8; font: 900 34px "Nunito"; }
+html.o-still .o-focus { animation: none; }
+.o-fix .o-ab { overflow: visible; }
+/* „Поправи телескопа“ на по-малки екрани: броячът е в реда със задачата, етикетът с пръста – в надписа */
+.o-fixmsg i { font-style: normal; color: var(--gold); }
+@media (max-width: 1000px), (max-height: 600px) {
+  .o-fixhead { justify-content: space-between; gap: 10px; min-height: 0; } .o-fix .o-telebox { position: static; transform: none; width: 92px; flex-direction: row; padding: 4px 8px; width: 116px; }
+  .o-fix .o-telebox .o-tele { width: 56px; } .o-finger { display: none; }
+}
+@media (max-height: 520px) {
+  .o-fix { gap: 4px; } .o-fixgoal { font-size: 20px; } .o-fixgoal .o-num { font-size: 36px; } .o-fixmsg { font-size: 16px; min-height: 1.1em; }
+  .o-fix .o-abhost { height: calc(100dvh - 205px) !important; } .o-fix .o-done, .o-fix .o-rew { padding: 6px 16px; font-size: 18px; }
+}
+@media (max-width: 760px) and (min-height: 521px) { .o-fix .o-abhost { height: clamp(180px, calc(100dvh - 520px), 480px) !important; } }
+/* ===== начален екран в общата рамка (10.11): горе ⌂ · герой · програма · профил; вляво обсерваторията + „Продължи“; вдясно 2 карти ===== */
+.o-hubscr { display: flex; }
+.o-hub { flex: 1; min-width: 0; display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+.o-hhead { display: flex; align-items: center; gap: 12px; }
+.o-hh { width: 52px; height: 52px; border-radius: 50%; background: #0d1030; border: 2px solid #ffffff30; color: var(--ink); display: grid; place-items: center; font: 900 26px "Nunito"; text-decoration: none; box-shadow: 0 4px 0 #05071a; }
+.o-hz { height: 52px; width: 52px; object-fit: contain; } .o-hhead > b { font: 900 clamp(20px, 2.6vw, 28px) "Nunito"; color: var(--gold); } .o-sp { flex: 1; }
+.o-hgrid { display: grid; grid-template-columns: 1.65fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+.o-hero { grid-row: 1 / 3; position: relative; border-radius: 28px; overflow: hidden; box-shadow: 0 6px 0 #05071a, 0 0 0 2px #B88A4E66; min-height: 0; }
+.o-hbg { position: absolute; inset: 0; background: url(../assets/img/obs/home.jpg) center 55% / cover no-repeat; }
+.o-hbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #05071a55, transparent 30%, transparent 55%, #05071acc); }
+.o-hwin { position: absolute; left: 50%; top: 6%; width: min(52%, 62%); max-width: 70%; height: auto; aspect-ratio: 1; max-height: 64%; transform: translateX(-50%); border-radius: 50%; overflow: hidden; padding: 0; border: 0; background: #0b0e2a;
+  box-shadow: 0 0 0 8px #4a3420, 0 0 0 13px #B88A4E55, 0 0 50px #F5C04A33; cursor: pointer; }
+.o-hwin .o-sky { width: 100%; height: 100%; }
+.o-htitle { position: absolute; left: 18px; top: 16px; background: #0d1030d9; border: 2px solid #B88A4E77; border-radius: 20px; padding: 10px 18px; display: grid; gap: 2px; max-width: 46%; }
+.o-htitle b { font: 900 clamp(22px, 3vw, 36px)/1.05 "Nunito"; color: var(--gold); text-wrap: balance; } .o-htitle small { font: 800 15px "Nunito"; color: var(--ink); opacity: .85; }
+.o-hbadge { position: absolute; right: 16px; top: 16px; background: #F7F1E3f0; color: #2B2140; border-radius: 16px; padding: 8px 14px; display: grid; gap: 1px; justify-items: start; }
+.o-hbadge b { font: 900 17px "Nunito"; } .o-hbadge small { font: 700 13px "Nunito"; opacity: .7; }
+.o-hst { color: #E0A21C; font-size: 20px; letter-spacing: 2px; line-height: 1; } .o-hst i { font-style: normal; color: #2B214033; }
+.o-hstage { position: absolute; left: 3%; bottom: 0; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+.o-hstage .o-zori { height: clamp(150px, 46%, 360px); height: min(40dvh, 340px); filter: drop-shadow(0 10px 16px #0009); }
+.o-hstage .o-kidb { margin-bottom: 8px; } .o-hstage .o-kid { height: min(24dvh, 200px); filter: drop-shadow(0 10px 16px #0009); }
+.o-hstage .o-say { position: absolute; left: 0; bottom: calc(min(40dvh, 340px) + 6px); width: max-content; max-width: min(34vw, 380px); }
+.o-hgo { position: absolute; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 24px; border-radius: 999px; border: 0; background: var(--gold); color: #2B2140; box-shadow: 0 7px 0 #a87a1c, 0 12px 26px #0009; text-align: left; max-width: 52%; }
+.o-hgo em { font-style: normal; font-size: 30px; } .o-hgo span { display: grid; } .o-hgo b { font: 900 clamp(24px, 3vw, 34px)/1 "Nunito"; } .o-hgo small { font: 800 15px "Nunito"; opacity: .8; }
+.o-hgo:active { transform: translateY(5px); box-shadow: 0 2px 0 #a87a1c; }
+.o-hcard { position: relative; border-radius: 22px; overflow: hidden; padding: 0; border: 0; text-align: left; color: var(--ink); background: #1B2263; box-shadow: 0 5px 0 #05071a, 0 0 0 2px #B88A4E44; min-height: 0; }
+.o-hcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+#o-games::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, #6B2FA066, #6B2FA022 55%, transparent 80%); } .o-htx, .o-hcard > i { z-index: 2; }
+.o-htx { position: absolute; left: 18px; top: 14px; display: grid; gap: 2px; max-width: 60%; }
+.o-htx b { font: 900 clamp(24px, 3vw, 36px)/1.05 "Nunito"; color: #fff; text-shadow: 0 2px 8px #0008; } .o-htx small { font: 800 16px "Nunito"; color: var(--ink); opacity: .9; }
+.o-htx .o-hcount { margin-top: 6px; color: var(--gold); opacity: 1; font-size: 14px; }
+.o-hcard > i { position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #2B2140; display: grid; place-items: center; font: 900 28px/1 "Nunito"; font-style: normal; box-shadow: 0 3px 0 #0006; }
+.o-hcard:active, .o-hwin:active { transform: translateY(3px); }
+@media (orientation: portrait) {
+  .o-hgrid { grid-template-columns: 1fr 1fr; grid-template-rows: 2.2fr 1fr; } .o-hero { grid-row: 1; grid-column: 1 / 3; }
+  .o-hwin { width: 56%; top: 16%; } .o-htitle { max-width: 60%; } .o-hgo { max-width: 70%; right: 14px; bottom: 14px; }
+  .o-hstage .o-zori { height: min(24dvh, 260px); } .o-hstage .o-kid { height: min(15dvh, 150px); } .o-hstage .o-say { bottom: calc(min(24dvh, 260px) + 6px); max-width: 60vw; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .o-hhead > b { font-size: 18px; } .o-hz { display: none; } .o-me span { display: none; }
+  .o-hwin { width: 62%; top: 22%; } .o-htitle { left: 10px; top: 10px; padding: 6px 12px; } .o-htitle b { font-size: 20px; } .o-hbadge { right: 10px; top: 10px; padding: 6px 10px; }
+  .o-hgo { left: 12px; right: 12px; max-width: none; justify-content: center; padding: 12px 18px; } .o-hstage { bottom: 84px; } .o-hstage .o-kidb { display: none; }
+  .o-hstage .o-zori { height: min(20dvh, 170px); } .o-hstage .o-say { bottom: calc(min(20dvh, 170px) + 4px); font-size: 15px; max-width: 70vw; }
+  .o-htx { left: 12px; top: 10px; max-width: 80%; } .o-htx b { font-size: 20px; } .o-htx small { font-size: 13px; } .o-htx .o-hcount { display: none; }
+}
+@media (max-height: 520px) {
+  .o-hub { gap: 6px; } .o-hh, .o-hz { width: 40px; height: 40px; font-size: 20px; } .o-me img { width: 32px; height: 32px; }
+  .o-hwin { width: 40%; top: 8%; max-height: 70%; } .o-htitle { padding: 6px 12px; } .o-htitle b { font-size: 20px; } .o-htitle small { font-size: 12px; } .o-hbadge { padding: 4px 10px; }
+  .o-hstage .o-zori { height: 46dvh; } .o-hstage .o-kidb { display: none; } .o-hstage .o-say { display: none; }
+  .o-hgo { right: 12px; bottom: 12px; padding: 8px 18px 8px 14px; } .o-hgo b { font-size: 22px; } .o-hgo small { font-size: 12px; }
+  .o-htx { left: 12px; top: 8px; } .o-htx b { font-size: 20px; } .o-htx small { font-size: 12px; } .o-hcard > i { width: 32px; height: 32px; font-size: 22px; }
+}
+.o-hcard::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #0b0e2acc, #0b0e2a33 38%, transparent 55%); }
+@media (max-width: 760px) and (orientation: portrait) { .o-hcard img { top: auto; bottom: 0; height: 64%; object-position: 85% center; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); } }
+/* ===== „Съзвездие-число“, „Комета“, „Зори сбърка“ (10.11) ===== */
+.o-cbox2 { position: relative; height: clamp(200px, calc(100dvh - 330px), 480px); aspect-ratio: 190 / 500; display: block; flex: none; }
+.o-cbox2 .o-const { display: block; width: 100%; height: 100%; overflow: visible; }
+.o-cbox2.o-dim > span { left: 50%; top: 50%; transform: translate(-50%, -50%); } .o-cbox2.o-sig .cs-on { animation: ofade .3s ease-out; }
+.o-cbox2.o-dim .o-const { opacity: .5; } .o-cbox2.o-dim > span { position: absolute; font: 900 clamp(48px, 7vw, 80px) "Nunito"; color: #FFE9A8aa; }
+.o-cbox2:has(.o-const[viewBox^="0 0 360"]) { aspect-ratio: 360 / 500; } .o-cbox2:has(.o-const[viewBox^="0 0 530"]) { aspect-ratio: 530 / 500; }
+.o-csky { position: relative; width: 100%; height: clamp(90px, 16dvh, 150px); flex: none; }
+.o-comet { position: absolute; top: 18%; left: -8%; display: flex; align-items: center; transform: translateX(-50%) rotate(-8deg); --h: clamp(64px, 8vw, 96px); }
+.o-ctail { flex: none; width: clamp(150px, 26vw, 300px); height: calc(var(--h) * .94); margin-right: calc(var(--h) * -.6); overflow: visible; filter: blur(.7px) drop-shadow(0 0 8px #9FCBFF66);
+  transform-origin: 100% 50%; animation: oc-tail .45s ease-in-out infinite alternate; }
+.o-comet b { position: relative; z-index: 1; width: var(--h); height: var(--h); border-radius: 50%; display: grid; place-items: center; transform: rotate(8deg); color: #2B2140; font: 900 clamp(30px, 4vw, 46px) "Nunito";
+  background: radial-gradient(circle at 42% 40%, #FFFFFF, #FFF1B8 38%, #FFD45E 68%, #F5B83A 100%); box-shadow: 0 0 0 6px #FFF1C440, 0 0 0 14px #FFE08A1f, 0 0 34px #FFE08A, 0 0 80px #F5C04A99; }
+@keyframes oc-tail { from { transform: scaleY(.88); opacity: .85; } to { transform: scaleY(1.05); opacity: 1; } }
+.o-comet.caught b { background: radial-gradient(circle at 42% 40%, #F2FFF4, #8EE6A8 55%, #5FD38A); box-shadow: 0 0 0 6px #5FD38A40, 0 0 40px #5FD38Aaa; } .o-comet.caught .o-ctail { opacity: .35; animation: none; } .o-comet.gone { opacity: .35; }
+.o-still .o-ctail, .o-calm .o-ctail { animation: none; } @media (prefers-reduced-motion: reduce) { .o-ctail { animation: none; } }
+.o-cbar { position: absolute; left: 10%; right: 10%; bottom: 6px; height: 8px; border-radius: 99px; background: #ffffff1a; overflow: hidden; } .o-cbar i { display: block; height: 100%; width: 100%; background: #8FC7FF; border-radius: 99px; }
+.o-cab { height: clamp(180px, calc(100dvh - 420px), 480px) !important; }
+.o-yn button { width: auto !important; height: auto !important; padding: 14px 26px; font-size: clamp(22px, 3vw, 30px) !important; }
+.o-yn button[data-v="0"] { background: #3A2A5E; border-color: #FF9C8A; }
+@media (max-height: 520px) { .o-csky { height: 70px; } .o-cab { height: calc(100dvh - 250px) !important; } .o-cbox2 { height: calc(100dvh - 200px); } .o-yn button { padding: 8px 16px; font-size: 20px !important; } }
+@media (max-width: 760px) and (min-height: 521px) { .o-cab { height: clamp(160px, calc(100dvh - 560px), 420px) !important; } .o-cbox2 { height: clamp(160px, calc(100dvh - 470px), 400px); } }
+/* ===== домашно, „За учителя“, заключени игри (10.11) ===== */
+.o-hdots { display: flex; gap: 5px; margin-top: 4px; } .o-hdots i { width: 12px; height: 12px; border-radius: 50%; background: #2B214022; border: 2px solid #2B214055; }
+.o-hdots i.on { background: #2E9E5B; border-color: #2E9E5B; } .o-hdots i.now { border-color: #E0A21C; background: #F5C04A; }
+.o-hdots.big { justify-content: center; gap: 10px; margin: 10px 0; } .o-hdots.big i { width: 22px; height: 22px; background: #ffffff1a; border-color: #ffffff44; } .o-hdots.big i.on { background: #2E9E5B; border-color: #2E9E5B; }
+.o-hold { position: absolute; right: 22px; bottom: calc(22px + 92px); background: #0d1030d9; color: var(--ink); border: 2px solid #ffffff40; border-radius: 99px; padding: 8px 16px; font: 800 15px "Nunito"; }
+.o-teach { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #0d1030; border: 2px solid #ffffff30; font-size: 22px; overflow: hidden; }
+.o-teach i { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--gold); } .o-teach.hold i { width: 100%; transition: width 1s linear; }
+.o-review { background: #7B4FD0; color: #fff; border-radius: 99px; padding: 3px 10px; font: 800 13px "Nunito"; }
+.o-mname small { display: block; font: 800 13px "Nunito"; color: var(--muted); }
+.o-gcard { position: relative; } .o-gcard.lock { opacity: .55; filter: saturate(.4); } .o-gcard.lock span { color: #FFE9A8; }
+.o-new { position: absolute; right: -6px; top: -8px; background: #FF7A59; color: #fff; font: 900 13px "Nunito"; font-style: normal; padding: 3px 10px; border-radius: 99px; transform: rotate(5deg); box-shadow: 0 3px 0 #c95637; }
+.o-teachbox { position: absolute; left: 16px; right: 16px; top: 84px; bottom: 12px; overflow: auto; background: #0d1030e6; border: 2px solid #B88A4E55; border-radius: 20px; padding: 14px 16px; user-select: text; }
+.o-tnote { color: var(--muted); font: 700 14px/1.45 "Nunito"; margin: 0 0 10px; max-width: 75ch; } .o-teachbox h3 { color: var(--gold); margin: 18px 0 6px; } .o-teachbox h3 small { color: var(--muted); font-weight: 700; }
+.o-ttbl { width: 100%; border-collapse: collapse; font: 700 14px/1.35 "Nunito"; } .o-ttbl td, .o-ttbl th { padding: 6px 8px; border-bottom: 1px solid #ffffff1a; text-align: left; vertical-align: top; }
+.o-ttbl th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; } .o-ttbl tr.fut { opacity: .45; } .o-ttbl tr.ok td:last-child { color: #9FE3B8; } .o-ttbl tr.open td:last-child { color: #FFE08A; }
+@media (max-height: 520px) { .o-hold { bottom: 70px; right: 12px; padding: 4px 10px; font-size: 12px; } .o-teachbox { top: 64px; } }
+@media (max-width: 760px) and (orientation: portrait) { .o-hold { left: 12px; right: auto; bottom: 84px; } .o-teach { width: 40px; height: 40px; font-size: 18px; } }
+/* ===== екран „Игри“ v2 (10.11): илюстровани карти, цвят по игра ===== */
+.o-gscr { display: flex; }
+.o-gbg { position: absolute; inset: 0; background: url(../assets/img/obs/home.jpg) center / cover no-repeat; filter: blur(6px) brightness(.38) saturate(.9); transform: scale(1.06); }
+.o-gwrap { position: relative; flex: 1; min-width: 0; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.o-ghead { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+.o-gtitle { display: grid; } .o-gtitle b { font: 900 clamp(26px, 3.4vw, 38px)/1 "Nunito"; color: var(--gold); } .o-gtitle small { font: 800 15px "Nunito"; color: var(--muted); }
+.o-gz { display: flex; align-items: center; gap: 6px; } .o-gz .o-zori { height: clamp(64px, 11dvh, 110px); filter: drop-shadow(0 6px 10px #0008); } .o-gz .o-say { font-size: 17px; padding: 8px 14px; }
+.o-ggrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 1.6vw, 18px); min-height: 0; padding-bottom: 4px; }
+.o-gc2 { --c: #F5C04A; position: relative; display: flex; flex-direction: column; min-height: 0; padding: 0; border: 0; border-radius: 24px; overflow: hidden; text-align: left; color: var(--ink); cursor: pointer;
+  background: linear-gradient(180deg, #1B2263, #12163A); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 70%, transparent), 0 6px 0 #05071a, 0 12px 24px #0007; animation: opop .45s both; }
+.o-gc2:active { transform: translateY(4px); box-shadow: 0 0 0 3px var(--c), 0 2px 0 #05071a; }
+.o-gart { position: relative; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.o-gart img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; } .o-gc2:hover .o-gart img { transform: scale(1.05); }
+.o-gtx { display: grid; gap: 1px; padding: 8px 14px 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 26%, #12163A), #12163A); border-top: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.o-gtx b { font: 900 clamp(17px, 2vw, 24px)/1.1 "Nunito"; color: #fff; } .o-gtx small { font: 800 clamp(12px, 1.3vw, 14px) "Nunito"; color: color-mix(in srgb, var(--c) 55%, #fff); }
+.g-trainer { --c: #F5C04A; } .g-flash { --c: #FF9F43; } .g-fix { --c: #D9A066; } .g-memory { --c: #B69CFF; } .g-count { --c: #FFE066; } .g-constel { --c: #5FD3E8; } .g-comet { --c: #6FA8FF; } .g-oops { --c: #5FD38A; }
+.o-gc2.lock .o-gart img { filter: grayscale(.85) brightness(.55); } .o-gc2.lock .o-gtx { opacity: .7; }
+.o-glock { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; font: 800 13px "Nunito"; font-style: normal; color: #FFE9A8; background: #0d1030e6; border: 1px solid #FFE9A855; border-radius: 99px; padding: 4px 10px; }
+.o-gc2 .o-new { z-index: 2; right: 8px; top: 8px; }
+html.o-still .o-gc2 { animation: none; }
+@media (orientation: portrait) { .o-ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: auto; grid-auto-rows: minmax(190px, 1fr); } .o-gz .o-say { display: none; } }
+@media (max-height: 520px) { .o-ghead { min-height: 44px; } .o-gz { display: none; } .o-ggrid { gap: 8px; } .o-gtx { padding: 4px 10px 6px; } .o-gtx small { display: none; } .o-gtitle small { display: none; } }
+@media (max-width: 760px) and (orientation: portrait) { .o-gz { display: none; } .o-ggrid { grid-auto-rows: minmax(160px, auto); } }
+.o-gstart { --c: #F5C04A; width: min(42vh, 360px); aspect-ratio: 1; border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 4px var(--c), 0 10px 30px #0008; } .o-gstart img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* ===== „Звездни сметки“ (10.11): само примерите; абакусът – отделен инструмент вдясно (дигитален) или в ръцете на детето ===== */
+.o-mwork.o-trw { flex-direction: row; align-items: stretch; gap: 14px; }
+.o-trl { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.o-trn { font: 900 clamp(64px, 13vw, 170px)/1 "Nunito"; color: #8FC7FF; min-height: 1.05em; text-shadow: 0 0 30px #8FC7FF55; font-variant-numeric: tabular-nums; } .o-trn.minus { color: #FF9C8A; text-shadow: 0 0 30px #FF9C8A55; }
+.o-trl:not(.solo) .o-trn { font-size: clamp(56px, 9vw, 130px); }
+.o-trab { flex: none; height: 100%; max-width: 55%; border-radius: 20px; overflow: hidden; background: #F4EBDD; box-shadow: 0 0 0 3px #B88A4E88; }
+.o-trab iframe { width: 100%; height: 100%; border: 0; display: block; }
+.o-trhint { font: 800 clamp(16px, 2vw, 20px) "Nunito"; color: var(--muted); margin: 0; }
+.o-kp { display: grid; justify-items: center; gap: 10px; } .o-kpv { font: 900 clamp(40px, 6vw, 64px)/1 "Nunito"; color: var(--ink); min-width: 3ch; text-align: center; background: #0d1030; border: 2px solid #ffffff30; border-radius: 16px; padding: 6px 18px; }
+.o-kpk { display: grid; grid-template-columns: repeat(3, clamp(58px, 8vw, 82px)); gap: 8px; }
+.o-kpk button { height: clamp(52px, 7.5vw, 74px); border-radius: 16px; border: 2px solid #ffffff30; background: #232A63; color: var(--ink); font: 900 clamp(24px, 3.4vw, 34px) "Nunito"; box-shadow: 0 4px 0 #0d1030; }
+.o-kpk button:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d1030; } .o-kpk button.ok { background: #2E9E5B; border-color: #2E9E5B; } .o-kpk button:disabled { opacity: .4; }
+@media (max-height: 520px) { .o-kp { grid-template-columns: auto auto; display: flex; align-items: center; } .o-kpk { grid-template-columns: repeat(6, 50px); } .o-kpk button { height: 46px; font-size: 22px; } .o-trn { font-size: 64px; } }
+@media (orientation: portrait) { .o-mwork.o-trw { flex-direction: column; } .o-trab { height: auto; width: min(100%, 46dvh); max-width: none; align-self: center; flex: 1 1 auto; min-height: 0; } .o-trl:not(.solo) { flex: none; } .o-trl:not(.solo) .o-trn { font-size: 64px; } }
+.o-tfmt { display: flex; align-items: center; gap: 8px; font: 800 14px "Nunito"; color: var(--muted); } .o-tfmt select { font: 800 15px "Nunito"; border-radius: 10px; padding: 6px 8px; background: #0d1030; color: var(--ink); border: 2px solid #ffffff30; }
+/* бутон към дигиталния абакус (abacus-app.html) в горната лента */
+.o-abac { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 12px; border-radius: 99px; background: #1B2263; color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 #05071a, 0 0 0 2px #B88A4E66; font: 900 18px "Nunito", sans-serif; }
+.o-abac svg { width: 34px; height: 28px; color: var(--gold); } .o-abac:active { transform: translateY(3px); box-shadow: 0 1px 0 #05071a; }
+@media (max-width: 760px) { .o-abac b { display: none; } .o-abac { padding: 0 10px; } }
+/* телефон вертикално: горната лента се събира в ширината (бутонът „Абакус“ я беше разширил) */
+@media (max-width: 520px) {
+  .o-hhead { gap: 8px; min-width: 0; } .o-hhead > b { min-width: 0; font-size: 16px; line-height: 1.15; }
+  .o-hh { width: 40px; height: 40px; font-size: 20px; flex: none; }
+  .o-abac { height: 40px; padding: 0 8px; flex: none; } .o-abac svg { width: 28px; height: 24px; }
+  .o-teach { width: 40px; height: 40px; font-size: 18px; flex: none; }
+  .o-me { padding: 3px; flex: none; } .o-me b, .o-me span { display: none; } .o-me img { width: 34px; height: 34px; }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .o-htitle { max-width: calc(100% - 20px); } .o-hbadge { left: 10px; right: auto; top: 80px; }
+  .o-hold { bottom: 132px; }
+}
+/* телефон вертикално: заглавието на обсерваторията се скрива (програмата е в горната лента), карето със занятието е горе вляво – не се застъпва с репликата на Зори */
+@media (max-width: 520px) and (orientation: portrait) { .o-htitle { display: none; } .o-hbadge { top: 10px; } }
+/* телефон легнал в браузъра (лентите на Safari оставят ~200 px височина): само най-важното */
+@media (max-height: 360px) {
+  .o-htitle, .o-htx .o-hcount, .o-hz { display: none; }
+  .o-hhead > b { font-size: 18px; } .o-hh, .o-teach { width: 36px; height: 36px; font-size: 18px; } .o-abac { height: 36px; } .o-me img { width: 30px; height: 30px; }
+  .o-hbadge { left: 10px; right: auto; top: 8px; } .o-hbadge small { display: none; } .o-hold { bottom: auto; top: 8px; right: 12px; left: auto; }
+}
+.o-plist.test .o-pcard { width: min(28vw, 150px); padding: 10px 8px; } .o-plist.test .o-pcard img { height: min(18vh, 130px); } .o-plist.test .o-pcard b { font-size: 20px; }
+.o-exp { width: 100%; height: 120px; font: 11px ui-monospace, Menlo, monospace; border-radius: 10px; margin-bottom: 10px; }
+/* „За учителя“ на телефон: една колона, превърта се */
+@media (max-width: 900px), (max-height: 520px) {
+  .o-tscr { overflow-y: auto; display: block; }
+  .o-tscr .o-maptop { flex-wrap: wrap; gap: 8px; position: static; }
+  .o-tscr .o-maptop .o-grow { flex: 1 1 100%; order: -1; } .o-tscr .o-mt { font-size: 22px; }
+  .o-tscr .o-teachbox { position: static; margin: 10px 0 16px; overflow-x: auto; }
+  .o-tscr .o-ttbl { font-size: 13px; }
+}
+/* наблюдение на треньора */
+.o-obs { display: grid; gap: 10px; align-content: start; }
+.o-obs h3 { margin: 10px 0 0; } .o-obs h3 small { color: var(--muted); font-weight: 700; }
+.o-of { display: grid; gap: 4px; font: 800 13px "Nunito"; color: var(--muted); max-width: 320px; }
+.o-obs input, .o-obs select, .o-obs textarea { font: 700 16px "Nunito"; color: var(--ink); background: #0d1030; border: 2px solid #ffffff30; border-radius: 12px; padding: 8px 10px; width: 100%; }
+.o-obs textarea { min-height: 54px; }
+.o-oq { display: grid; gap: 6px; } .o-oq > span { font: 800 15px "Nunito"; }
+.o-och { display: flex; flex-wrap: wrap; gap: 6px; }
+.o-och button { font: 800 14px "Nunito"; border-radius: 99px; border: 2px solid #ffffff30; background: #0d1030; color: var(--ink); padding: 7px 12px; }
+.o-och button.on.g { background: #1E8E5A; border-color: #6FD8A2; } .o-och button.on.m { background: #8A6200; border-color: #F2C766; } .o-och button.on.b { background: #9A2532; border-color: #FF8E98; } .o-och button.on.n { background: #3A3F70; border-color: #A6ABCF; }
+.o-ogames { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; } .o-ogames label { display: flex; gap: 8px; align-items: center; font: 700 15px "Nunito"; background: #0d1030; border-radius: 10px; padding: 7px 10px; } .o-ogames input { width: auto; }
+.o-ocount { display: flex; align-items: center; gap: 14px; } .o-ocount button { width: 48px; height: 48px; border-radius: 12px; border: 2px solid #ffffff30; background: #0d1030; color: var(--ink); font: 900 24px "Nunito"; } .o-ocount b { font: 900 28px "Nunito"; min-width: 30px; text-align: center; }
+/* „пораснал“ режим (7+): Зори по-малък и встрани, по-кратки реплики, рекорди на началния екран */
+html.o-g7 .o-hstage .o-zori { height: min(30vh, 220px); }
+html.o-g7 .o-say { font-size: clamp(15px, 1.6vw, 19px); }
+html.o-g7 .o-mz .o-zori { height: min(18vh, 130px); }
+html.o-g7 .o-endbox .o-zori { height: min(18vh, 140px); }
+html.o-g7 .o-htitle { display: none; }
+.o-hrec { position: absolute; left: 18px; top: 16px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: min(52%, 420px); z-index: 3; background: #0d1030b3; border: 2px solid #B88A4E77; border-radius: 18px; padding: 10px 12px; }
+.o-hrec i { font: 800 12px "Nunito"; font-style: normal; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; width: 100%; }
+.o-hrec span { background: #0d1030d9; border: 1px solid #ffffff30; border-radius: 12px; padding: 4px 10px; font: 700 12px "Nunito"; color: var(--muted); display: grid; }
+.o-hrec span b { font: 900 18px "Nunito"; color: var(--ink); font-variant-numeric: tabular-nums; }
+.o-hrec span.e { display: block; font-size: 13px; }
+.o-zv { pointer-events: auto; align-self: flex-start; margin-top: 10px; order: -1; font: 800 13px "Nunito"; color: var(--ink); background: #0d1030cc; border: 1px solid #ffffff30; border-radius: 99px; padding: 4px 10px; }
+.o-toast { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 60; background: var(--gold); color: #2B2140; font: 900 16px "Nunito"; border-radius: 99px; padding: 8px 18px; box-shadow: 0 6px 18px #0008; animation: o-toast 2.6s ease both; }
+@keyframes o-toast { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+.o-newrec { font: 900 16px "Nunito"; color: #2B2140; background: var(--gold); border-radius: 99px; padding: 6px 16px; }
+@media (max-width: 520px) and (orientation: portrait) { .o-hrec { top: 10px; left: 10px; max-width: calc(100% - 20px); } html.o-g7 .o-hbadge { top: auto; bottom: 150px; } .o-hrec span b { font-size: 15px; } }
+@media (max-height: 520px) { .o-hrec { top: 8px; padding: 6px 8px; } .o-hrec i { display: none; } .o-hrec span { padding: 2px 8px; } .o-hrec span b { font-size: 14px; } }
+@media (max-width: 520px) and (orientation: portrait) {
+  html.o-g7 .o-hstage .o-zori, html.o-g7 .o-hstage .o-say { display: none; }
+  .o-hrec { flex-wrap: nowrap; gap: 4px; padding: 8px; } .o-hrec i { display: none; }
+  .o-hrec span { padding: 3px 6px; font-size: 11px; flex: 1 1 0; min-width: 0; }
+  html.o-g7 .o-hbadge { top: 96px; bottom: auto; }
+  html.o-g7 .o-hstage { bottom: 140px; flex-direction: column; align-items: flex-start; gap: 6px; } html.o-g7 .o-hstage .o-zv { margin: 0; order: 2; }
+}
+/* 10+: „изследователска станция“ – без Зори по подразбиране, по-плоско, напредък в числа */
+html.o-g10 { --st: #6FE3E0; }
+html.o-g10 .o-zori, html.o-g10 .o-hz, html.o-g10 .o-zv { display: none !important; }
+html.o-g10 .o-say { background: #0d1030e6; color: var(--ink); border: 1px solid #6FE3E066; border-left: 4px solid var(--st); border-radius: 8px; box-shadow: none; font: 700 15px/1.35 "Nunito"; padding: 6px 12px; }
+html.o-g10 .o-mz { width: auto; min-width: 0; }
+html.o-g10 .o-hstage { left: 18px; bottom: 120px; }
+html.o-g10 .o-hgo { box-shadow: 0 4px 0 #8a6312; border-radius: 16px; }
+html.o-g10 .o-hbadge { border-radius: 10px; }
+html.o-g10 .o-hcard { border-radius: 14px; }
+html.o-g10 .o-hcard::after { background: linear-gradient(180deg, #070a20e6, #070a2066 45%, transparent 70%); }
+html.o-g10 .o-stars.big span, html.o-g10 .o-burst { filter: saturate(.6); }
+.o-stat { position: absolute; left: 18px; top: 16px; z-index: 3; width: min(52%, 400px); background: #070a20d9; border: 1px solid #6FE3E055; border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; }
+.o-stat i { font: 800 11px "Nunito"; font-style: normal; color: var(--st); letter-spacing: .12em; text-transform: uppercase; }
+.o-statrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.o-statrow span { display: grid; font: 700 11px "Nunito"; color: var(--muted); }
+.o-statrow b { font: 900 20px "Nunito"; color: var(--ink); font-variant-numeric: tabular-nums; }
+.o-spark { width: 100%; height: 56px; display: block; } .o-spark .g { stroke: #ffffff1f; stroke-width: 1; }
+.o-spark .a { fill: #6FE3E022; } .o-spark .l { fill: none; stroke: var(--st); stroke-width: 2.5; stroke-linejoin: round; } .o-spark .e { fill: var(--gold); }
+.o-stat small { font: 700 11px "Nunito"; color: var(--muted); } .o-snone { margin: 0; font: 700 12px "Nunito"; color: var(--muted); }
+@media (max-width: 520px) and (orientation: portrait) { .o-stat { left: 10px; top: 10px; width: calc(100% - 20px); } html.o-g10 .o-hbadge { top: auto; bottom: 150px; left: 10px; } .o-statrow b { font-size: 16px; } }
+@media (max-height: 520px) { .o-stat { top: 8px; padding: 6px 8px; gap: 4px; } .o-spark { height: 34px; } .o-stat small, .o-stat i { display: none; } .o-statrow b { font-size: 15px; } }
+.o-spark path, .o-spark line { vector-effect: non-scaling-stroke; }
+/* области на небето: Аврора (Просто) · Орион (Братя) */
+.o-regs { display: flex; gap: 4px; background: #0d1030cc; border: 1px solid #ffffff30; border-radius: 99px; padding: 3px; }
+.o-regs button { font: 800 15px "Nunito"; color: var(--muted); background: none; border: 0; border-radius: 99px; padding: 6px 14px; }
+.o-regs button[aria-selected="true"] { background: var(--gold); color: #2B2140; }
+.o-mapwrap { position: relative; }
+.o-regnote { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0d1030e6; border: 2px solid #B88A4E77; border-radius: 18px; padding: 14px 20px; text-align: center; color: var(--muted); font: 700 15px "Nunito"; display: grid; gap: 4px; }
+.o-regnote b { font: 900 22px "Nunito"; color: var(--gold); }
+/* пристигане в нова област */
+.o-region { position: fixed; inset: 0; display: block; background: #0b0e2a; }
+.o-regimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.o-regsky { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #2B2F7A, #0b0e2a 70%); } .o-regsky svg { position: absolute; left: 0; right: 0; top: max(4%, env(safe-area-inset-top)); width: 100%; height: 58%; } /* Плеядите (вариант Б): самото небе вместо картина */
+.o-regbox { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 32px)); background: #0d1030e6; border: 2px solid #B88A4E99; border-radius: 22px; padding: 16px 20px; display: grid; gap: 4px; text-align: center; animation: o-rise .7s ease both; }
+.o-regbox i { font: 800 13px "Nunito"; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.o-regbox b { font: 900 clamp(34px, 6vw, 52px)/1 "Nunito"; color: var(--gold); }
+.o-regbox small { font: 700 15px "Nunito"; color: var(--ink); opacity: .85; } .o-regbox .o-sbar { justify-content: center; margin-top: 8px; }
+@keyframes o-rise { from { transform: translate(-50%, 20px); } to { transform: translate(-50%, 0); } }
+html.o-still .o-regbox { animation: none; }
+/* AI тутор: сравнение преди/след, отчет за родителя */
+.o-cmp { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.o-cmp > div { display: grid; justify-items: center; gap: 4px; } .o-cmp small { color: var(--muted); font: 800 14px "Nunito"; } .o-cmp b { font: 900 32px "Nunito"; color: var(--gold); }
+.o-cmp .o-ab { height: min(40vh, 280px); width: auto; } .o-cmpa { font: 900 30px "Nunito"; color: var(--ink); }
+.o-rep { display: grid; gap: 8px; align-content: start; }
+.o-reprow { display: grid; grid-template-columns: 170px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid #ffffff1f; font: 700 15px "Nunito"; } .o-reprow span { color: var(--muted); }
+.o-repwarn { background: #3E2A10; border: 1px solid #F2C766; border-radius: 12px; padding: 8px 12px; font: 700 14px "Nunito"; color: #FFE3A8; }
+.o-reptip { background: #2E2714; border-radius: 12px; padding: 8px 12px; font: 700 14px "Nunito"; }
+@media (max-width: 520px) { .o-reprow { grid-template-columns: 1fr; gap: 2px; } }
+.o-digits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: auto; } .o-digits b { font: 900 clamp(34px, 6vw, 60px) "Nunito"; color: var(--ink); background: #0d1030; border: 2px solid #ffffff30; border-radius: 16px; text-align: center; padding: 6px 0; }
+.o-tutor .o-ch { flex-wrap: wrap; justify-content: center; max-width: 620px; margin: 0 auto; } .o-tutor .o-ch button { min-width: 72px; }
+/* верига в урока със Зори: числото вляво, абакусът вдясно (вертикално – под числото) */
+.o-trabk { flex: none; height: 100%; max-width: 50%; display: flex; align-items: center; justify-content: center; }
+.o-trabk .o-abhost { height: 100%; display: flex; align-items: center; } .o-trabk .o-ab { height: 100%; width: auto; max-height: 100%; }
+@media (orientation: portrait) { .o-trabk { height: auto; max-width: none; flex: 1 1 auto; min-height: 0; align-self: center; } }
+/* урок за ново число: групи звезди, писане по точки, пауза, кула, колекция */
+.o-grps { gap: 14px; } .o-grps button { padding: 6px; width: min(26vw, 190px); height: auto; } .o-grp { width: 100%; height: auto; display: block; }
+.o-trace { display: grid; justify-items: center; gap: 10px; height: 100%; } .o-trace canvas { height: min(58vh, 440px); width: auto; max-width: 100%; touch-action: none; background: #0d1030; border-radius: 22px; border: 2px solid #ffffff22; }
+.o-move { font-size: clamp(120px, 26vh, 240px) !important; animation: o-bounce .6s ease; } @keyframes o-bounce { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.o-tower { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; margin-left: 8px; } .o-tower i { display: block; width: 26px; height: 7px; border-radius: 2px; background: hsl(calc(30 + var(--h) * 22) 80% 60%); }
+.o-tower b { font: 900 13px "Nunito"; color: var(--gold); } .o-towerbig { display: grid; place-items: center; height: 100%; } .o-towerbig .o-tower { transform: scale(3); }
+.o-gift { display: grid; place-items: center; height: 100%; } .o-gift b { font: 900 min(34vh, 240px) "Nunito"; color: var(--gold); text-shadow: 0 0 40px #F5C04A88; animation: o-bounce .8s ease; }
+.o-coll div { display: flex; gap: 4px; } .o-coll b { width: 28px; height: 34px; display: grid; place-items: center; border-radius: 8px; font: 900 18px "Nunito"; background: #0d1030; color: #ffffff30; border: 1px solid #ffffff20; }
+.o-coll b.on { color: #2B2140; background: var(--gold); border-color: var(--gold); }
+html.o-still .o-move, html.o-still .o-gift b { animation: none; }
+.o-hubscr:has(.o-coll) .o-htitle { display: none; }
+.o-trace .o-sec { height: auto; padding: 10px 18px; align-self: start; }
+.o-hubscr:has(.o-coll) .o-hbadge { top: auto; bottom: 120px; left: auto; right: 16px; }
+@media (max-width: 520px) and (orientation: portrait) { .o-hubscr:has(.o-coll) .o-hbadge { display: none; } .o-coll b { width: 24px; height: 30px; font-size: 15px; } }
+/* избор на водач – AI тутор (05.12.2026) */
+.o-gscr { display: grid; place-items: center; min-height: 100%; padding: 16px; box-sizing: border-box; }
+.o-guide { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 3vh, 28px); width: min(720px, 100%); }
+.o-guide h1 { margin: 0; font: 900 clamp(24px, 4.4vw, 40px)/1.15 "Nunito"; color: var(--gold); text-align: center; text-wrap: balance; }
+.o-gcards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3vw, 28px); width: 100%; }
+.o-gcard { appearance: none; background: #ffffff10; border: 3px solid #ffffff26; border-radius: 28px; padding: 14px 10px 16px; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.o-gcard img { height: clamp(170px, 38vh, 340px); width: auto; max-width: 100%; object-fit: contain; }
+.o-gcard b { font: 900 clamp(22px, 3.6vw, 32px) "Nunito"; }
+.o-gcard[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 6px #F5C04A33; transform: translateY(-4px); }
+.o-gcard:focus-visible, .o-ggo:focus-visible, .o-gsw:focus-visible { outline: 4px solid #7FE0C4; outline-offset: 3px; }
+.o-ggo { appearance: none; border: 0; border-radius: 999px; background: var(--gold); color: var(--night); font: 900 clamp(20px, 3vw, 26px) "Nunito"; padding: 14px 34px; cursor: pointer; }
+.o-ggo:disabled { opacity: .35; cursor: default; }
+.o-gsw { appearance: none; background: #ffffff14; border: 2px solid #ffffff2e; border-radius: 50%; width: 52px; height: 52px; padding: 2px; display: grid; place-items: center; cursor: pointer; overflow: hidden; flex: none; }
+.o-gsw img { height: 46px; width: auto; object-fit: contain; object-position: top; }
+@media (max-width: 560px) { .o-gsw { width: 42px; height: 42px; } .o-gsw img { height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .o-gcard { transition: none; } .o-gcard[aria-pressed="true"] { transform: none; } }
+/* ObsJuice (9.12): платното с искрите над всичко, надписът за серия, поклащане при грешка */
+.o-juice { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+.o-streak { position: fixed; z-index: 61; transform: translateX(-50%); pointer-events: none; padding: 4px 12px; border-radius: 99px; background: #2A1F4Fee; border: 1.5px solid var(--gold, #F5C04A); color: #FFE7A3; font-weight: 800; font-size: 15px; letter-spacing: .02em; box-shadow: 0 0 18px #F5C04A66; animation: ostrk 1.5s ease-out forwards; }
+@keyframes ostrk { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.6); } 18% { opacity: 1; transform: translate(-50%, 0) scale(1.12); } 30% { transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px) scale(1); } }
+.o-wob { animation: owob .5s ease-in-out; }
+@keyframes owob { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px) rotate(-1.5deg); } 45% { transform: translateX(6px) rotate(1.2deg); } 70% { transform: translateX(-3px); } }
+html.o-calm .o-streak, html.o-still .o-streak { animation: none; opacity: 1; }
+
+/* телескопът – нарисувани части (10.12.2026): липсващите части са бледи силуети (детето вижда какво предстои), появилата се част „пада“ на мястото си; накрая лещата грейва */
+.o-tele { position: relative; aspect-ratio: 627 / 871; width: 100%; height: auto; }
+.o-tele .t-pt { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(0) invert(.85) opacity(.16); transition: filter .5s; }
+.o-tele .t-pt.on { filter: none; animation: otpt .55s cubic-bezier(.3,1.5,.5,1); }
+@keyframes otpt { 0% { transform: translateY(-6%) scale(.96); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.o-tele .t-glow { position: absolute; left: 92%; top: 8.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.2); border-radius: 50%; background: radial-gradient(circle, #FFF6D0 0 18%, #FFD978aa 34%, #FFC24a33 55%, transparent 70%); opacity: 0; pointer-events: none; transition: opacity .6s, transform .6s; }
+.o-tele .t-glow.on { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: otgl 1.8s ease-in-out infinite; }
+@keyframes otgl { 50% { transform: translate(-50%, -50%) scale(1.15); opacity: .8; } }
+.o-tele g, .o-tele g:not(.on) * { all: unset; }
+.o-telebox.big { width: min(60vw, 480px, 48vh); margin: 0 auto; }
+
+/* сандъкът: рафт със съкровищата (ненамерените – тъмни силуети) и „звездни нощи“ */
+.o-shh { margin: 4px 6px -6px; font-size: 15px; font-weight: 800; color: #F5C04A; letter-spacing: .02em; }
+.o-trbody { min-height: 0; overflow-y: auto; display: grid; gap: 16px; align-content: start; padding: 4px 4px 16px; }
+.o-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 11vw, 140px), 1fr)); gap: 12px; padding: 14px; border-radius: 22px; background: linear-gradient(#2a1f52cc, #1a1440cc); border: 2px solid #B88A4E66; box-shadow: inset 0 -10px 0 #B88A4E33; }
+.o-tr { position: relative; aspect-ratio: 1; border: 0; border-radius: 18px; background: radial-gradient(circle at 50% 60%, #ffffff10, #0000 70%); cursor: pointer; padding: 6px; animation: opop .45s both; }
+.o-tr img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(.22) opacity(.55); }
+.o-tr.has img { filter: drop-shadow(0 6px 10px #0008); } .o-tr.has { background: radial-gradient(circle at 50% 60%, #F5C04A22, #0000 70%); }
+.o-tr.night { outline: 2px dashed #F5C04A55; outline-offset: -4px; } .o-tr.fresh img { animation: otrnew 1.6s ease-in-out infinite; }
+@keyframes otrnew { 50% { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 0 18px #F5C04A); } }
+.o-tr .o-new { position: absolute; top: 2px; right: 2px; }
+.o-tr.wob { animation: otrwob .4s; } @keyframes otrwob { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.o-nights { display: grid; gap: 6px; padding: 12px 16px; border-radius: 22px; background: #0d1030aa; border: 2px solid #ffffff22; color: var(--ink); }
+.o-nights b { font: 900 20px "Nunito"; color: #FFE9A8; } .o-nights small { font: 800 15px "Nunito"; color: #c9bfe6; }
+.o-nrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .o-cst { width: 70px; height: auto; } .o-cst.big { width: min(260px, 60vw); }
+.o-cst line { stroke: #ffffff22; stroke-width: 1.4; } .o-cst line.on { stroke: #FFE9A8; stroke-width: 1.8; } .o-cst circle { fill: #ffffff33; } .o-cst circle.on { fill: #FFE9A8; filter: drop-shadow(0 0 3px #F5C04A); }
+.o-trbig { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; align-content: center; gap: 10px; background: #0b0a24d9; cursor: pointer; }
+.o-trbig img { width: min(60vw, 52vh); animation: opop .45s cubic-bezier(.3,1.5,.5,1); filter: drop-shadow(0 0 30px #F5C04A66); } .o-trbig b { font: 900 clamp(22px, 3vw, 32px) "Nunito"; color: #FFE9A8; }
+/* Safari/WebKit: полето на абакуса винаги е с ширина (иначе WebKit я смята за 0 при височина в проценти и абакусът изчезва или излиза встрани); абакусът – с пропорциите си, в средата */
+.o-abhost { width: 100%; display: flex; justify-content: center; align-items: center; } .o-abhost > .o-ab { flex: none; }
+.o-trabk { width: 100%; }
+.o-trs .o-gwrap { width: min(1100px, 100%); height: 100%; min-height: 0; } .o-trs { overflow: hidden; }
+.o-trbig[hidden] { display: none; }
+/* 12.12.2026 (потребителят): „махни балончетата с текст на Зори, не слагай и занапред засега“ – водачът само говори; текстът остава в DOM-а (тестовете го четат), но не се показва */
+.o-say, .os-bub, .op-bub, .oj-bub, .od-bub { display: none !important; }

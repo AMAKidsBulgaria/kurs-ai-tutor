@@ -1,0 +1,57 @@
+/* Новата стая на обсерваторията (js/obs/scene2.js, 9.12.2026) */
+.s2-v { position: absolute; inset: 0; overflow: hidden; background: #120c1f; }
+.s2-v::before { content: ""; position: absolute; inset: -40px; background: var(--bg) center/cover; filter: blur(24px) brightness(.55); }
+.s2-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.s2-bg { position: absolute; left: 0; top: 0; display: block; }
+.s2-sky, .s2-dust { position: absolute; left: 0; top: 0; pointer-events: none; }
+.s2-win { position: absolute; border-radius: 50%; overflow: hidden; transition: box-shadow .3s; }
+.s2-win .os-win { opacity: .55; mix-blend-mode: screen; }
+.s2-win.hot, .s2-win:hover, .s2-win:focus-visible { box-shadow: 0 0 0 10px #ffd27a99, 0 0 80px 20px #ffd27a77, inset 0 0 60px #ffd27a55; }
+.s2-o { position: absolute; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.s2-o::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, #0009, #0000); pointer-events: none; }
+.s2-in { position: relative; display: block; height: 100%; transform-origin: 50% 100%; transition: translate .25s cubic-bezier(.3,1.6,.5,1), scale .25s cubic-bezier(.3,1.6,.5,1), filter .25s; }
+.s2-in img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.s2-o.tele img { transform: scaleX(-1); }
+.s2-o:hover .s2-in, .s2-o.hot .s2-in, .s2-o:focus-visible .s2-in { translate: 0 -10px; scale: 1.05; filter: drop-shadow(0 0 18px #ffd27acc) drop-shadow(0 0 4px #fff3c4); }
+.s2-o.press { animation: s2pr .45s; } @keyframes s2pr { 0%, 100% { scale: 1; } 35% { scale: .92 1.06; } 70% { scale: 1.05 .97; } }
+/* отблясък по предмета (маската е самата картинка) */
+.s2-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,244,214,.6) 50%, transparent 58%); background-size: 320% 100%; background-position: 120% 0; -webkit-mask: var(--m) center/100% 100% no-repeat; mask: var(--m) center/100% 100% no-repeat; animation: s2shine 7s ease-in-out infinite; mix-blend-mode: screen; }
+.s2-o.tele .s2-in::after { transform: scaleX(-1); } .s2-o.globe .s2-in::after { animation-delay: -1.8s; } .s2-o.abac .s2-in::after { animation-delay: -3.6s; } .s2-o.chest .s2-in::after { animation-delay: -5.4s; }
+@keyframes s2shine { 0%, 70% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+.s2-o.globe img { animation: s2gl 6s linear infinite; } @keyframes s2gl { 0%, 100% { filter: drop-shadow(0 0 10px #7fb4ff88); } 50% { filter: drop-shadow(0 0 22px #ffd27aaa); } }
+/* табелите: златен медальон с рисунка + лента с името */
+.s2-tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -4px); display: flex; align-items: center; white-space: nowrap; pointer-events: none; font: 800 calc(17px * var(--k, 1))/1 "Nunito", -apple-system, sans-serif; filter: drop-shadow(0 4px 6px #0008); }
+.s2-tag i { position: relative; z-index: 1; width: 2.3em; height: 2.3em; flex: none; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff6d6, #f5c04a 48%, #a9741f); box-shadow: 0 0 0 .14em #6b4513, 0 0 1em #ffd27a99; margin-right: -.7em; }
+.s2-tag i svg { width: 1.35em; height: 1.35em; stroke: #4a2a07; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.s2-tag b { padding: .5em 1.5em .5em 1.1em; color: #ffeab5; background: linear-gradient(#5a37a0, #2e1a63); border: .12em solid #f5c04a; border-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); text-shadow: 0 1px 0 #0009; }
+.s2-o:hover .s2-tag, .s2-o.hot .s2-tag { scale: 1.1; filter: drop-shadow(0 0 10px #ffd27acc) drop-shadow(0 4px 6px #0008); }
+/* водачът: рисува се в платно (светлината на стаята), с меки сенки на пода */
+.s2-g { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s2-g::before { content: ""; position: absolute; left: 22%; right: 8%; bottom: 6%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, #000b, #0000); transform: skewX(-28deg); }
+.s2-g::after { content: ""; position: absolute; left: 34%; right: 24%; bottom: 7.6%; height: 3.4%; border-radius: 50%; background: radial-gradient(closest-side, #000e, #0000); }
+.s2-g > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.s2-g > .st, .s2-g > .bl { top: 13.1%; height: 78.1%; object-fit: contain; }
+.s2-g > canvas.cv { opacity: 1; z-index: 1; filter: saturate(.95) sepia(.08); transform-origin: 50% 91%; animation: s2br 4.6s ease-in-out infinite; }
+.s2-g.loop > canvas.cv, .s2-g.vid > canvas.cv, .s2-g.back > canvas.cv { animation: none; }
+@keyframes s2br { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1, 1.006); } }
+.s2-ui { position: absolute; inset: 0; pointer-events: none; } .s2-ui > * { pointer-events: auto; }
+.s2-ui .os-mission { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
+.s2-ui .os-bub { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); max-width: min(560px, calc(100% - 32px)); }
+.s2-ui.s2-leave .os-mission, .s2-ui.s2-leave .os-bub { opacity: 0; transition: opacity .2s; }
+html.o-calm .s2-in::after, html.o-still .s2-in::after, html.o-calm .s2-o.globe img, html.o-still .s2-o.globe img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .s2-in::after, .s2-o.globe img, .s2-g > canvas.cv { animation: none; } }
+/* мисията: прозорецът е големият бутон (мек златист пулс, звездата на урока свети); лентата с „▶ Продължи“ е на долния ръб на прозореца */
+.s2-win { animation: s2pulse 2.8s ease-in-out infinite; }
+@keyframes s2pulse { 0%, 100% { box-shadow: 0 0 0 4px #ffd27a33, 0 0 30px 4px #ffd27a33; } 50% { box-shadow: 0 0 0 8px #ffd27a77, 0 0 70px 16px #ffd27a55; } }
+.s2-win .os-win { opacity: .85; }
+.s2-ui .os-mission.s2-mis { transform: translateX(-50%); display: flex; align-items: center; gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; font-size: clamp(15px, 1.1vw + 8px, 19px); filter: drop-shadow(0 5px 8px #000a); max-width: calc(100vw - 24px); }
+.s2-mis::before, .s2-mis::after { display: none; }
+.s2-mis > i { position: relative; z-index: 1; width: 2.7em; height: 2.7em; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 1em; color: #4a2a07; background: radial-gradient(circle at 35% 30%, #fff6d6, #f5c04a 48%, #a9741f); box-shadow: 0 0 0 .14em #6b4513, 0 0 1.2em #ffd27acc; margin-right: -.8em; }
+.s2-mt { display: grid; justify-items: start; gap: .15em; padding: .45em 1.8em .5em 1.2em; color: #ffeab5; background: linear-gradient(#5a37a0, #2e1a63); border: .12em solid #f5c04a; border-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - .7em) 50%, 100% 100%, 0 100%); text-align: left; min-width: 0; }
+.s2-mt b { font: 900 1.1em/1 "Nunito", sans-serif; text-shadow: 0 1px 0 #0009; }
+.s2-mt small { font: 700 .62em/1.2 "Nunito", sans-serif; color: #f3dfb6d0; white-space: normal; }
+.s2-mt .o-hdots { margin: .1em 0 0; gap: 3px; } .s2-mt .o-hdots i { width: 7px; height: 7px; border-width: 1.5px; background: #ffffff14; border-color: #ffffff4d; } .s2-mt .o-hdots i.on { background: #4CC27A; border-color: #4CC27A; } .s2-mt .o-hdots i.now { background: #F5C04A; border-color: #F5C04A; }
+.s2-mis:hover, .s2-mis:focus-visible { filter: drop-shadow(0 0 12px #ffd27acc) drop-shadow(0 5px 8px #000a); }
+html.o-calm .s2-win, html.o-still .s2-win { animation: none; }
+/* стаята е за AI тутора: без надписите от домашните с треньор (напр. „Доиграй: занятие N“) */
+.s2-ui .os-older { display: none; }

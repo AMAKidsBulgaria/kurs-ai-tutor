@@ -1,0 +1,205 @@
+/* Прототип „Квартал на буквите“ – временна графика (сменя се след D1) */
+.screen-world { background: #2B2550; position: fixed; inset: 0; overflow: hidden; }
+.world-map { position: absolute; top: 150px; bottom: 96px; left: 12px; right: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.world-svg { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
+.world-msg { color: #fff; font: 700 24px/1.4 system-ui, sans-serif; text-align: center; max-width: 560px; padding: 24px; }
+.world-status { position: absolute; left: auto; right: max(16px, env(safe-area-inset-right, 0px)); top: 34px; bottom: auto; text-align: right; color: #fff; opacity: .75; font: 600 14px system-ui, sans-serif; }
+.wbase { fill: rgba(255, 255, 255, .28); }
+.wplot.st-locked .wbase { fill: rgba(30, 20, 50, .35); }
+.wplot.st-next .wbase { fill: rgba(255, 214, 102, .55); animation: wpulse 1.6s ease-in-out infinite; }
+@keyframes wpulse { 50% { fill: rgba(255, 214, 102, .2); } }
+.wh-body { fill: #C9C3D6; stroke: #4A3F66; stroke-width: 2; } .wh-roof { fill: #8D86A0; stroke: #4A3F66; stroke-width: 2; } .wh-win { fill: #4A3F66; }
+.wh-l { font: 800 11px system-ui, sans-serif; text-anchor: middle; fill: #4A3F66; }
+.wh.lit .wh-body { fill: #FFF1D6; } .wh.lit .wh-roof { fill: #E5167A; } .wh.lit .wh-win { fill: #FFD23F; filter: drop-shadow(0 0 4px #FFD23F); } .wh.lit .wh-l { fill: #2B2233; }
+.wfest-sq { fill: rgba(255, 255, 255, .25); stroke: #fff; stroke-width: 3; } .wfest.lit .wfest-sq { fill: rgba(255, 210, 63, .55); }
+.wfest-t, .wgift-t, .wdecor { font-size: 26px; text-anchor: middle; }
+.wgift { cursor: pointer; animation: wbob 1.2s ease-in-out infinite; } .wgift-c { fill: #fff; stroke: #E5167A; stroke-width: 4; }
+@keyframes wbob { 50% { transform: translateY(-6px); } }
+.wadult { stroke: #fff; stroke-width: 1.5; } .wadult.pend { fill: #9A93AE; } .wadult.rev { fill: #B4540A; }
+.world-choice { position: fixed; inset: 0; z-index: 9995; display: grid; place-items: center; background: rgba(20, 16, 40, .6); }
+.wc-box { background: #FFF8EE; border-radius: 24px; padding: 24px 28px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.wc-box h2 { margin: 0 0 16px; font: 800 30px system-ui, sans-serif; color: #2B2233; }
+.wc-opts { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.wc-opt { min-width: 150px; min-height: 150px; border: 4px solid #E5167A; border-radius: 22px; background: #fff; display: grid; place-items: center; gap: 6px; padding: 14px; cursor: pointer; }
+.wc-ic { font-size: 64px; line-height: 1; } .wc-t { font: 700 18px system-ui, sans-serif; color: #2B2233; }
+.wh-found { fill: #8B6B4A; } .wh-scaf { stroke: #B08A5A; stroke-width: 2; fill: none; stroke-dasharray: 3 2; }
+.wplot.st-locked .wh, .wplot.st-next .wh { opacity: .95; }
+.wplot.grow .wh { animation: wgrow .9s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wgrow { from { opacity: 0; transform: scale(.2); } }
+.wfocus { fill: none; stroke: #FFD23F; stroke-width: 5; stroke-dasharray: 10 8; animation: wspin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes wspin { to { stroke-dashoffset: -180; } }
+.world-mascot { position: absolute; width: 120px; pointer-events: none; animation: wpop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes wpop { from { opacity: 0; transform: translateY(20px) scale(.6); } }
+.world-tabs { position: absolute; top: 92px; left: 12px; right: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.wtab { min-height: 52px; padding: 8px 18px; border-radius: 16px; border: 3px solid rgba(255,255,255,.5); background: rgba(255,255,255,.15); color: #fff; font: 700 18px system-ui, sans-serif; cursor: pointer; }
+.wtab.on { background: #FFF8EE; color: #2B2233; border-color: #E5167A; } .wtab.locked { opacity: .8; }
+.wlocked { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.wlocked-img { filter: grayscale(.85) brightness(.6); } .wlock { position: absolute; font-size: 96px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+/* Вид B+ (D1.1, прототип – world=bplus): топъл кремав фон, спрайтове по етапи, улици по 8 занятия */
+.screen-world.bplus { background: #F3E7CF; }
+.screen-world.bplus .world-status { color: #5A4A3A; }
+.screen-world.bplus .wtab { color: #3B3226; border-color: #D9C6A3; background: #FFF8EC; }
+.screen-world.bplus .wtab.on { background: #2A9D8F; color: #fff; border-color: #2A9D8F; }
+.wplot.bp .wbase { fill: transparent; }
+.wplot.bp.st-next .wbase { fill: rgba(255, 210, 90, .7); filter: blur(6px); animation: wpulse-bp 1.6s ease-in-out infinite; }
+@keyframes wpulse-bp { 50% { fill: rgba(255, 210, 90, .25); } }
+.wplot.bp.st-locked .wsprite { opacity: .5; filter: saturate(.35) brightness(1.08); }
+.wplot.bp.grow .wsprite { animation: wgrow .9s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.wplot.bp .wsprite, .wplot.bp .wdecor-img { filter: drop-shadow(0 6px 6px rgba(70, 50, 20, .25)); }
+.wplot.bp.st-locked .wsprite { filter: saturate(.35) brightness(1.08); }
+.wplot.bp { cursor: pointer; }
+.wstreet { position: absolute; top: 50%; width: 64px; height: 64px; margin-top: -32px; border-radius: 50%; border: 3px solid #D9C6A3; background: #FFF8EC; color: #2A9D8F; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(70, 50, 20, .2); }
+.wstreet.prev { left: 6px; } .wstreet.next { right: 6px; } .wstreet:disabled { opacity: .3; cursor: default; }
+.wstreet-dots { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; gap: 8px; justify-content: center; }
+.wstreet-dots i { width: 12px; height: 12px; border-radius: 50%; background: #D9C6A3; } .wstreet-dots i.on { background: #2A9D8F; }
+.wlock-guide { position: absolute; width: 150px; right: 12%; bottom: 8%; animation: wpop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.screen-world.bplus .wlocked-img { filter: saturate(.25) brightness(.95); }
+.screen-world.bplus .wlock { filter: drop-shadow(0 4px 10px rgba(70, 50, 20, .35)); }
+.wc-img { width: 110px; height: 110px; object-fit: contain; }
+.screen-world.bplus ~ .world-choice .wc-box, .world-choice .wc-box:has(.wc-img) { background: #FFF8EC; }
+.world-choice:has(.wc-img) .wc-opt { border-color: #2A9D8F; }
+/* B+: без дървената табела – разделите на кварталите са най-горе, картата е под тях на цялата височина; стрелките за улиците – в полетата отстрани */
+.screen-world.bplus .plank-head { display: none; }
+.screen-world.bplus .world-tabs { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2; }
+.screen-world.bplus .world-map { top: calc(78px + env(safe-area-inset-top, 0px)); bottom: 0; left: 0; right: 0; }
+.screen-world.bplus .world-tabs:empty + .world-map { top: calc(10px + env(safe-area-inset-top, 0px)); }
+.screen-world.bplus .foot-bar { z-index: 2; }
+.screen-world.bplus .world-status { position: absolute; z-index: 2; background: rgba(255, 248, 236, .9); padding: 4px 10px; border-radius: 10px; top: auto; bottom: 18px; }
+.screen-world.bplus .wstreet { z-index: 2; }
+.screen-world.bplus .wstreet-dots { bottom: 4px; z-index: 2; }
+/* B+ v2: празният парцел е кръгът на дъската; следващият свети, бъдещите – само кръгът */
+.wplot.bp .wslot { fill: transparent; }
+.wplot.bp.st-next .wslot { fill: rgba(255, 214, 90, .35); stroke: #FFC93C; stroke-width: 6; animation: wpulse-slot 1.6s ease-in-out infinite; }
+@keyframes wpulse-slot { 50% { fill: rgba(255, 214, 90, .08); stroke-opacity: .45; } }
+.world-mascot.bp-guide { left: auto; top: auto; right: 84px; bottom: 40px; width: 130px; }
+/* B+ v3: ясни състояния за детето */
+.wplot.bp .wring { fill: rgba(255, 214, 90, .18); stroke: #FFC93C; stroke-width: 7; animation: wpulse-ring 1.4s ease-in-out infinite; }   /* текущ строеж */
+@keyframes wpulse-ring { 50% { stroke-opacity: .35; fill: rgba(255, 214, 90, .04); } }
+.wplot.bp.r-current .wslot { fill: rgba(255, 214, 90, .3); }
+.wplot.bp.r-done { cursor: pointer; } .wplot.bp.r-done:active .wsprite { transform: translateY(-6px); }   /* готов: докосва се за разглеждане */
+.wplot.bp.r-future { cursor: default; pointer-events: none; }   /* бъдещ: видим, неактивен, без ефект */
+.wguide-sh { fill: rgba(60, 50, 20, .18); }
+.wplot.bp .wsprite.wgoal { opacity: .38; filter: grayscale(.9) brightness(1.15); }   /* финалът – „голямата цел“, още не започнат */
+.wplot.bp.final.r-future { pointer-events: none; }
+.wguide.cheer image { animation: wcheer .7s ease-in-out 3; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wcheer { 50% { transform: translateY(-14px); } }
+.wstreet.locked { font-size: 24px; opacity: .55; }
+.wstreet-dots i.off { background: transparent; border: 2px solid #D9C6A3; width: 8px; height: 8px; }
+.world-view .wv-box { position: relative; background: #FFF8EC; border-radius: 28px; padding: 28px 40px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.world-view .wv-b { display: block; height: min(52vh, 380px); width: auto; }
+.world-view .wv-d { position: absolute; right: 18px; bottom: 22px; height: min(18vh, 130px); width: auto; }
+/* B+: бутонът „Назад“ в палитрата на света (кремав с тюркоазен ръб – като разделите), вместо лилавото на игрите */
+.screen-world.bplus .foot-bar .gbtn.gbtn-purple { background: #FFF8EC; color: #1F6F66; border: 3px solid #2A9D8F; --btn-deep: #1F6F66; filter: none; }
+.screen-world.bplus .foot-bar .gbtn.gbtn-purple::before, .screen-world.bplus .foot-bar .gbtn.gbtn-purple::after { display: none; }
+/* аватар на детето в квартала (проба) */
+.wavatar.cheer image { animation: wcheer .7s ease-in-out 3; transform-box: fill-box; transform-origin: 50% 100%; }
+.wc-box { position: relative; } .wc-avatar { position: absolute; left: -70px; bottom: -10px; height: 190px; animation: wcheer .7s ease-in-out 2; }
+/* „Избери своя герой“ и бутонът с лицето на героя */
+.wavatar-btn { position: absolute; left: 12px; top: 12px; width: 76px; height: 76px; border-radius: 50%; border: 4px solid #2A9D8F; background: #FFF8EC; overflow: hidden; padding: 0; cursor: pointer; z-index: 3; box-shadow: 0 5px 0 #1F6F66; font-size: 36px; }
+.wavatar-btn img { width: 100%; height: 160%; object-fit: cover; object-position: 50% 0; }
+.avatar-pick .ap-box { position: relative; background: #FFF8EC; border-radius: 28px; padding: 20px 26px 26px; box-shadow: 0 10px 40px rgba(0,0,0,.35); max-width: min(1180px, 96vw); text-align: center; }
+.avatar-pick h2 { margin: 0 0 14px; font: 800 30px system-ui, sans-serif; color: #2B2233; }
+.ap-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.ap-opt { border: 4px solid #D9C6A3; border-radius: 22px; background: #fff; padding: 8px 6px 2px; cursor: pointer; min-height: 150px; display: flex; align-items: flex-end; justify-content: center; }
+.ap-opt img { height: min(26vh, 200px); width: auto; max-width: 100%; }
+.ap-opt.on { border-color: #2A9D8F; box-shadow: 0 0 0 4px rgba(42,157,143,.25); }
+.ap-opt:active { transform: translateY(3px); }
+.ap-close { position: absolute; right: 12px; top: 10px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #D9C6A3; background: #fff; font-size: 24px; cursor: pointer; }
+/* разглеждане на готов обект: сградата „оживява“, героят идва, смяна на украсата */
+.world-view .wv-scene { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
+.world-view .wv-b { animation: wvglow 1.6s ease-in-out 2; }
+@keyframes wvglow { 50% { filter: brightness(1.18) drop-shadow(0 0 18px rgba(255, 214, 90, .9)); } }
+.world-view .wv-av { height: min(36vh, 260px); animation: wvhop .8s cubic-bezier(.2,1.4,.4,1) .3s both; }
+@keyframes wvhop { 0% { transform: translateX(60px); opacity: 0; } 60% { transform: translateY(-18px); } 100% { transform: none; opacity: 1; } }
+.world-view .wv-smoke { position: absolute; left: 44%; top: -10px; width: 40px; height: 80px; pointer-events: none; }
+.world-view .wv-smoke i { position: absolute; bottom: 0; left: 10px; width: 22px; height: 22px; border-radius: 50%; background: rgba(240, 236, 228, .9); animation: wvsmoke 2.4s ease-out infinite; }
+.world-view .wv-smoke i:nth-child(2) { animation-delay: .8s; } .world-view .wv-smoke i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes wvsmoke { 0% { transform: translateY(0) scale(.5); opacity: .9; } 100% { transform: translateY(-70px) scale(1.4); opacity: 0; } }
+.world-view .wv-change { display: block; margin: 16px auto 0; font: 800 22px system-ui, sans-serif; color: #1F6F66; background: #FFF8EC; border: 3px solid #2A9D8F; border-radius: 18px; min-height: 60px; padding: 0 24px; box-shadow: 0 5px 0 #1F6F66; cursor: pointer; }
+/* героят с шапка (фигурка + аксесоар) */
+.avfig { position: relative; display: inline-block; line-height: 0; }
+.avfig > img:first-child { height: 100%; width: auto; display: block; }
+.avfig > img.avhat { position: absolute; height: auto !important; max-width: none; }
+.wavatar-btn { display: flex; justify-content: center; align-items: flex-start; }
+.wavatar-btn .avfig { height: 235%; margin-top: 6px; }
+.wavatar-btn .avfig > img:first-child { width: auto; height: 100%; object-fit: unset; }
+.world-view .avfig.wv-av { height: min(36vh, 260px); }
+.avfig.wc-avatar { position: absolute; left: -70px; bottom: -10px; height: 190px; }
+.ap-opt .avfig { height: min(26vh, 200px); }
+.ap-opt .avfig > img:first-child { height: 100%; }
+.ap2 { min-width: min(720px, 94vw); }
+.ap-hero { display: flex; justify-content: center; padding-top: 30px; } .ap-hero .avfig.big { height: min(34vh, 250px); }
+.ap-hats { display: flex; justify-content: center; gap: 14px; margin: 16px 0 6px; flex-wrap: wrap; }
+.ap-hat { width: 104px; height: 104px; border-radius: 22px; border: 4px solid #D9C6A3; background: #fff; display: grid; place-items: center; cursor: pointer; padding: 8px; }
+.ap-hat img { max-width: 100%; max-height: 100%; width: auto; height: auto; } .ap-hat.on { border-color: #2A9D8F; box-shadow: 0 0 0 4px rgba(42,157,143,.25); }
+.ap-none { font-size: 40px; color: #9A8F80; }
+.ap-actions { display: flex; justify-content: center; gap: 16px; margin-top: 10px; }
+.ap-back, .ap-done { font: 800 24px system-ui, sans-serif; min-height: 64px; border-radius: 18px; padding: 0 26px; cursor: pointer; }
+.ap-back { background: #FFF8EC; color: #6E6458; border: 3px solid #D9C6A3; box-shadow: 0 5px 0 #D9C6A3; }
+.ap-done { background: #2A9D8F; color: #fff; border: 3px solid #1F6F66; box-shadow: 0 5px 0 #1F6F66; }
+
+/* Елува в „Моят квартал“: помощник извън картата, долу вдясно (≈ 18 % по-малка), встрани от стрелките; не говори, не подскача и не свети постоянно */
+.weluva { position: absolute; right: 14px; bottom: 26px; width: 88px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; transition: opacity .35s, transform .35s; }
+.weluva img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(60, 50, 20, .22)); }
+.weluva.away { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.weluva.hop img { animation: wcheer .6s ease-in-out 1; transform-origin: 50% 100%; }
+.weluva-say { position: absolute; right: 92px; bottom: 34px; width: 210px; padding: 9px 12px; background: #FFF8EC; border: 2px solid #D9C6A3; border-radius: 14px; font: 600 15px/1.3 Nunito, system-ui, sans-serif; color: #4A3B28; text-align: left; box-shadow: 0 4px 10px rgba(70, 50, 20, .15); }
+.wlocked .weluva .weluva-say { animation: wpop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.wguide.visit image { animation: wpop .5s cubic-bezier(.2, 1.4, .4, 1) both, wcheer .7s ease-in-out .5s 2; transform-box: fill-box; transform-origin: 50% 100%; }
+.wguide.visit { transition: opacity .5s; } .wguide.visit.gone { opacity: 0; }
+
+/* готова комбинация „герой + аксесоар“: основата държи размера (невидима), комбинацията е отгоре – стъпила на същите обувки */
+.avfig > img.avghost { visibility: hidden; }
+.avfig > img.avcombo { position: absolute; max-width: none; max-height: none; }
+/* бутоните в стъпка 2: главата на избрания герой с аксесоара (място отгоре за шапката) */
+.ap-hat { position: relative; overflow: hidden; padding: 0; place-items: start center; }
+.ap-hat .avfig.face { height: 160px; margin-top: 30px; flex: none; }
+.ap-hat .avfig.face > img:first-child { height: 100%; width: auto; max-width: none; max-height: none; }
+.ap-hat .ap-none { position: absolute; right: 4px; top: 2px; font-size: 22px; color: #8A7A64; line-height: 1; }
+
+/* близък/далечен план (камерата на досегашната карта): бутонът горе вдясно, встрани от героя (горе вляво) и от Елува (долу вдясно) */
+.wcam { position: absolute; right: 14px; top: 14px; z-index: 3; font: 800 19px/1 "Nunito", system-ui, sans-serif; color: #1F6F66; background: #FFF8EC; border: 3px solid #2A9D8F; border-radius: 18px; padding: 12px 16px; box-shadow: 0 4px 0 #1F6F66; cursor: pointer; }
+.wcam:active { transform: translateY(3px); box-shadow: 0 1px 0 #1F6F66; }
+/* прототип „долина“: площадките в терена – утъпкана пръст с тревист ръб; бъдеща – спокойна, тънък пунктир; текуща – светъл златист контур и табелка със силуета на сградата */
+.vpad { fill: rgba(196, 160, 98, .55); stroke: rgba(120, 95, 50, .35); stroke-width: 3; }
+.vpad-fut { fill: rgba(196, 160, 98, .32); stroke: rgba(255, 250, 230, .8); stroke-width: 3; stroke-dasharray: 10 9; }
+.vpad-cur { fill: none; stroke: #FFD96B; stroke-width: 7; filter: drop-shadow(0 0 8px rgba(255, 210, 80, .9)); }
+.vsign rect:first-child { fill: #8A5A2B; } .vsign-b { fill: #E7C48A; stroke: #8A5A2B; stroke-width: 3; }
+.vsign-sil { filter: brightness(0) opacity(.45); }
+/* героят в квартала: цялото лице и прическата в кръга; кръгът – изцяло на екрана */
+.wavatar-btn { left: max(16px, env(safe-area-inset-left, 0px)) !important; top: 16px !important; align-items: flex-start !important; }
+.wavatar-btn .avfig.face { height: 200% !important; margin-top: 4px !important; }
+/* „Виж целия свят“ (долината): бутонът под „Виж всичко“; общият изглед върху квартала */
+.wcam.wworld { top: 14px; }
+.wworld-ov { position: absolute; inset: 0; z-index: 6; background: #F3E7CF; animation: wpop .35s ease-out both; }
+.wworld-ov svg { width: 100%; height: 100%; display: block; }
+.wwd rect { fill: #FFF8EC; stroke: #D9C6A3; stroke-width: 4; } .wwd text { font: 900 30px "Nunito", system-ui, sans-serif; fill: #3B3226; } .wwd { cursor: pointer; }
+.wwd.on rect { stroke: #F2B705; stroke-width: 7; } .wwd.soon { opacity: .75; cursor: default; }
+.wworld-back { position: absolute; left: 16px; top: 16px; font: 800 20px/1 "Nunito", system-ui, sans-serif; color: #1F6F66; background: #FFF8EC; border: 3px solid #2A9D8F; border-radius: 18px; padding: 12px 18px; box-shadow: 0 4px 0 #1F6F66; cursor: pointer; }
+.wworld-ov { position: fixed !important; inset: 0 !important; z-index: 50 !important; } .wwd text { font-size: 26px; }
+/* долината (преглед 25.10): ясно е само следващото място; останалите – дискретни основи; финалът – основа и табелка */
+.vpad-fut { fill: rgba(255, 248, 225, .16) !important; stroke: rgba(255, 250, 235, .35) !important; stroke-width: 2 !important; stroke-dasharray: none !important; }
+.vpad-goal { fill: rgba(196, 160, 98, .45); stroke: rgba(255, 245, 220, .8); stroke-width: 3; }
+.vsign.big .vsign-b { stroke-width: 4; }
+/* бутоните на камерата: една и съща форма, различни икони; „Целият свят“ – под първия */
+.wcam { display: inline-flex; align-items: center; gap: 8px; min-width: 210px; justify-content: flex-start; }
+.wcam .wci { font-size: 22px; line-height: 1; }
+.wcam.wworld { top: 74px !important; }
+.vpad-cur.pulse { animation: vpulse 1s ease-in-out 3; } @keyframes vpulse { 50% { stroke-width: 12; stroke: #FFE89A; } }
+/* режим „преглед“: ясен знак, че всичко е отключено само за разглеждане */
+html.review-mode::after { content: "Преглед – всичко е отключено"; position: fixed; left: 8px; bottom: 6px; z-index: 100000; background: #7A4FB5; color: #fff; font: 700 13px/1 Nunito, system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; pointer-events: none; opacity: .9; }
+/* „Продължи строежа“: малко контекстно хапче до строежа и панел при докосване на сградата (само при незавършено домашно) */
+.wcont { position: absolute; z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px 7px 7px; border-radius: 999px; border: 3px solid #F2B705; background: #FFF8EC; color: #3A2F25; font: 800 17px/1 Nunito, system-ui, sans-serif; box-shadow: 0 3px 0 #D9A400, 0 6px 14px rgba(60, 40, 10, .18); cursor: pointer; white-space: nowrap; }
+.wcont-pl { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #F0A43A; }
+.wcont:active { transform: translateY(2px); box-shadow: 0 1px 0 #D9A400; }
+.wcont-panel { position: absolute; z-index: 31; width: 300px; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 18px; background: #FFFAF1; border: 2px solid #E4D6BD; box-shadow: 0 10px 28px rgba(60, 40, 10, .22); font-family: Nunito, system-ui, sans-serif; color: #3A2F25; }
+.wcont-panel b { font-size: 18px; } .wcont-panel .wcp-sub { font-size: 14px; color: #6E6458; }
+.wcont-panel .wcp-bar { display: flex; gap: 5px; margin: 4px 0 6px; } .wcont-panel .wcp-bar i { flex: 1; height: 8px; border-radius: 4px; background: #E6DFD2; } .wcont-panel .wcp-bar i.on { background: #2A9D8F; }
+.wcont-panel .wcp-go { border: 0; border-radius: 999px; padding: 11px 14px; background: #F0A43A; color: #fff; font: 800 17px/1 Nunito, system-ui, sans-serif; box-shadow: 0 3px 0 #C97F1E; cursor: pointer; }
+/* общият свят – мозайка от зоните: докосната клетка отваря тази зона; заключен квартал – по-блед, без сгради */
+.wworld-ov .wmz:not(.off) { cursor: pointer; } .wworld-ov .wmz.off { filter: saturate(.55) brightness(.97); }
+/* „Моят свят“ включва и новия вид на игрите (look2); общите му правила за екраните (фон, замъгляване, position: relative) не важат за квартала –
+   иначе картата не стига до долу при изправен таблет и отдолу прозира старата картина */
+html.look2 .screen-world.bplus { background: #F3E7CF; }
+html.look2 .screen-world.bplus::before { display: none; }
+html.look2 .screen-world.bplus > .world-map { position: absolute; }

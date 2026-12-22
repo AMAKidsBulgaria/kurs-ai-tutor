@@ -1,0 +1,240 @@
+{
+ "stations": [
+  {
+   "loop": "assets/cine/aurora/loop1.mp4",
+   "on": "assets/cine/aurora/st1_on.jpg",
+   "mask": "assets/cine/aurora/st1_mask.png",
+   "depth": "assets/cine/aurora/st1_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7773,
+    0.6055
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop2.mp4",
+   "on": "assets/cine/aurora/st2_on.jpg",
+   "mask": "assets/cine/aurora/st2_mask.png",
+   "depth": "assets/cine/aurora/st2_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7129,
+    0.5273
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop3.mp4",
+   "on": "assets/cine/aurora/st3_on.jpg",
+   "mask": "assets/cine/aurora/st3_mask.png",
+   "depth": "assets/cine/aurora/st3_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7435,
+    0.5234
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop4.mp4",
+   "on": "assets/cine/aurora/st4_on.jpg",
+   "mask": "assets/cine/aurora/st4_mask.png",
+   "depth": "assets/cine/aurora/st4_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7513,
+    0.5596
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop5.mp4",
+   "on": "assets/cine/aurora/st5_on.jpg",
+   "mask": "assets/cine/aurora/st5_mask.png",
+   "depth": "assets/cine/aurora/st5_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7461,
+    0.5771
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop6.mp4",
+   "on": "assets/cine/aurora/st6_on.jpg",
+   "mask": "assets/cine/aurora/st6_mask.png",
+   "depth": "assets/cine/aurora/st6_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.7279,
+    0.5684
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop7.mp4",
+   "on": "assets/cine/aurora/st7_on.jpg",
+   "mask": "assets/cine/aurora/st7_mask.png",
+   "depth": "assets/cine/aurora/st7_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.6725,
+    0.624
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop8.mp4",
+   "on": "assets/cine/aurora/st8_on.jpg",
+   "mask": "assets/cine/aurora/st8_mask.png",
+   "depth": "assets/cine/aurora/st8_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.6562,
+    0.5869
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop9.mp4",
+   "on": "assets/cine/aurora/st9_on.jpg",
+   "mask": "assets/cine/aurora/st9_mask.png",
+   "depth": "assets/cine/aurora/st9_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.6667,
+    0.46
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop10.mp4",
+   "on": "assets/cine/aurora/st10_on.jpg",
+   "mask": "assets/cine/aurora/st10_mask.png",
+   "depth": "assets/cine/aurora/st10_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.6602,
+    0.5898
+   ]
+  },
+  {
+   "loop": "assets/cine/aurora/loop11.mp4",
+   "on": "assets/cine/aurora/st11_on.jpg",
+   "mask": "assets/cine/aurora/st11_mask.png",
+   "depth": "assets/cine/aurora/st11_depth.png",
+   "w": 1536,
+   "h": 1024,
+   "hot": [
+    0.6517,
+    0.5732
+   ]
+  }
+ ],
+ "go": [
+  [
+   0,
+   1,
+   "assets/cine/aurora/go12.mp4"
+  ],
+  [
+   1,
+   2,
+   "assets/cine/aurora/go23.mp4"
+  ],
+  [
+   2,
+   3,
+   "assets/cine/aurora/go34.mp4"
+  ],
+  [
+   3,
+   4,
+   "assets/cine/aurora/go45.mp4"
+  ],
+  [
+   4,
+   5,
+   "assets/cine/aurora/go56.mp4"
+  ],
+  [
+   5,
+   6,
+   "assets/cine/aurora/go67.mp4"
+  ],
+  [
+   6,
+   7,
+   "assets/cine/aurora/go78.mp4"
+  ],
+  [
+   7,
+   8,
+   "assets/cine/aurora/go89.mp4"
+  ],
+  [
+   8,
+   9,
+   "assets/cine/aurora/go910.mp4"
+  ],
+  [
+   9,
+   10,
+   "assets/cine/aurora/go1011.mp4"
+  ]
+ ],
+ "hero": {
+  "a1": {
+   "idle": "assets/cine/aurora/hg_idle.mp4",
+   "walk": "assets/cine/aurora/hg_walk.mp4",
+   "joy": "assets/cine/aurora/hg_joy.mp4"
+  },
+  "a2": {
+   "idle": "assets/cine/aurora/hg_a2_idle.mp4",
+   "walk": "assets/cine/aurora/hg_a2_walk.mp4",
+   "joy": "assets/cine/aurora/hg_a2_joy.mp4"
+  },
+  "a3": {
+   "idle": "assets/cine/aurora/hg_a3_idle.mp4",
+   "walk": "assets/cine/aurora/hg_a3_walk.mp4",
+   "joy": "assets/cine/aurora/hg_a3_joy.mp4"
+  },
+  "a4": {
+   "idle": "assets/cine/aurora/hg_a4_idle.mp4",
+   "walk": "assets/cine/aurora/hg_a4_walk.mp4",
+   "joy": "assets/cine/aurora/hg_a4_joy.mp4"
+  },
+  "a5": {
+   "idle": "assets/cine/aurora/hg_a5_idle.mp4",
+   "walk": "assets/cine/aurora/hg_a5_walk.mp4",
+   "joy": "assets/cine/aurora/hg_a5_joy.mp4"
+  },
+  "a6": {
+   "idle": "assets/cine/aurora/hg_a6_idle.mp4",
+   "walk": "assets/cine/aurora/hg_a6_walk.mp4",
+   "joy": "assets/cine/aurora/hg_a6_joy.mp4"
+  },
+  "n1": {
+   "idle": "assets/cine/aurora/hg_n1_idle.mp4",
+   "walk": "assets/cine/aurora/hg_n1_walk.mp4",
+   "joy": "assets/cine/aurora/hg_n1_joy.mp4"
+  },
+  "n2": {
+   "idle": "assets/cine/aurora/hg_n2_idle.mp4",
+   "walk": "assets/cine/aurora/hg_n2_walk.mp4",
+   "joy": "assets/cine/aurora/hg_n2_joy.mp4"
+  },
+  "n3": {
+   "idle": "assets/cine/aurora/hg_n3_idle.mp4",
+   "walk": "assets/cine/aurora/hg_n3_walk.mp4",
+   "joy": "assets/cine/aurora/hg_n3_joy.mp4"
+  },
+  "n4": {
+   "idle": "assets/cine/aurora/hg_n4_idle.mp4",
+   "walk": "assets/cine/aurora/hg_n4_walk.mp4",
+   "joy": "assets/cine/aurora/hg_n4_joy.mp4"
+  }
+ }
+}
