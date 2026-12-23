@@ -142,9 +142,9 @@
 
   // ---- глас: Зори (zr_*), иначе разказвачът (Калина) ----
   let AUDZ = {}, AUD = {}, cur = null;
-  fetch("config/abacus-audio-zori.json?v=64").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDZ[x.t] = x.f; })).catch(() => {});
+  fetch("config/abacus-audio-zori.json?v=65").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDZ[x.t] = x.f; })).catch(() => {});
   fetch("config/abacus-audio.json?v=4").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUD[x.t] = x.f; })).catch(() => {});
-  const AUDK = {}; fetch("config/abacus-audio-zorko.json?v=33").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDK[x.t] = x.f; })).catch(() => {});
+  const AUDK = {}; fetch("config/abacus-audio-zorko.json?v=34").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDK[x.t] = x.f; })).catch(() => {});
   // „пораснал“ режим (7+, 11.11.2026): Зори е спътник – кратки реплики, само текст (гласът по избор: P.zv); рекорди и значки
   const grown = () => !!P && groupOf(P) !== "5";
   const SHORT7 = { "Здравей! Днес имаме ново домашно.": "Ново домашно.", "Здравей! Да продължим домашното.": "Продължаваме.", "Браво! Домашното е готово.": "Домашното е готово.",
@@ -827,12 +827,16 @@
       f.setAttribute("x", xOf(rod) - BW / 2 - 18); f.setAttribute("y", 24); f.setAttribute("width", BW + 36); f.setAttribute("height", H - 48); f.setAttribute("rx", 30);
       svg.appendChild(f); return () => f.remove();
     }
+    function part(name) {   // 23.12.2026: „Това е рамката / гредата / земните / небесното топче“ – рамка около частта
+      const f = document.createElementNS(NS, "rect"), R = { frame: [4, 4, wTot - 8, H - 8], beam: [10, BEAM - 26, wTot - 20, 52], earth: [16, BEAM + 2, wTot - 32, H - BEAM - 18], heaven: [16, 16, wTot - 32, BEAM - 30] }[name];
+      f.setAttribute("class", "o-focus"); ["x", "y", "width", "height"].forEach((a, i) => f.setAttribute(a, R[i])); f.setAttribute("rx", 26); svg.appendChild(f); return () => f.remove();
+    }
     async function demo(ms, together, slow) {   // показва движенията (по едно или наведнъж – щипка); slow – за „Зори показва“
       const groups = together ? [ms] : ms.map(m => [m]);
       for (const gr of groups) { const un = gr.map(mark); await wait(slow ? 1800 : 1000); gr.forEach(m => { st = E.apply(st, m) || st; }); upd(); await wait(slow ? 1400 : 700); un.forEach(f => f()); await wait(250); }
     }
     return { rods, reset: () => { st = E.make(rods); moves = []; upd(); }, set: (v) => { st = E.fromValue(v, rods); moves = []; upd(); }, value: () => E.value(st), moves: () => moves.slice(), enable: (v) => { on = v; },
-      onChange: (f) => { onChange = f; }, demo, focus, state: () => JSON.stringify(st), hint: (ms) => { const un = ms.map(mark); setTimeout(() => un.forEach(f => f()), 2600); } };
+      onChange: (f) => { onChange = f; }, demo, focus, part, state: () => JSON.stringify(st), hint: (ms) => { const un = ms.map(mark); setTimeout(() => un.forEach(f => f()), 2600); } };
   }
   // статична картинка на число (за флашкартите)
   function abImg(v, rods) {
@@ -1047,9 +1051,10 @@
   const zfFits = (t, n) => t && t.rods === 1 && n >= 0 && n <= t.stateMax;
   const zfAt = (c, t, k) => c.focus != null && zfFits(t, c.focus) && (c.rounds >= 4 ? [1, 3] : [1]).includes(k) ? c.focus : null;
   function randVal(t) {
+    const cap = isTutor() && t.rods === 1 && !t.teen ? t.opMax : t.stateMax;   // AI тутор (23.12.2026, собственичката): флашкартите и игрите – само от 0 до новото число
     for (let g = 0; g < 200; g++) { const max = Math.pow(10, t.rods) - 1, v = Math.floor(Math.random() * (max + 1));
       const d = String(v).padStart(t.rods, "0").split("").map(Number);
-      if (d.some(x => x > t.stateMax)) continue; if (t.round === 1 && v % 10) continue; if (t.round === 2 && v % 100) continue; if (t.teen && (v < 10 || v > 19)) continue;
+      if (d.some(x => x > cap)) continue; if (t.round === 1 && v % 10) continue; if (t.round === 2 && v % 100) continue; if (t.teen && (v < 10 || v > 19)) continue;
       if (t.rods > 1 && !t.round && !t.teen && v < Math.pow(10, t.rods - 1)) continue; return v; }
     return 0;
   }
@@ -1611,7 +1616,7 @@
   const TU = window.MA_TUTOR;
   const isTutor = () => !!(TU && P && P.format === "ai" && groupOf(P) === "5");
   function tutorState() { if (!P.tutor) P.tutor = TU.newState(); TU.refresh(P.tutor); return P.tutor; }
-  const SKILL_LESSON = { P1: 1, P2: 1, P3: 2, P4: 3, P5: 4, PN: 5, P6: 5, P7: 6, P8: 7, P9: 8, T1: 9, PT: 10, CH: 11,
+  const SKILL_LESSON = { A1: 1, C0: 1, P1: 1, P2: 1, P3: 2, P4: 3, C2: 4, P5: 4, PN: 5, P6: 5, P7: 6, P8: 7, P9: 8, T1: 9, PT: 10, CH: 11,
     B4: 12, MB4: 13, B3: 14, MB3: 15, B2: 16, MB2: 17, B1: 18, MB1: 19, BN: 20,
     F0: 21, F98: 22, MF98: 23, F76: 24, MF76: 25, F5: 26, MF5: 27, F43: 28, MF43: 29, F21: 30, MF21: 31, FX: 32, MFX: 33, FN: 34,
     FB98: 35, MFB98: 36, FB76: 37, MFB76: 38, AZP: 39, AZM: 40, AZ: 41 };   // звездата на картата за всяко умение
@@ -1623,8 +1628,8 @@
     P.b = nb; P.halo = nh;
     P.classAt = Math.max(1, ...Object.entries(SKILL_LESSON).filter(([id]) => st.skills[id] && st.skills[id].status !== "locked").map(([, n]) => n));
   }
-  const INTRO_T = { G: "Да видим кои цифри познаваш!", A1: "Това е абакусът. Броим само топчетата до гредата.", C1: "Всяко земно топче е едно. Палецът ги вдига.",
-    C2: "Небесното топче е пет! Мести го с показалеца.", PN: "Щипка: небесното и земните топчета – заедно, с едно движение.", CH: "Звездна нощ! Смятаме наум с всички числа.",
+  const INTRO_T = { A1: "Това е абакусът. Броим само топчетата до гредата.", C0: "Цифрите нула, едно и две!",
+    C2: "Цифрата пет и небесното топче!", PN: "Щипка: небесното и земните топчета – заедно, с едно движение.", CH: "Звездна нощ! Смятаме наум с всички числа.",
     T1: "Десетиците са на втората пръчка вляво.", PT: "Смятаме с числата от 11 до 19!", MT: "Сега от 11 до 19 наум!",
     B4: "Брат на четири!", B3: "Брат на три!", B2: "Брат на две!", B1: "Брат на едно!", MB4: "Брат на четири – наум!", MB3: "Брат на три – наум!", MB2: "Брат на две – наум!", MB1: "Брат на едно – наум!",
     BN: "Звездна нощ! Всички братя – наум.", F0: "Числата до 99!", F98: "Приятели девет и осем!", F76: "Приятели седем и шест!", F5: "Приятел пет!", F43: "Приятели четири и три!", F21: "Приятели две и едно!",
@@ -1754,11 +1759,10 @@
     // 1) гатанка – детето избира числото
     w.innerHTML = `<div class="o-num">?</div>`; await talk(`Имам гатанка за теб!`, "point"); say(RIDDLE[n], "explain");
     if (FAST_ON) window.OBS_T = { tutor: 1, kind: "ready", target: n };
-    const opts = shuffle([...new Set([n, (n + 1) % 10, (n + 9) % 10])]); await ask(opts, n); await afterSay(300);
+    const pool = shuffle(Array.from({ length: Math.max(n, 2) + 1 }, (_, i) => i).filter(x => x !== n)), opts = shuffle([n, pool[0], pool[1]]); await ask(opts, n); await afterSay(300);   // 23.12.2026: изборът – само от изучаваните числа
     w.innerHTML = `<div class="o-num" style="font-size:min(30vh,200px)">${n}</div>`; await talk(`Точно така – ${n}!`, "joy");
     // 2) предмети в същото количество – детето намира групата
-    if (n > 0) { const groups = shuffle([...new Set([n, Math.max(1, n - 1), Math.min(9, n + 1), n > 2 ? n - 2 : n + 2])].slice(0, 3));
-      if (!groups.includes(n)) groups[0] = n;
+    if (n > 0) { const gp = shuffle(Array.from({ length: Math.max(n, 2) }, (_, i) => i + 1).filter(x => x !== n)), groups = shuffle([n, ...gp.slice(0, 2)]);
       w.innerHTML = `<div class="o-ch o-grps">${groups.map(g => `<button data-v="${g}">${starsSvg(g)}</button>`).join("")}</div>`;
       say(`Намери групата с ${n} ${n === 1 ? "звезда" : "звезди"}.`, "point"); if (FAST_ON) window.OBS_T = { tutor: 1, kind: "ready", target: n };
       const ok = await new Promise(res => w.querySelectorAll(".o-grps button").forEach(b => b.onclick = () => { w.querySelectorAll(".o-grps button").forEach(x => { x.disabled = true; if (+x.dataset.v === n) x.classList.add("ok"); }); if (+b.dataset.v !== n) b.classList.add("no"); setTimeout(() => res(+b.dataset.v === n), 900 * FAST); }));
@@ -1805,17 +1809,29 @@
   async function teach(s) { unTrw();
     if (s.kind === "ready") { $("#o-work").innerHTML = `<div class="o-digits">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<b>${d}</b>`).join("")}</div>`;
       await talk("Това са цифрите от нула до девет.", "explain"); await talk("Ще ти казвам число, а ти го намираш.", "point"); return; }
-    if (s.id === "A1") { await digitIntro(0); let ab = abHere(0); let un = ab.focus(0); await talk("Това е абакусът. Топчетата се движат по пръчката.", "explain"); un();
-      await talk("Отгоре е небесното топче, отдолу са четирите земни топчета.", "point"); await talk("Броим само топчетата, които са до гредата.", "explain");
-      ab = abHere(3, "3"); await talk("Тук са три.", "point"); await talk("Нулираме: връщаме топчетата от гредата.", "explain");
-      await ab.demo(fingered(E.plan(3, "-", 3, 1).moves), false, true); $("#o-num").textContent = "0"; await talk("Сега е нула. Да опитаме заедно!", "joy");
-      ab = abHere(2, "→ 0"); await togetherDo(ab, E.plan(2, "-", 2, 1).moves); await talk("Браво! Сега сам.", "joy"); return; }
-    if (s.id === "C1") { await talk("Всяко земно топче е едно. Палецът ги вдига.", "explain");
-      for (const v of [1, 2, 3, 4]) { const ab = abHere(0, v); say(`Това е ${v}.`, "point"); await ab.demo(fingered(E.plan(0, "+", v, 1).moves), false, true); await afterSay(600); }
+    if (s.id === "A1") { let ab = abHere(0), un;   // 23.12.2026: по плана „Просто“, урок 1 – абакусът, частите му, рачето и нулирането (числата – само 0, 1, 2)
+      await talk("Това е абакусът – нашето вълшебно сметало. С него ще смятаме много бързо!", "explain");
+      un = ab.part("frame"); await talk("Това е рамката.", "point"); un();
+      un = ab.part("beam"); await talk("Това е гредата. Тя разделя топчетата.", "point"); un();
+      un = ab.part("earth"); await talk("Под гредата са земните топчета – те са по-близо до земята.", "point"); un();
+      un = ab.part("heaven"); await talk("Над гредата е небесното топче – то е по-близо до небето.", "point"); un();
+      await talk("Броим само топчетата, които са до гредата. Сега до гредата няма нито едно.", "explain");
+      await talk("Пръстчетата правят рачето: палецът вдига топчетата, показалецът ги сваля.", "explain");
+      await ab.demo(fingered(E.plan(0, "+", 1, 1).moves), false, true); await ab.demo(fingered(E.plan(1, "-", 1, 1).moves), false, true);
+      ab = abHere(2); await talk("Нулираме: показалецът сваля всички топчета от гредата.", "explain");
+      await ab.demo(fingered(E.plan(2, "-", 2, 1).moves), false, true); await talk("Сега абакусът е чист. Да опитаме заедно!", "joy");
+      ab = abHere(1, "→ 0"); await togetherDo(ab, E.plan(1, "-", 1, 1).moves); await talk("Браво! Сега сам.", "joy"); return; }
+    if (s.id === "C0") {   // цифрите 0, 1, 2: гатанка → предмети → по точки → на абакуса (по плана, урок 1, т. 5)
+      for (const v of [0, 1, 2]) { await digitIntro(v); const ab = abHere(0, v);
+        if (v === 0) { await talk("Нула на абакуса: до гредата няма нито едно топче.", "point"); continue; }
+        say(v === 1 ? "Едно: палецът вдига едно топче до гредата." : "Две: палецът вдига две топчета наведнъж.", "point"); await ab.demo(fingered(E.plan(0, "+", v, 1).moves), false, true); await afterSay(600); }
       await talk("Да покажем две заедно!", "joy"); const ab = abHere(0, 2); await togetherDo(ab, E.plan(0, "+", 2, 1).moves); await talk("Браво! Сега сам.", "joy"); return; }
-    if (s.id === "C2") { await talk("Небесното топче е пет! Мести го с показалеца.", "explain");
-      for (const v of [5, 7, 9]) { const ab = abHere(0, v); say(v === 5 ? "Това е 5." : `Това е ${v}: пет и още ${v - 5}.`, "point"); await ab.demo(fingered(E.plan(0, "+", v, 1).moves), true, true); await afterSay(600); }
-      await talk("Да покажем шест заедно!", "joy"); const ab = abHere(0, 6); await togetherDo(ab, E.plan(0, "+", 6, 1).moves); await talk("Браво! Сега сам.", "joy"); return; }
+    if (s.id === "C2") {   // урок 4 (по плана): цифрата 5 и небесното топче, после как изглеждат 6–9; флашкартите – вече 0–9
+      await digitIntro(5); await talk("Небесното топче е пет! Показалецът го сваля до гредата.", "explain");
+      let ab = abHere(0, 5); await ab.demo(fingered(E.plan(0, "+", 5, 1).moves), true, true); await afterSay(400);
+      await talk("Пет и земните топчета правят още числа.", "explain");
+      for (const v of [6, 7, 8, 9]) { ab = abHere(0, v); say(`Това е ${v}: пет и още ${v - 5}.`, "point"); await ab.demo(fingered(E.plan(0, "+", v, 1).moves), true, true); await afterSay(600); }
+      await talk("Да покажем шест заедно!", "joy"); ab = abHere(0, 6); await togetherDo(ab, E.plan(0, "+", 6, 1).moves); await talk("Браво! Сега сам.", "joy"); return; }
     if (s.bro && s.kind === "ab") { const k = s.bro, b = 5 - k, demo = async (a, op, n, line) => { const ab = abHere(a, `${a} ${op === "+" ? "+" : "−"} ${n}`); say(line, "point"); await ab.demo(fingered(E.plan(a, op, n, 1).moves), E.plan(a, op, n, 1).moves.length > 1, true); $("#o-num").textContent += ` = ${op === "+" ? a + n : a - n}`; await afterSay(700); };
       if (k === 4) { await talk("Понякога долу няма достатъчно топчета. Тогава ни помага петицата – и брат на числото.", "explain");
         await demo(4, "+", 1, "Четири и още едно: земните топчета свършиха! Взимаме петицата и връщаме четири.");
@@ -1854,7 +1870,7 @@
     if (s.id === "PT") { await talk("Сега смятаме с числата от 11 до 19. Десетицата стои, местим само единиците.", "explain");
       let ab = abHere(12, "12 + 2", 2); await ab.demo(fingered(E.plan(12, "+", 2, 2).moves), false, true); $("#o-num").textContent = "12 + 2 = 14"; await afterSay(600);
       ab = abHere(16, "16 + 3", 2); await talk("Да опитаме заедно!", "joy"); await togetherDo(ab, E.plan(16, "+", 3, 2).moves); await talk("Браво! Сега сам.", "joy"); return; }
-    if (s.kind === "ab" && s.n >= 1 && s.n <= 9) await digitIntro(s.n === 2 ? 2 : s.n);
+    if ((s.kind === "ab" && [3, 4, 7, 8, 9].includes(s.n)) || s.id === "PN") await digitIntro(s.id === "PN" ? 6 : s.n);   // 0–2 – в C0, 5 – в C2, 6 – с щипката (урок 5)
     if (s.kind === "ab" || s.kind === "pinch") {
       await talk(s.kind === "pinch" ? "Щипка: небесното и земните топчета – заедно, с едно движение." : TEACH_P[s.n], "explain");
       for (const easy of [true, false]) { const t = opTask(s, easy), ab = abHere(t.a, `${t.a} ${t.op === "+" ? "+" : "−"} ${t.n}`); say("Гледай!", "point");
@@ -1881,10 +1897,10 @@
   // задача за умение: a ± n с едно действие по правилото „Просто“ (числата до 9)
   function opTask(s, easy) {
     if (s.teen) return teenTask(); if (s.bro) return broTask(s.bro, easy); if (s.fr || s.trans || s.pb) return friendTask(s);
-    const ns = s.id === "PN" ? [6, 7, 8, 9] : s.n === 1 ? [1] : s.n === 2 ? [1, 2] : [s.n];
+    const ns = s.id === "PN" ? [6] : s.n === 1 ? [1] : s.n === 2 ? [1, 2] : [s.n], top = s.n <= 4 && s.id !== "PN" ? Math.max(2, s.n) : 9;   // 23.12.2026: урок 1 – до 2, урок 2 – до 3, урок 3 – до 4; щипката в урок 5 – с 6
     for (let g = 0; g < 200; g++) { const n = ns[Math.floor(Math.random() * ns.length)], op = easy || Math.random() < .55 ? "+" : "-";
       const a = easy ? (op === "+" ? 0 : n) : Math.floor(Math.random() * 10), b = op === "+" ? a + n : a - n; if (b < 0 || b > 9) continue;
-      if (s.n <= 4 && s.id !== "PN" && (a > 4 || b > 4)) continue;   // до ±4 – само земните топчета
+      if (a > top || b > top) continue;   // до ±4 – само земните топчета и само изучаваните числа
       const p = E.plan(a, op, n, 1); if (p.rule !== "Просто") continue; if (s.id === "PN" && !(p.moves.length === 2 && p.moves.some(m => m.bead === "h"))) continue;
       return { a, op, n, target: b, moves: p.moves }; }
     return { a: 0, op: "+", n: ns[0], target: ns[0], moves: E.plan(0, "+", ns[0], 1).moves };
@@ -1901,9 +1917,9 @@
     w.innerHTML = `<div class="o-num" id="o-num"></div><div class="o-abhost" id="o-abh"></div>`;
     const rods = s.rods || 1, ab = abacus($("#o-abh"), rods);
     if (FAST_ON) window.OBS_T = { tutor: 1, kind: s.kind, ab };
-    if (s.kind === "intro") { const v = 1 + Math.floor(Math.random() * 9); ab.set(v); if (FAST_ON) window.OBS_T.target = 0; $("#o-num").textContent = "→ 0"; say("Изчисти абакуса.", "point");
+    if (s.kind === "intro") { const v = 1 + Math.floor(Math.random() * 2); ab.set(v); if (FAST_ON) window.OBS_T.target = 0; $("#o-num").textContent = "→ 0"; say("Изчисти абакуса.", "point");
       await untilIdle(ab, 0); ab.enable(false); return { ok: ab.value() === 0, method: true, helped: !!opts.helped, rt: Date.now() - t0 }; }
-    if (s.kind === "set") { const v = s.id === "C1" ? 1 + Math.floor(Math.random() * 4) : s.id === "T1" ? 10 + Math.floor(Math.random() * 10) : s.id === "F0" ? 10 + Math.floor(Math.random() * 90) : 5 + Math.floor(Math.random() * 5); ab.reset(); $("#o-num").textContent = v; say(`Покажи ${v}.`, "point"); if (FAST_ON) window.OBS_T.target = v;
+    if (s.kind === "set") { const v = s.id === "C0" ? 1 + Math.floor(Math.random() * 2) : s.id === "T1" ? 10 + Math.floor(Math.random() * 10) : s.id === "F0" ? 10 + Math.floor(Math.random() * 90) : 5 + Math.floor(Math.random() * 5); ab.reset(); $("#o-num").textContent = v; say(`Покажи ${v}.`, "point"); if (FAST_ON) window.OBS_T.target = v;
       await untilIdle(ab, v); ab.enable(false); return { ok: ab.value() === v, method: true, helped: !!opts.helped, rt: Date.now() - t0, v }; }
     const task = opts.task || opTask(s, opts.easy), ex = `${task.a} ${task.op === "+" ? "+" : "−"} ${task.n}`;
     if (s.kind === "mind" || s.kind === "chain") {
@@ -1971,7 +1987,7 @@
       await talk(pl.pauseNew ? "Днес ще упражним нещо, което още е трудно." : pl.isNew ? "Днес ще научим нещо ново!" : "Да продължим!", "joy");
       MKEY = +(tutorStar(pl) || classAt()) || 0; if (missionOn()) await talk(mNow().filled ? "Да довършим започнатото!" : MINTRO[mNow().kind], "explain");
       // загрявка: Звездни сигнали на познати числа
-      const known = [9, 8, 7, 6, 5, 4, 3].find(n => TU.done(st, "P" + n)) || (TU.done(st, "C2") ? 9 : TU.done(st, "C1") ? 4 : 0);
+      const known = [9, 8, 7, 6, 5, 4, 3, 2, 1].find(n => TU.done(st, "P" + n)) || (TU.done(st, "C0") ? 2 : 0);   // 23.12.2026: само научените цифри (C2 вече не значи „до 9“)
       if (known) { tStep(1); await PLAY.flash({ topic: "s" + Math.max(2, Math.min(9, known)), speed: 2.5, rounds: 4 }); if (planetFor() && !app.classList.contains("o-tutor")) tShell("Урок със Зори", TBLOCKS, 2); }
       // „Звездна проверка“ веднъж седмично (както в групата): 10 примера – 5 на абакуса и 5 наум, с текущите параметри; 6 верни = звездичка
       const bestP = [9, 8, 7, 6, 5, 4, 3, 2, 1].find(n => TU.done(st, "P" + n));
@@ -1987,7 +2003,7 @@
       tStep(3); let cur = TU.plan(st).current, newDone = 0; const tries = [];
       while (cur && sess.items < 16) {
         const s = TU.BY[cur], k = st.skills[cur];
-        if (k.status === "ready") { if (newDone >= 3 || (newDone >= 1 && sess.items >= 10)) break; newDone++; await teach(s); }
+        if (k.status === "ready") { if (newDone >= 3 || (newDone >= 1 && sess.items >= 10) || (newDone >= 1 && MKEY && +(tutorStar({ current: cur }) || 0) > MKEY)) break; newDone++; await teach(s); }
         if (s.kind === "mind") { tStep(4); if (!sess.ritual) { sess.ritual = 1; $("#o-work").innerHTML = `<div class="o-flash r${s.rods || 1}">${abImg(0, s.rods || 1)}</div>`;   // с отворени очи (29.11.2026): абакусът бавно избледнява, образът остава
           await talk("Погледни абакуса: рамката, гредата, топчетата. Запомни го!", "explain"); const fl = $("#o-work .o-flash"); if (fl) fl.classList.add("o-fadeab");
           await talk("Сега той се скрива, но остава в главата ти. Смятай наум – пръстчетата могат да местят топчетата във въздуха.", "point"); } }

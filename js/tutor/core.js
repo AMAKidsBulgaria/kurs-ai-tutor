@@ -9,13 +9,14 @@
   // ---- (1) граф на уменията: Просто 0–9 (вариант Б) ----
   // kind: ready (готовност) · intro (запознаване с абакуса) · set (нареждане/четене на числа) · ab (действие на абакуса) · pinch (щипка) · mind (наум) · chain (вериги)
   const SKILLS = [
-    { id: "G", name: "Готовност: цифрите 0–9", kind: "ready", pre: [] },
-    { id: "A1", name: "Абакусът: пръчка, преграда, нулиране", kind: "intro", pre: ["G"] },
-    { id: "C1", name: "Числата 1–4 на абакуса", kind: "set", pre: ["A1"], max: 4 },
-    { id: "C2", name: "Небесното топче = 5; числата 5–9", kind: "set", pre: ["C1"], max: 9 }];
+    // 23.12.2026 (собственичката, по плановете „Просто“): урок 1 започва със запознаване с абакуса и цифрите 0, 1, 2; в урока – само изучаваните числа.
+    // Затова отпаднаха „Готовност 0–9“ (G) и „Числата 1–4“ (C1) преди урок 1; 3 и 4 идват с ±3 и ±4, а 5–9 (C2) – в урок 4, преди ±5 (както в плана).
+    { id: "A1", name: "Абакусът: рамка, греда, земни и небесни топчета, нулиране", kind: "intro", pre: [] },
+    { id: "C0", name: "Цифрите 0, 1, 2 на абакуса", kind: "set", pre: ["A1"], max: 2 }];
   const TOPIC = { 1: "s2", 2: "s2", 3: "s3", 4: "s4", 5: "s5", 6: "s6", 7: "s7", 8: "s8", 9: "s9" };
   for (let n = 1; n <= 9; n++) {
-    const pre = n === 1 ? ["C1"] : n === 5 ? ["C2", "P4"] : n === 6 ? ["PN", "P5"] : ["P" + (n - 1)];
+    const pre = n === 1 ? ["C0"] : n === 5 ? ["C2"] : n === 6 ? ["PN", "P5"] : ["P" + (n - 1)];
+    if (n === 5) SKILLS.push({ id: "C2", name: "Цифрата 5 и небесното топче; числата 5–9", kind: "set", pre: ["M4"], max: 9 });
     SKILLS.push({ id: "P" + n, name: `±${n} на абакуса`, kind: "ab", pre, n, topic: TOPIC[n] });
     if (n === 5) SKILLS.push({ id: "PN", name: "Щипката: небесното и земните наведнъж", kind: "pinch", pre: ["P5"], n: 6, topic: "s6" });
     SKILLS.push({ id: "M" + n, name: `±${n} наум`, kind: "mind", pre: ["P" + n], n, topic: TOPIC[n] });
@@ -60,6 +61,9 @@
   const S = (st, id) => st.skills[id] || (st.skills[id] = { id, status: "locked", tries: [], tried: [], strategy: null, errRun: 0, sessionsNoProgress: 0, nextReview: null });
   const done = (st, id) => ["practiced", "pending", "mastered"].includes(S(st, id).status);
   function refresh(st) {   // отключва уменията, чиито предпоставки са изпълнени
+    // 23.12.2026: стари профили – щом детето е стигнало по-нататък, запознаването (A1, C0) и 5–9 (C2) се смятат за минати
+    const beyond = (id) => SKILLS.some(x => x.order > BY[id].order && st.skills[x.id] && st.skills[x.id].status !== "locked");
+    ["A1", "C0", "C2"].forEach(id => { const k = st.skills[id]; if ((!k || ["locked", "ready"].includes(k.status)) && beyond(id)) { const kk = S(st, id); kk.status = "mastered"; kk.nextReview = null; } });
     SKILLS.forEach(s => { const k = S(st, s.id); if (k.status === "pending") k.status = "mastered"; if (k.status === "mastered") k.nextReview = null;
       if (k.status === "locked" && s.pre.every(p => done(st, p))) k.status = "ready"; });
     return st;
@@ -125,7 +129,7 @@
     if (s.bro) return err === "heaven" || err === "combined" ? "P5" : null;   // братята: бърка небесното топче → ±5
     if (s.fr || s.trans || s.pb || s.az) return null;   // приятелите (и приятели и братя): без връщане назад (стратегиите показват движението)
     if (err === "heaven" && s.n <= 5) return "C2";   // бърка небесното топче → да нареди 5–9
-    if (err === "earth") return "C1";
+    if (err === "earth") return s.n <= 2 ? "C0" : null;
     if (err === "combined" && s.n >= 6) return "PN";  // щипката
     return null;
   }
