@@ -27,7 +27,9 @@
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
   .load { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--mut); font-size: 18px; z-index: 2; }
   .load[hidden] { display: none; }
-  @media (max-width: 640px) { header { flex-wrap: nowrap; gap: 5px; padding-left: 6px; padding-right: 6px; } header h1, .hint { display: none; } .tools { margin-left: 0; gap: 5px; } .tools .lbl { display: none; } select#pick { max-width: 34vw; min-width: 0; } body { overflow-x: hidden; } button, select { padding: 6px 8px; } }
+  /* телефон: два реда – урокът (◀ избор ▶) и инструментите (отначало, мисия, ден, водач) */
+  @media (max-width: 640px) { header { flex-wrap: wrap; gap: 5px; padding-left: 6px; padding-right: 6px; } header h1, .hint { display: none; } .nav, .tools { flex: 1 1 100%; min-width: 0; margin-left: 0; gap: 5px; }
+    select#pick { flex: 1; max-width: none; min-width: 0; } .tools .lbl { display: none; } .tools select { flex: 1; min-width: 0; max-width: none; } body { overflow-x: hidden; } button, select { padding: 6px 8px; } }
 </style>
 </head>
 <body>
@@ -41,10 +43,11 @@
   <div class="tools">
     <button id="room" type="button" title="Урокът отначало – от стаята">⟲ <span class="lbl">Отначало</span></button>
     <button id="part" type="button" title="Добавя следващата част от мисията (като при верен отговор)">★ <span class="lbl">Част от мисията</span></button>
+    <select id="day" aria-label="Ден от седмицата"><option value="1">Ден 1 · нов урок</option><option value="2">Ден 2 · тренировка</option><option value="3">Ден 3 · тренировка</option><option value="5">Ден 5 · проверка</option></select>
     <select id="guide" aria-label="Водач"><option value="zori">Зори</option><option value="zorko">Зорко</option></select>
   </div>
 </header>
-<div class="hint" id="hint">Урокът започва от стаята в обсерваторията: натисни „Продължи“, за да тръгнеш към планетата. „★ Част от мисията“ показва следващата част, без да решаваш задачи.</div>
+<div class="hint" id="hint">Урокът започва от стаята в обсерваторията: натисни „Продължи“, за да тръгнеш към планетата. Всеки урок е една седмица: ден 1 – новият урок, дни 2–4 – тренировка, ден 5 – Звездна проверка (изборът „Ден“). „★ Част от мисията“ показва следващата част, без да решаваш задачи.</div>
 <main>
   <div class="load" id="load">Зареждам урока…</div>
   <iframe id="obs" title="Обсерваторията" allow="autoplay; fullscreen"></iframe>
@@ -66,14 +69,17 @@
   const base = () => `observatory.html?p=${P_ID}&scene=1`;
   const wait = (test, ms = 15000) => new Promise((res, rej) => { const t0 = Date.now(); (function loop() { let ok = false; try { ok = test(); } catch (e) {} if (ok) return res(); if (Date.now() - t0 > ms) return rej(new Error("timeout")); setTimeout(loop, 150); })(); });
   // в обсерваторията (същият адрес): профилът – урок n е текущият, всичко преди него е усвоено, планетите преди него са посетени
-  function setup(w, n, guide) {
+  // ден d от седмицата на урока (23.12.2026, „седмица = урок“): от ден 2 уменията на урока са научени, минали са d−1 занятия и мисията има d−1 части
+  function setup(w, n, guide, d) {
     const P = w.OBS.profile(), TU = w.MA_TUTOR, r = reg(n), names = ["aurora", "orion", "pleiades", "andromeda"];
     P.format = "ai"; P.formatSet = true; P.group = "5"; P.guide = guide; P.av = P.av || "n1"; P.seen = Object.assign({}, P.seen || {});
     names.forEach((x, i) => { if (i <= r) P.seen[x] = 1; if (i < r) P.seen["pl_" + x] = 1; });
-    P.tutor = TU.newState(); const st = P.tutor, o = TU.BY[SK[n]].order, far = Date.now() + 30 * 864e5;
+    P.tutor = TU.newState(); const st = P.tutor, o = TU.BY[SK[d > 1 && n < N ? n + 1 : n]].order + (d > 1 && n === N ? 99 : 0), far = Date.now() + 30 * 864e5;
     TU.SKILLS.forEach(s => { st.skills[s.id] = { id: s.id, status: s.order < o ? "mastered" : "locked", tries: [], tried: [], strategy: null, errRun: 0, sessionsNoProgress: 0, nextReview: s.order < o ? far : null }; });
     st.lastCheck = Date.now(); TU.refresh(st);
+    st.passed = {}; for (let i = 1; i < n; i++) st.passed[i] = 1; st.week = { n, days: Array.from({ length: d - 1 }, (_, i) => "kurs " + (i + 1)), step: d > 1 ? "kurs " + (d - 1) : null, fails: 0 };
     P.b = {}; for (let i = 1; i < n; i++) P.b[i] = 3; P.classAt = n; P.cur = n; P.missions = {}; P.treports = [];
+    if (d > 1 && w.OBS._mfill) w.OBS._mfill(n, d - 1);
     const db = JSON.parse(w.localStorage.getItem("obs.proto.v3") || "{}"); db[P_ID] = P; w.localStorage.setItem("obs.proto.v3", JSON.stringify(db)); w.localStorage.setItem("obs.scene.v1." + P_ID, "5");
   }
   let busy = 0;
@@ -84,7 +90,8 @@
     try {
       await new Promise(r => fr.onload = r); if (my !== busy) return;
       await wait(() => fr.contentWindow.OBS && fr.contentWindow.MA_TUTOR && fr.contentWindow.OBS.profile()); if (my !== busy) return;
-      setup(fr.contentWindow, n, $("#guide").value);
+      await wait(() => fr.contentWindow.OBS._mready()); if (my !== busy) return;
+      setup(fr.contentWindow, n, $("#guide").value, +$("#day").value);
       fr.onload = () => { if (my === busy) load.hidden = true; };
       fr.src = base() + "&k=" + Date.now();
     } catch (e) { load.textContent = "Урокът не се зареди – опитай пак (⟲ Отначало)."; }
@@ -94,6 +101,7 @@
   $("#next").onclick = () => cur < N && open(cur + 1);
   $("#room").onclick = () => open(cur);
   $("#guide").onchange = () => { store("kurs.guide", $("#guide").value); open(cur); };
+  $("#day").onchange = () => open(cur);
   $("#part").onclick = () => { try { const O = fr.contentWindow.OBS; if (O && O._mreward) O._mreward(1); } catch (e) {} };
   addEventListener("keydown", (e) => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowLeft" && e.altKey) $("#prev").click(); if (e.key === "ArrowRight" && e.altKey) $("#next").click(); });
   open(cur);

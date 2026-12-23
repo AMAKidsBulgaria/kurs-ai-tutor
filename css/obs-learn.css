@@ -181,3 +181,28 @@ html.o-calm .o-kpv.pop, html.o-calm .o-kpk button.ok, html.o-still .o-kpk button
 .o-end .ol-hw { transition: opacity .5s .1s, transform .5s .1s; }
 .o-end.ol-pre .ol-hw { opacity: 0; transform: translateY(18px); }
 @media (prefers-reduced-motion: reduce) { .ol-cheer b { animation: none; } .o-end .ol-hw { transition: opacity .3s; transform: none !important; } }
+/* 23.12.2026 – игри за ума в урока с тутора (js/obs/think.js); размерите – от екрана (работното поле на планетата е колкото съдържанието) */
+.th-wrap { height: min(58vh, 520px); display: flex; justify-content: center; } .th-ab { height: 100%; width: auto; }
+.th-bead { stroke: #0003; stroke-width: 3; fill: var(--off); } .th-tiles .th-bead { fill: var(--off); }
+.th-glow { animation: th-glow 1s ease-in-out 3; } .th-bead.th-glow { fill: var(--gold); } rect.th-p.th-glow { stroke: #FFE9A8; } rect.th-p.th-glow[fill="#B88A4E"] { fill: #FFE9A8; }
+@keyframes th-glow { 50% { filter: drop-shadow(0 0 14px #FFE9A8) brightness(1.4); } }
+.th-row { display: flex; align-items: center; justify-content: center; gap: 18px; } .th-row .th-wrap { height: min(50vh, 440px); }
+.th-tiles { display: flex; flex-direction: column; gap: 10px; } .th-tiles button { width: min(13vh, 96px); height: min(15.5vh, 120px); border-radius: 18px; border: 3px solid #ffffff40; background: #ffffff14; padding: 6px; }
+.th-tiles button svg { width: 100%; height: 100%; } .th-tiles button.ok { border-color: #5FD38A; box-shadow: 0 0 18px #5FD38A88; } .th-tiles button.no { opacity: .4; }
+.th-grid { display: grid; gap: 10px; } .th-grid.c3 { grid-template-columns: repeat(3, min(17vh, 26vw, 150px)); } .th-grid.c4 { grid-template-columns: repeat(4, min(15vh, 20vw, 120px)); }
+.th-cell, .th-sky { aspect-ratio: 1; border-radius: 20px; border: 3px solid #ffffff26; background: #ffffff0d; display: grid; place-items: center; padding: 8%; }
+.th-empty { border-style: dashed; } .th-ic { width: 100%; height: 100%; }
+.th-cell.th-ok, .th-sky.th-ok, .th-card.done { border-color: #5FD38A; box-shadow: 0 0 18px #5FD38A88; } .th-cell.th-no, .th-sky.th-no, .th-card.th-no { border-color: #E0705C; animation: ol-no .42s ease-in-out 1; }
+.th-sky .th-ic { opacity: .25; filter: grayscale(.6); transition: opacity .15s, filter .15s, transform .15s; } .th-sky.on .th-ic, .th-sky.th-ok .th-ic { opacity: 1; filter: drop-shadow(0 0 10px #F5C04A); transform: scale(1.12); }
+.th-lights.c3 { grid-template-columns: repeat(3, min(14vh, 24vw, 110px)); }
+.th-card { position: relative; height: min(24vh, 190px); border-radius: 18px; border: 3px solid #ffffff40; background: #ffffff14; padding: 6px; overflow: hidden; }
+.th-card .f { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; } .th-card .f b { font: 900 min(9vh, 64px) "Nunito"; color: var(--ink); } .th-card .f svg { height: 100%; width: auto; max-width: 100%; }
+.th-card .b { position: absolute; inset: 0; display: none; background: linear-gradient(160deg, #2A3170, #1B2152); } .th-card .b::after { content: "★"; position: absolute; inset: 0; display: grid; place-items: center; color: #F5C04A66; font-size: min(8vh, 44px); }
+.th-card.down .b { display: block; } .th-card.sel { border-color: #F5C04A; } .th-card.done { opacity: .75; }
+.th-seq { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; } .th-sq { width: min(11vh, 15vw, 84px); height: min(11vh, 15vw, 84px); border-radius: 18px; border: 3px solid #ffffff40; background: #ffffff14; display: grid; place-items: center; font: 900 min(6vh, 9vw, 48px) "Nunito"; color: var(--ink); }
+.th-sq.gap { border-style: dashed; border-color: #F5C04A; color: #F5C04A; } .th-seq.ab .th-sq { height: min(26vh, 170px); padding: 4px; } .th-seq.ab .th-sq svg { height: 100%; width: auto; }
+@media (orientation: portrait), (max-width: 699px) { .th-wrap { height: min(38vh, 400px); } .th-row .th-wrap { height: min(34vh, 360px); } .th-card { height: min(15vh, 150px); } .th-seq.ab .th-sq { height: min(16vh, 130px); } }
+@media (max-width: 640px) { .th-row { gap: 10px; } .th-grid { gap: 7px; } .th-seq { gap: 6px; } }
+html.o-calm .th-glow, html.o-calm .th-cell.th-no, html.o-calm .th-sky.th-no, html.o-calm .th-card.th-no { animation: none; }
+/* на планетата работното поле подрежда отгоре (заради абакуса) – игрите за ума стоят в средата */
+.o-mwork > [class*="th-"]:first-child { margin-top: auto; } .o-mwork > [class*="th-"]:last-child { margin-bottom: auto; }

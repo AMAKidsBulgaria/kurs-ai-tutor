@@ -155,12 +155,14 @@
     if (rts.length >= 10) { const sorted = rts.slice(0, -3).sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)], recent = rts.slice(-3).reduce((a, b) => a + b, 0) / 3; if (recent > med * 1.4) return true; }
     return false;
   }
+  // 23.12.2026 („седмица = урок“): приложението задава кои умения са позволени – следващият урок започва едва след Звездната проверка на текущия
+  let GATE = null; const gate = (fn) => { GATE = fn || null; };
   // план на следващата сесия: повторения, които са дошли; текущото умение; ново ли е; пауза при застой
   function plan(st, now) {
     now = now || Date.now(); refresh(st);
     const reviews = SKILLS.filter(s => { const k = S(st, s.id); return (k.status === "pending" || k.status === "mastered") && k.nextReview && k.nextReview <= now; }).map(s => s.id).slice(0, 2);
-    const stalled = SKILLS.find(s => S(st, s.id).status === "stalled");
-    const cur = SKILLS.find(s => ["learning", "ready"].includes(S(st, s.id).status));
+    const stalled = SKILLS.find(s => S(st, s.id).status === "stalled" && (!GATE || GATE(st, s.id)));
+    const cur = SKILLS.find(s => ["learning", "ready"].includes(S(st, s.id).status) && (!GATE || GATE(st, s.id)));
     const pauseNew = !!stalled;
     return { reviews, current: pauseNew ? stalled.id : cur ? cur.id : null, isNew: !!cur && S(st, cur.id).status === "ready" && !pauseNew, pauseNew,
       finished: !cur && !stalled && SKILLS.every(s => ["mastered", "pending"].includes(S(st, s.id).status)) };
@@ -188,5 +190,5 @@
     return out;
   }
 
-  root.MA_TUTOR = { FOR_KIND, SKILLS, BY, STRATEGIES, RULE, DAY, newState, refresh, record, review, onError, prereqFor, tired, plan, startSession, endSession, bestStrategies, done };
+  root.MA_TUTOR = { FOR_KIND, SKILLS, BY, STRATEGIES, RULE, DAY, newState, refresh, record, review, onError, prereqFor, tired, plan, gate, startSession, endSession, bestStrategies, done };
 })(typeof window !== "undefined" ? window : this);

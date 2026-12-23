@@ -79,7 +79,7 @@
       if (Math.abs(SQ.currentTime - a) < .05) go(); else { SQ.addEventListener("seeked", go, { once: true }); try { SQ.currentTime = a; } catch (e) { go(); } }
       setTimeout(end, (b - a) * 1000 + 6000);   // само предпазно – частта винаги се доиграва
       (S.seq.lands || []).filter(t => t > a && t <= b).forEach(t => setTimeout(() => tone("wood"), (t - a) * 1000)); if (S.seq.notes && S.seq.notes[k]) setTimeout(() => chime(S.seq.notes[k]), (S.seq.noteAt || 2.6) * 1000); }); }
-    function reward(fromEl) { if (SQ && !calm()) return rewardSeq(); return new Promise(res => { if (dead || filled >= N) return res(false); const p = P[filled++], last = filled >= N, wt = calm() ? 0 : 1;
+    function reward(fromEl) { if (G) { G.remove(); G = null; } if (SQ && !calm()) return rewardSeq(); return new Promise(res => { if (dead || filled >= N) return res(false); const p = P[filled++], last = filled >= N, wt = calm() ? 0 : 1;
       host.classList.add("om-beat"); zoom(p, true);
       const end = () => { zoom(null, false); host.classList.remove("om-beat"); };
       // дъската долита по дъга, завърта се и тупва в дупката (прашинки); прозорец / стъпало – светва
@@ -109,8 +109,11 @@
     // верен отговор, когато мисията чака последното парче (то идва в деня на усвояването): кратка радост – камерата към сцената, светлина, звук; без ново парче
     // светлината за последното парче: 5 звездички на празното място; всеки верен отговор пали една (за всеки ден отначало), при всички 5 мястото свети
     let G = null;
-    function glow(k, fresh) { if (dead) return; const p = S.pieces[N - 1]; if (!G) { G = document.createElement("div"); G.className = "om-gap"; const gw = Math.max(p.w, 260), gh = Math.max(p.h, 90); G.style.cssText = `left:${p.x + p.w / 2 - gw / 2}px;top:${p.y + p.h / 2 - gh / 2}px;width:${gw}px;height:${gh}px`;
-        G.innerHTML = "<i></i>".repeat(5); el.querySelector(".om-w").appendChild(G); }
+    // 23.12.2026 („седмица = урок“): звездичките светят на мястото на следващото парче; при мисиите-филми (парчетата нямат място) – долу в средата на сцената
+    function glow(k, fresh) { if (dead) return; const p = S.pieces[Math.min(filled, N - 1)], real = p.w > 10 && p.h > 10;
+      if (!G) { G = document.createElement("div"); G.className = "om-gap"; G.innerHTML = "<i></i>".repeat(5); el.querySelector(".om-w").appendChild(G); }
+      const gw = real ? Math.max(p.w, 260) : 300, gh = real ? Math.max(p.h, 90) : 90, cx = real ? p.x + p.w / 2 : S.W / 2, cy = real ? p.y + p.h / 2 : S.H * .86;
+      G.style.cssText = `left:${cx - gw / 2}px;top:${cy - gh / 2}px;width:${gw}px;height:${gh}px`;
       G.style.setProperty("--g", Math.min(5, k) / 5); G.classList.toggle("full", k >= 5); [...G.children].forEach((e, i) => e.classList.toggle("on", i < k));
       if (fresh && k >= 1 && k <= 5) { const e = G.children[k - 1]; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); tone("glass"); } }
     function cheer() { if (dead) return Promise.resolve(); tone(S.sound || "wood"); if (calm()) return Promise.resolve(); host.classList.add("om-beat"); zoom(null, true, SQ ? S.seq.focus : null);

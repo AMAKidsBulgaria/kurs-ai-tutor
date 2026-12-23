@@ -142,9 +142,9 @@
 
   // ---- глас: Зори (zr_*), иначе разказвачът (Калина) ----
   let AUDZ = {}, AUD = {}, cur = null;
-  fetch("config/abacus-audio-zori.json?v=65").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDZ[x.t] = x.f; })).catch(() => {});
+  fetch("config/abacus-audio-zori.json?v=66").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDZ[x.t] = x.f; })).catch(() => {});
   fetch("config/abacus-audio.json?v=4").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUD[x.t] = x.f; })).catch(() => {});
-  const AUDK = {}; fetch("config/abacus-audio-zorko.json?v=34").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDK[x.t] = x.f; })).catch(() => {});
+  const AUDK = {}; fetch("config/abacus-audio-zorko.json?v=35").then(r => r.ok ? r.json() : []).then(a => a.forEach(x => { AUDK[x.t] = x.f; })).catch(() => {});
   // „пораснал“ режим (7+, 11.11.2026): Зори е спътник – кратки реплики, само текст (гласът по избор: P.zv); рекорди и значки
   const grown = () => !!P && groupOf(P) !== "5";
   const SHORT7 = { "Здравей! Днес имаме ново домашно.": "Ново домашно.", "Здравей! Да продължим домашното.": "Продължаваме.", "Браво! Домашното е готово.": "Домашното е готово.",
@@ -436,15 +436,16 @@
     if (MISS && MISS.el.isConnected && MK === k) return MISS; if (MISS) MISS.unmount(); MISS = null;
     const m = mGet(k); if (m.done) return null; MK = k; const sc = mScene(k, m.kind), E = /Apple/.test(navigator.vendor || "") ? "mov" : "webm";
     MISS = ObsMission.mount(app, { scene: sc, filled: m.filled, bunny: { still: MDATA.bunny.still, hop: MDATA.bunny.hop + "." + E }, free: mFree });
-    if (m.filled >= MISS.total - 1 && mLight()) MISS.glow(mLight()); return MISS; }
+    if (mLight()) MISS.glow(mLight()); return MISS; }
   const mNow = () => (P.missions || {})[MK] || {};
   // всеки верен отговор = едно парче; последното парче (и финалът) идва само в деня, в който умението е усвоено – така мисията и фенерът свършват заедно
   // докато последното парче чака усвояването: всеки верен отговор пали звездичка на празното място (5 на ден, всеки ден отначало) – мисията се променя с всеки верен отговор; „утре“ се казва само в края на урока
   const MWAIT = { acomet: "Събираме светлина за последното бебе!", ahide: "Събираме светлина за последното скрито кометче!", acastle: "Събираме светлина за последната част от замъка!", afriends: "Събираме светлина за последния приятел!", awhale: "Събираме светлина за последната част от рисунката!", ahouse: "Събираме светлина за последната част от къщичката!", anight: "Събираме светлина за последните гости!", pship: "Събираме светлина за последната част от кораба!", psisters: "Събираме светлина за последните три звезди!", pparade: "Събираме светлина за последния костюм!", ptrain: "Събираме светлина за последния вагон!", pfair: "Събираме светлина за последната атракция!", ppicnic: "Събираме светлина за последното лакомство!", ppost: "Събираме светлина за последното писмо!", pfalls: "Събираме светлина за последната купа!", pbubbles: "Събираме светлина за последния мехур!", pgarden: "Събираме светлина за последната леха!", plaundry: "Събираме светлина за последната дрешка!", pkites: "Събираме светлина за последното хвърчило!", pmill: "Събираме светлина за последната част на мелницата!", pclouds: "Събираме светлина за последното облаче!", ptower: "Събираме светлина за последната къщичка!", oballoon: "Събираме светлина за седемте звезди!", otwins: "Събираме светлина за последното блокче!", osnow: "Събираме светлина за последната част от снежния човек!", ship: "Събираме светлина за последното парче лед!", aballoon: "Събираме светлина за последната част от балона!", aclouds: "Събираме светлина за последното облаче!", aswing: "Събираме светлина за последната част от люлката!", ajar: "Събираме светлина за последната светулка!", atree: "Събираме светлина за последния кристален плод!", apath: "Събираме светлина за последното фенерче!", aboat: "Събираме светлина за последната част от лодката!", abells: "Събираме светлина за последната камбанка!", bridge: "Събираме светлина за последната дъска!", village: "Събираме светлина за последната къщичка!", stairs: "Събираме светлина за последното стъпало!", snowman: "Събираме светлина за шапката!", tree: "Събираме светлина за звездата на върха!", sky: "Събираме светлина за последната ивица!", twins: "Събираме светлина за последното блокче!", igloo: "Събираме светлина за последния ред тухли!", slide: "Събираме светлина за последното парче от пързалката!", bells: "Събираме светлина за последната висулка!", baskets: "Събираме светлина за последната кошница!", nest: "Събираме светлина за последното камъче!", lights: "Събираме светлина за последната лампа!", fish: "Събираме светлина за последната рибка!", stars: "Събираме светлина за последната звезда!" };
   const mLight = () => { const d = new Date().toDateString(), L = mNow().light; return L && L.d === d ? L.n : 0; };
   async function missionReward(force) { const m = force ? MISS : missionOn(); if (!m) return; const M0 = mNow();
-    if (!force && m.filled >= m.total - 1) { const n = mLight() + 1; M0.light = { d: new Date().toDateString(), n }; save(); m.glow(n, true); await m.cheer();
-      if (!m.waitSaid) { m.waitSaid = 1; await talk(MWAIT[M0.kind] || "Събираме светлина!", "joy"); } return; }
+    // 23.12.2026 („седмица = урок“): верният отговор пали звездичка; новото парче идва веднъж на ден (missionStep), последното – след проверката
+    if (!force) { const n = mLight() + 1; M0.light = { d: new Date().toDateString(), n }; save(); m.glow(n, true); await m.cheer();
+      if (!m.waitSaid) { m.waitSaid = 1; await talk(m.filled >= m.total - 1 ? MWAIT[M0.kind] || "Събираме светлина!" : "Всеки верен отговор пали звездичка за мисията!", "joy"); } return; }
     const fin = await m.reward($("#o-work")); M0.filled = m.filled; save();
     if (!fin) return; M0.done = 1; save(); await talk(MDONE[M0.kind], "joy"); }   // довършената сцена остава до края на урока
   // фенерите, светнали в този урок, чиито мисии още не са довършени
@@ -1615,18 +1616,29 @@
   // проверката – от двигателя (E.judge); демонстрациите – движения от двигателя. Учител не участва. Всяка стратегия и резултатът ѝ се записват.
   const TU = window.MA_TUTOR;
   const isTutor = () => !!(TU && P && P.format === "ai" && groupOf(P) === "5");
-  function tutorState() { if (!P.tutor) P.tutor = TU.newState(); TU.refresh(P.tutor); return P.tutor; }
+  function tutorState() { if (!P.tutor) P.tutor = TU.newState(); TU.refresh(P.tutor); passedInit(P.tutor); return P.tutor; }
   const SKILL_LESSON = { A1: 1, C0: 1, P1: 1, P2: 1, P3: 2, P4: 3, C2: 4, P5: 4, PN: 5, P6: 5, P7: 6, P8: 7, P9: 8, T1: 9, PT: 10, CH: 11,
     B4: 12, MB4: 13, B3: 14, MB3: 15, B2: 16, MB2: 17, B1: 18, MB1: 19, BN: 20,
     F0: 21, F98: 22, MF98: 23, F76: 24, MF76: 25, F5: 26, MF5: 27, F43: 28, MF43: 29, F21: 30, MF21: 31, FX: 32, MFX: 33, FN: 34,
     FB98: 35, MFB98: 36, FB76: 37, MFB76: 38, AZP: 39, AZM: 40, AZ: 41 };   // звездата на картата за всяко умение
+  // 23.12.2026 „седмица = урок“ (виж runTutor): урокът е научен след Звездната проверка (st.passed[n]); дотогава следващият урок не започва
+  const WEEK = { minDays: 4, pass: 6 };   // проверката – след поне 4 занятия в различни дни (ден 5); 6 от 10 верни
+  const LESSONS = [...new Set(Object.values(SKILL_LESSON))].sort((a, b) => a - b);
+  const lessonOf = (id) => tutorStar({ current: id });
+  const lessonSkills = (n) => TU.SKILLS.filter(s => +lessonOf(s.id) === n);
+  const dayKey = () => window.__today || new Date().toDateString();   // __today – само за проверките (fast=1)
+  // стари профили: уроците с минати умения се смятат за научени (проверката е нова)
+  function passedInit(st) { if (st.passed) return; st.passed = {}; LESSONS.forEach(n => { const a = lessonSkills(n); if (a.length && a.every(s => TU.done(st, s.id))) st.passed[n] = 1; }); }
+  const curLesson = (st) => LESSONS.find(n => !(st.passed || {})[n]) || null;
+  function weekFor(st) { const n = curLesson(st); if (!st.week || st.week.n !== n) st.week = { n, days: [], step: null, fails: 0 }; return st.week; }
+  TU.gate((st, id) => { if (!st.passed) return true; const L = curLesson(st), n = +lessonOf(id); return !L || !n || n <= L; });
   function tutorStars() {   // яркостта на звездите от състоянието на уменията (усвоено → 3, чака проверка → 2, учи се → 1); небето на тутора е по вариант Б
     const st = P.tutor; if (!st) return; const lv = { mastered: 3, pending: 2, practiced: 2, learning: 1, stalled: 1 }, nb = {}, nh = {};
     const all = {}; Object.entries(SKILL_LESSON).forEach(([id, n]) => { const k = st.skills[id]; if (!k) return; nb[n] = Math.max(nb[n] || 0, Math.min(2, lv[k.status] || 0)); (all[n] = all[n] || []).push(k.status); });
-    Object.entries(all).forEach(([n, a]) => { if (a.every(x => x === "mastered")) nb[n] = 3; });   // 15.12.2026: фенерът светва, когато всички умения на урока са усвоени (урок 1 = ±1 и ±2)
+    Object.entries(all).forEach(([n, a]) => { if (st.passed ? st.passed[n] : a.every(x => x === "mastered")) nb[n] = 3; });   // 23.12.2026: фенерът – след Звездната проверка на урока   // 15.12.2026: фенерът светва, когато всички умения на урока са усвоени (урок 1 = ±1 и ±2)
     ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "MT"].forEach(id => { const k = st.skills[id]; if (k && k.status === "mastered") nh[SKILL_LESSON[(TU.BY[id] || {}).ab || "P" + id.slice(1)]] = 1; });
     P.b = nb; P.halo = nh;
-    P.classAt = Math.max(1, ...Object.entries(SKILL_LESSON).filter(([id]) => st.skills[id] && st.skills[id].status !== "locked").map(([, n]) => n));
+    P.classAt = Math.min(curLesson(st) || 99, Math.max(1, ...Object.entries(SKILL_LESSON).filter(([id]) => st.skills[id] && st.skills[id].status !== "locked").map(([, n]) => n)));
   }
   const INTRO_T = { A1: "Това е абакусът. Броим само топчетата до гредата.", C0: "Цифрите нула, едно и две!",
     C2: "Цифрата пет и небесното топче!", PN: "Щипка: небесното и земните топчета – заедно, с едно движение.", CH: "Звездна нощ! Смятаме наум с всички числа.",
@@ -1751,13 +1763,23 @@
     return { ok, method: ok && !bad, rt: Date.now() - t0, target: ex.answer, nums, task, err: bad ? (bad.code === "wrong_method" ? "value" : bad.code) : null, ab };
   }
   // ---- урок за ново число (по плановете): гатанка → предмети → писане по точки → (абакусът, обучението по-долу) ----
-  const RIDDLE = { 0: "В празната чиния няма нито една ябълка. Колко ябълки има?", 1: "Колко носа имаш?", 2: "Колко ушички имаш?", 3: "Колко колела има триколката?",
-    4: "Колко крачета има кученцето?", 5: "Колко пръстчета има едната ти ръка?", 6: "Колко крачета има калинката?", 7: "Колко цвята има дъгата?", 8: "Колко пипала има октоподът?", 9: "Кое число идва след осем?" };
+  // 23.12.2026 (собственичката: „загадките са еднотипни и се повтарят“): по няколко гатанки за всяко число – всеки път следващата
+  const RIDDLE = { 0: ["В празната чиния няма нито една ябълка. Колко ябълки има?", "Рибката няма крачета. Колко крачета има рибката?", "Змията няма крачета. Колко крачета има змията?", "В гнездото няма нито едно яйце. Колко яйца има?"],
+    1: ["Колко носа имаш?", "Колко опашки има котето?", "Колко хобота има слонът?", "Колко слънца грее на небето?"],
+    2: ["Колко ушички имаш?", "Колко крила има птичката?", "Колко очички имаш?", "Колко колела има велосипедът?"],
+    3: ["Колко колела има триколката?", "Колко светлини има светофарът?", "Колко ъгъла има триъгълникът?", "Колко бяха прасенцата в приказката?"],
+    4: ["Колко крачета има кученцето?", "Колко колела има колата?", "Колко ъгъла има квадратът?", "Колко крака има столът?"],
+    5: ["Колко пръстчета има едната ти ръка?", "Колко пръстчета има едното ти краче?", "Колко ръчички има морската звезда?", "Колко върха има звездичката, която рисуваме?"],
+    6: ["Колко крачета има калинката?", "Колко крачета има пчеличката?", "Колко крачета има мравката?", "Колко страни има зарът?"],
+    7: ["Колко цвята има дъгата?", "Колко дни има седмицата?", "Колко бяха джуджетата на Снежанка?", "Колко ноти пеем: до, ре, ми, фа, сол, ла, си?"],
+    8: ["Колко пипала има октоподът?", "Колко крачета има паякът?", "Кое число идва след седем?"],
+    9: ["Кое число идва след осем?", "Кое число е точно преди десет?", "Пет и още четири – колко стават?"] };
+  const riddle = (n) => { P.rid = P.rid || {}; const L = RIDDLE[n], i = (P.rid[n] || 0) % L.length; P.rid[n] = i + 1; save(); return L[i]; };
   const starsSvg = (n) => `<svg viewBox="0 0 120 120" class="o-grp">${Array.from({ length: n }, (_, i) => { const c = i % 3, r = Math.floor(i / 3); return `<path transform="translate(${22 + c * 38} ${22 + r * 38})" d="${starPath(15)}" fill="#F5C04A" stroke="#B88A4E" stroke-width="2"/>`; }).join("")}</svg>`;
   async function digitIntro(n) {
     unTrw(); const w = $("#o-work");
     // 1) гатанка – детето избира числото
-    w.innerHTML = `<div class="o-num">?</div>`; await talk(`Имам гатанка за теб!`, "point"); say(RIDDLE[n], "explain");
+    w.innerHTML = `<div class="o-num">?</div>`; await talk(`Имам гатанка за теб!`, "point"); say(riddle(n), "explain");
     if (FAST_ON) window.OBS_T = { tutor: 1, kind: "ready", target: n };
     const pool = shuffle(Array.from({ length: Math.max(n, 2) + 1 }, (_, i) => i).filter(x => x !== n)), opts = shuffle([n, pool[0], pool[1]]); await ask(opts, n); await afterSay(300);   // 23.12.2026: изборът – само от изучаваните числа
     w.innerHTML = `<div class="o-num" style="font-size:min(30vh,200px)">${n}</div>`; await talk(`Точно така – ${n}!`, "joy");
@@ -1977,59 +1999,110 @@
     if (st === "game") { await talk("Да поиграем с това движение!", "joy"); const keep = $("#o-work").innerHTML; try { await (s.bro || s.teen || s.fr || s.trans || s.pb || s.az ? PLAY.flash({ topic: "s9", speed: 2.5, rounds: 3 }) : PLAY.fix({ topic: s.topic || "s4", rounds: 2 })); } catch (e) { if (e === "stale") throw e; } return; }
     if (st === "easier") { sess.easy = 2; await talk("Да опитаме с по-лесен пример.", "explain"); return; }
   }
+  // ---- 23.12.2026 (собственичката): само AI тутор, „седмица = урок“ – както при присъствените занятия (урок веднъж седмично + домашно по 15 мин всеки ден) ----
+  // ден 1 – нов урок; дни 2–4 – тренировка (по домашното на МАО: сигнали → повторение на старото → абакус → игра за ума → сигнали точно преди наум → наум);
+  // ден 5 – Звездна проверка (10 примера: 5 на абакуса и 5 наум, 6 верни = урокът е научен). Ако не стане – още тренировка и нова проверка на следващия ден.
+  // Мисията: всеки верен отговор пали звездичка; новата част идва веднъж на ден, в края на занятието; финалът – след проверката (тогава светва и фенерът).
+  const TBM = { new: ["Поздрав", "Загрявка", "Урок", "Наум", "Игра за ума", "Мисия", "Край"], train: ["Поздрав", "Сигнали", "Повторение", "Абакус", "Игра за ума", "Наум", "Край"],
+    check: ["Поздрав", "Сигнали", "Звездна проверка", "Мисия", "Край"], extra: ["Поздрав", "Сигнали", "Игра за ума", "Абакус", "Край"] };
+  let TB = TBM.new; const blk = (name) => { const i = TB.indexOf(name); if (i >= 0) tStep(i); };
+  const chainK = (s) => ["ab", "pinch", "mind", "chain"].includes(s.kind), mindK = (s) => s.kind === "mind" || s.kind === "chain";
+  // един пример от умението s: решаване, запис, похвала или стратегия, звездичка за мисията
+  async function tOne(s, sess, tries) {
+    const st = P.tutor, cur = s.id;
+    if (mindK(s)) { blk("Наум"); if (s.kind === "mind" && !sess.ritual) { sess.ritual = 1; $("#o-work").innerHTML = `<div class="o-flash r${s.rods || 1}">${abImg(0, s.rods || 1)}</div>`;   // с отворени очи (29.11.2026): абакусът бавно избледнява, образът остава
+      await talk("Погледни абакуса: рамката, гредата, топчетата. Запомни го!", "explain"); const fl = $("#o-work .o-flash"); if (fl) fl.classList.add("o-fadeab");
+      await talk("Сега той се скрива, но остава в главата ти. Смятай наум – пръстчетата могат да местят топчетата във въздуха.", "point"); } }
+    const par = chainK(s) ? tPar(cur) : null;
+    if (par && sess.easy > 0) { par.count = Math.max(3, par.count - 2); }
+    const x = par ? await tChain(s, par, mindK(s)) : (unTrw(), await tItem(s, { easy: sess.easy > 0 })); if (sess.easy > 0) sess.easy--; sess.items++;
+    if (par) { tParStep(par, x.ok && x.method); if (x.rt) x.rt = x.rt / Math.max(1, (x.nums || [1]).length); }
+    const strat = st.skills[cur].strategy; TU.record(st, s.id, { ok: x.ok, method: x.method, helped: x.helped, strategy: strat, rtMs: x.rt }); tutorStars(); save();   // запис след всеки пример – нищо не се губи при изход
+    tries.push({ ok: x.ok && x.method, rt: x.rt }); if (x.ok && x.method) { sess.ok++; sess.indep++; sess.tower = (sess.tower || 0) + 1; towerUpd(sess.tower); say(thank(x.task ? x.task.target : x.target || x.v || 0), "joy"); burst(); await afterSay(1100); await missionReward(); await readyNext(); }
+    else { if (x.ok) await missionReward(); else if (MISS) MISS.miss(); const r = TU.onError(st, s.id, x.err || "value"); await tStrategy(s, r, x, sess); }
+    return x;
+  }
+  // обучението: текущото умение на урока (новите – най-много maxNew), докато има време и детето не е уморено; следващият урок – едва след проверката (TU.gate)
+  async function lessonLoop(sess, tries, maxItems, maxNew) {
+    const st = P.tutor; let cur = TU.plan(st).current, newDone = 0;
+    while (cur && sess.items < maxItems) {
+      const s = TU.BY[cur], k = st.skills[cur];
+      if (k.status === "ready") { if (newDone >= maxNew || (newDone >= 1 && sess.items >= maxItems - 6)) break; newDone++; blk("Урок"); await teach(s); }
+      if (!mindK(s)) blk(TB.includes("Урок") ? "Урок" : "Абакус");
+      await tOne(s, sess, tries);
+      if (TU.tired(tries)) { await talk("Добре се справи! Да си починем с една игра.", "joy"); sess.tired = 1; break; }
+      const nx = TU.plan(st).current; if (nx !== cur) { if (["practiced", "pending", "mastered"].includes(st.skills[cur].status)) { sess.learned.push(cur); await talk("Браво! Научи го!", "joy"); burst();
+          const ls = TU.BY[cur]; if (ls.kind === "ab" && ls.n && collectDigit(ls.n)) { unTrw(); $("#o-work").innerHTML = `<div class="o-gift"><b>${ls.n}</b></div>`; await talk("Ново число в колекцията ти!", "joy"); } }
+        if (nx) await lessonSwitch(nx); }
+      if (!sess.paused && Date.now() - sess.t0 > 6.5 * 60000 && !FAST_ON) { sess.paused = 1; await movePause(); }
+      cur = nx;
+    }
+  }
+  // упражнение на вече наученото: n примера, на смени от списъка
+  async function practice(list, n, sess, tries) { const L = shuffle(list); for (let i = 0; i < n && L.length; i++) { await tOne(L[i % L.length], sess, tries); if (TU.tired(tries)) { sess.tired = 1; break; } } }
+  // игра за ума (js/obs/think.js) – подходяща за урока, без повторение в една седмица
+  let THK = null;
+  const thinker = () => THK || (THK = window.ObsThink ? ObsThink.create({ work: () => $("#o-work"), say, talk, afterSay, wait, shuffle, abImg, burst, setT: (o) => { if (FAST_ON) window.OBS_T = o ? { tutor: 1, ...o } : {}; } }) : null);
+  async function thinkTask(sess, L, known) { const T = thinker(); if (!T) return; unTrw(); const st = P.tutor, lvl = { n: L || classAt(), max: known }, id = T.pick(lvl, st.think || []);
+    $("#o-work").innerHTML = ""; await talk("Сега една игра за ума!", "joy"); const r = await T.run(id, lvl);
+    (st.think = st.think || []).push({ id, t: Date.now(), ok: r.ok, tot: r.tot }); if (st.think.length > 60) st.think.shift(); sess.think = { id, name: T.T[id].name, ok: r.ok, tot: r.tot }; save(); }
+  // новата част от мисията – веднъж на ден, в края на занятието (последната – след проверката)
+  async function missionStep() { const W = P.tutor.week, d = dayKey(); if (!W || W.step === d) return false; const m = missionOn(); if (!m || m.done || m.filled >= m.total - 1) return false;
+    unTrw(); $("#o-work").innerHTML = ""; await talk("Днешната част от мисията!", "joy"); await missionReward(true); W.step = d; save(); return true; }
+  const knownDigit = (st) => [9, 8, 7, 6, 5, 4, 3, 2, 1].find(n => TU.done(st, "P" + n)) || (TU.done(st, "C0") ? 2 : 0);   // 23.12.2026: само научените цифри (C2 вече не значи „до 9“)
   async function runTutor() {
     gen++; if (!isTutor()) return screenHome(); JS = snapAll(); const st = tutorState(), now = Date.now(), pl = TU.startSession(st, now);   // снимката преди урока – винаги тук (и от бутона на началния екран), за да светне фенерът и да се довърши мисията
-    M = { free: true, tutor: true, n: 1, max: 9 }; const sess = { t0: now, items: 0, ok: 0, indep: 0, strategies: [], learned: [], easy: 0, before: {} };
+    M = { free: true, tutor: true, n: 1, max: 9 }; const sess = { t0: now, items: 0, ok: 0, indep: 0, strategies: [], learned: [], easy: 0, before: {} }, tries = [];
     TU.SKILLS.forEach(s => { sess.before[s.id] = (st.skills[s.id] || {}).status; });
+    // кой ден от седмицата на урока е днес
+    const L = curLesson(st), W = weekFor(st), d0 = dayKey(), Lsk = L ? lessonSkills(L) : [], left = Lsk.some(s => !TU.done(st, s.id)), again = !L || W.days.includes(d0) || st.passedOn === d0;
+    const mode = again ? "extra" : left ? (W.days.length ? "train" : "new") : W.days.length >= WEEK.minDays ? "check" : "train";
+    Object.assign(sess, { mode, lesson: L, day: W.days.length + (again ? 0 : 1) }); TB = TBM[mode];
+    const prevSk = TU.SKILLS.filter(s => chainK(s) && +lessonOf(s.id) < (L || 99) && st.skills[s.id] && st.skills[s.id].status === "mastered" && +lessonOf(s.id) >= (L || 99) - 3);
+    const abSk = Lsk.filter(s => chainK(s) && !mindK(s)), mSk = Lsk.filter(mindK), setSk = Lsk.filter(s => !chainK(s) && s.kind !== "intro");
     try {
-      tShell("Урок със Зори", TBLOCKS, 0);
+      tShell("Урок със Зори", TB, 0);
       say(`Здравей, ${P.name}!`, "joy"); voice("Здравей!"); await afterSay(1200);
-      await talk(pl.pauseNew ? "Днес ще упражним нещо, което още е трудно." : pl.isNew ? "Днес ще научим нещо ново!" : "Да продължим!", "joy");
-      MKEY = +(tutorStar(pl) || classAt()) || 0; if (missionOn()) await talk(mNow().filled ? "Да довършим започнатото!" : MINTRO[mNow().kind], "explain");
-      // загрявка: Звездни сигнали на познати числа
-      const known = [9, 8, 7, 6, 5, 4, 3, 2, 1].find(n => TU.done(st, "P" + n)) || (TU.done(st, "C0") ? 2 : 0);   // 23.12.2026: само научените цифри (C2 вече не значи „до 9“)
-      if (known) { tStep(1); await PLAY.flash({ topic: "s" + Math.max(2, Math.min(9, known)), speed: 2.5, rounds: 4 }); if (planetFor() && !app.classList.contains("o-tutor")) tShell("Урок със Зори", TBLOCKS, 2); }
-      // „Звездна проверка“ веднъж седмично (както в групата): 10 примера – 5 на абакуса и 5 наум, с текущите параметри; 6 верни = звездичка
-      const bestP = [9, 8, 7, 6, 5, 4, 3, 2, 1].find(n => TU.done(st, "P" + n));
-      if (bestP && st.sessions >= 3 && Date.now() - (st.lastCheck || 0) >= 7 * TU.DAY) { tStep(2); await talk("Звездна проверка! Десет примера – пет на абакуса и пет наум.", "joy");
-        let good = 0; const sa = TU.BY["P" + bestP], sm = TU.BY["M" + bestP], pa = { ...tPar(sa.id) }, pm = { ...tPar(sm.id) };
-        for (let i = 0; i < 10; i++) { const x = await tChain(i < 5 ? sa : sm, i < 5 ? pa : pm, i >= 5); if (x.ok) { good++; burst(); } sess.items++; }
-        st.lastCheck = Date.now(); (st.checks = st.checks || []).push({ t: st.lastCheck, good, n: bestP }); sess.check = { good, star: good >= 6 }; save();
-        await talk(good >= 6 ? "Звездичка! Справи се отлично." : "Добре се справи! Следващата седмица пак.", "joy"); }
-      // повторение: проверка „помни ли“ – без подсказки
-      if (pl.reviews.length) { tStep(2); await talk("Да видим дали помниш!", "point");
-        for (const id of pl.reviews) { const s = TU.BY[id]; let good = 0; for (let i = 0; i < 3; i++) { const x = await tItem(s, { quiet: i > 0 }); if (x.ok && x.method) good++; if (x.ok) await missionReward(); sess.items++; } TU.review(st, id, good >= 2, Date.now()); save(); } }
-      // урокът: текущото умение (най-много едно ново), докато е време и детето не е уморено
-      tStep(3); let cur = TU.plan(st).current, newDone = 0; const tries = [];
-      while (cur && sess.items < 16) {
-        const s = TU.BY[cur], k = st.skills[cur];
-        if (k.status === "ready") { if (newDone >= 3 || (newDone >= 1 && sess.items >= 10) || (newDone >= 1 && MKEY && +(tutorStar({ current: cur }) || 0) > MKEY)) break; newDone++; await teach(s); }
-        if (s.kind === "mind") { tStep(4); if (!sess.ritual) { sess.ritual = 1; $("#o-work").innerHTML = `<div class="o-flash r${s.rods || 1}">${abImg(0, s.rods || 1)}</div>`;   // с отворени очи (29.11.2026): абакусът бавно избледнява, образът остава
-          await talk("Погледни абакуса: рамката, гредата, топчетата. Запомни го!", "explain"); const fl = $("#o-work .o-flash"); if (fl) fl.classList.add("o-fadeab");
-          await talk("Сега той се скрива, но остава в главата ти. Смятай наум – пръстчетата могат да местят топчетата във въздуха.", "point"); } }
-        const chainable = ["ab", "pinch", "mind", "chain"].includes(s.kind), par = chainable ? tPar(cur) : null;
-        if (par && sess.easy > 0) { par.count = Math.max(3, par.count - 2); }
-        const x = chainable ? await tChain(s, par, s.kind === "mind" || s.kind === "chain") : (unTrw(), await tItem(s, { easy: sess.easy > 0 })); if (sess.easy > 0) sess.easy--; sess.items++;
-        if (par) { tParStep(par, x.ok && x.method); if (x.rt) x.rt = x.rt / Math.max(1, (x.nums || [1]).length); }
-        const strat = st.skills[cur].strategy; TU.record(st, s.id, { ok: x.ok, method: x.method, helped: x.helped, strategy: strat, rtMs: x.rt }); tutorStars(); save();   // запис след всеки пример – нищо не се губи при изход
-        tries.push({ ok: x.ok && x.method, rt: x.rt }); if (x.ok && x.method) { sess.ok++; sess.indep++; sess.tower = (sess.tower || 0) + 1; towerUpd(sess.tower); say(thank(x.task ? x.task.target : x.target || x.v || 0), "joy"); burst(); await afterSay(1100); await missionReward(); await readyNext(); }
-        else { if (x.ok) await missionReward(); else if (MISS) MISS.miss(); const r = TU.onError(st, s.id, x.err || "value"); await tStrategy(s, r, x, sess); }
-        if (TU.tired(tries)) { await talk("Добре се справи! Да си починем с една игра.", "joy"); break; }
-        const nx = TU.plan(st).current; if (nx !== cur) { if (["practiced", "pending", "mastered"].includes(st.skills[cur].status)) { sess.learned.push(cur); await talk("Браво! Научи го!", "joy"); burst();
-            const ls = TU.BY[cur]; if (ls.kind === "ab" && ls.n && collectDigit(ls.n)) { unTrw(); $("#o-work").innerHTML = `<div class="o-gift"><b>${ls.n}</b></div>`; await talk("Ново число в колекцията ти!", "joy"); } }
-          if (nx) await lessonSwitch(nx); }
-        if (!sess.paused && Date.now() - sess.t0 > 6.5 * 60000 && !FAST_ON) { sess.paused = 1; await movePause(); }
-        cur = nx;
+      await talk(pl.pauseNew && mode !== "extra" ? "Днес ще упражним нещо, което още е трудно." : { new: "Днес ще научим нещо ново!", train: "Днес тренираме!", check: "Днес е Звездната проверка!", extra: "Днес вече тренирахме! Сега – само за удоволствие." }[mode], "joy");
+      MKEY = L || +(tutorStar(pl) || classAt()) || 0; if (mode !== "extra" && missionOn()) await talk(mNow().filled ? "Да продължим мисията!" : MINTRO[mNow().kind], "explain");
+      const known = knownDigit(st), flash = async (rounds) => { if (!known) return; await PLAY.flash({ topic: "s" + Math.max(2, Math.min(9, known)), speed: 2.5, rounds }); if (planetFor() && !app.classList.contains("o-tutor")) tShell("Урок със Зори", TB, TB.indexOf("Сигнали") >= 0 ? TB.indexOf("Сигнали") : 1); };
+      if (mode === "new") {
+        if (known) { blk("Загрявка"); await flash(4); }
+        if (pl.reviews.length) { await talk("Да видим дали помниш!", "point");
+          for (const id of pl.reviews) { const s = TU.BY[id]; let good = 0; for (let i = 0; i < 3; i++) { const x = await tItem(s, { quiet: i > 0 }); if (x.ok && x.method) good++; if (x.ok) await missionReward(); sess.items++; } TU.review(st, id, good >= 2, Date.now()); save(); } }
+        await lessonLoop(sess, tries, 16, 3);
+        blk("Игра за ума"); await thinkTask(sess, L, knownDigit(st));
+      } else if (mode === "train") {
+        blk("Сигнали"); await flash(4);
+        if (prevSk.length) { blk("Повторение"); await talk("Да видим дали помниш!", "point"); await practice(prevSk, 3, sess, tries); }
+        blk("Абакус"); if (left) await lessonLoop(sess, tries, sess.items + 10, 1); else await practice(abSk.length ? abSk : mSk.length ? mSk : setSk, 5, sess, tries);
+        if (!sess.paused && Date.now() - sess.t0 > 5 * 60000 && !FAST_ON) { sess.paused = 1; await movePause(); }
+        blk("Игра за ума"); await thinkTask(sess, L, knownDigit(st));
+        const mDone = mSk.filter(s => TU.done(st, s.id)); if (mDone.length && !sess.tired) { blk("Наум"); await talk("Сега сигнали, после наум!", "point"); await flash(2); blk("Наум"); await practice(mDone, 4, sess, tries); }
+      } else if (mode === "check") {
+        blk("Сигнали"); await flash(3);
+        blk("Звездна проверка"); await talk("Звездна проверка! Десет примера – пет на абакуса и пет наум.", "joy");
+        const A = abSk.length ? abSk : mSk.length ? mSk : setSk, B = mSk.length ? mSk : A, pars = {}; let good = 0;
+        for (let i = 0; i < 10; i++) { const s = (i < 5 ? A : B)[i % (i < 5 ? A : B).length]; if (chainK(s) && !pars[s.id]) pars[s.id] = { ...tPar(s.id) };
+          const x = chainK(s) ? await tChain(s, pars[s.id], mindK(s)) : (unTrw(), await tItem(s, { quiet: i > 0 })); sess.items++; if (x.ok) { good++; sess.ok++; burst(); await missionReward(); } else if (MISS) MISS.miss(); }
+        const pass = good >= WEEK.pass; st.lastCheck = Date.now(); (st.checks = st.checks || []).push({ t: st.lastCheck, good, n: L, pass }); sess.check = { good, star: pass };
+        if (pass) { st.passed[L] = Date.now(); st.passedOn = d0; tutorStars(); save(); await talk("Звездичка! Урокът е научен!", "joy"); }
+        else { W.fails = (W.fails || 0) + 1; save(); await talk("Добре се справи! Утре пак ще потренираме и ще опитаме отново.", "joy"); }
+      } else {
+        blk("Сигнали"); await flash(3);
+        blk("Игра за ума"); await thinkTask(sess, L, known);
+        const any = [...Lsk, ...prevSk].filter(s => chainK(s) && TU.done(st, s.id)); if (any.length) { blk("Абакус"); await practice(any, 3, sess, tries); }
       }
-      // игра за награда с текущото движение
-      tStep(5); const gs = TU.BY[cur || "P1"]; if (FAST_ON) {} else if (gs && (gs.kind === "ab" || gs.kind === "mind") && !gs.bro && !gs.teen && !gs.fr && !gs.trans && !gs.pb && !gs.az) await PLAY.fix({ topic: gs.topic || "s4", rounds: 2 }); else if (gs && (gs.bro || gs.teen || gs.fr || gs.trans || gs.pb || gs.az)) await PLAY.flash({ topic: gs.fr || gs.trans || gs.pb || gs.az ? "d99" : "s9", speed: 2.5, rounds: 3 }); else if (known) await PLAY.flash({ topic: "s" + Math.max(2, known), speed: 2.5, rounds: 3 });
       TU.endSession(st, Date.now()); tutorStars();
+      if (mode !== "extra" && !W.days.includes(d0)) { W.days.push(d0); save(); }
       if (sess.tower) { unTrw(); $("#o-work").innerHTML = `<div class="o-towerbig">${towerHtml(sess.tower)}</div>`; await talk("Виж колко висока е кулата ти!", "joy"); }
+      // мисията: днешната част (дни 1–4), а след проверката – финалът (зайчетата палят фенера), после и фенерът на пътеката
+      blk("Мисия"); const stepped = (mode === "new" || mode === "train") && planetFor() ? await missionStep() : false;
       const rep = tutorReport(sess); (P.treports = P.treports || []).push(rep); if (P.treports.length > 60) P.treports.shift(); save();
-      // умението е усвоено днес → оставащите парчета се поставят едно след друго и мисията завършва (зайчетата палят фенера), после и фенерът на пътеката
-      if (planetFor() && (litNow() || unfinKeys().length)) { if (!app.classList.contains("o-onplanet")) tShell("Урок със Зори", TBLOCKS, 5); unTrw(); $("#o-work").innerHTML = "";
-        await missionsFinish([...new Set([...litKeys(), ...unfinKeys()])]); }
-      tStep(6); screenTutorEnd(rep);
+      if (planetFor() && (litNow() || unfinKeys().length)) { if (!app.classList.contains("o-onplanet")) tShell("Урок със Зори", TB, TB.length - 2); unTrw(); $("#o-work").innerHTML = "";
+        await missionsFinish([...new Set([...litKeys(), ...unfinKeys()])], "Урокът е научен! Довършваме мисията!"); }
+      else if (mode === "new" || mode === "train") { const ready = !lessonSkills(L).some(s => !TU.done(st, s.id)) && W.days.length >= WEEK.minDays; if (ready || stepped) await talk(ready ? "Утре е Звездната проверка!" : "Утре – следващата част от мисията!", "joy"); }
+      blk("Край"); screenTutorEnd(rep);
     } catch (e) { if (e !== "stale") throw e; }
   }
   // отчетът след урок (за родителя; същият формат като при другите форми на обучение)
@@ -2038,9 +2111,10 @@
     const nx = TU.plan(st).current, learned = sess.learned.map(id => TU.BY[id].name);
     const tips = ["Похвалете усилието – не само верните отговори.", "Попитайте детето какво е научило днес – нека ви покаже на абакуса.", "Кратко всеки ден е по-добре от дълго веднъж седмично."];
     return { t: now, mins: Math.max(1, Math.round((now - sess.t0) / 6e4)), items: sess.items, ok: sess.ok, learned, next: nx ? TU.BY[nx].name : "модулът е завършен", days: days.size,
-      check: sess.check || null, strategies: sess.strategies, notices: st.notices.filter(n => n.t >= sess.t0).map(n => n.text), tip: tips[(P.treports || []).length % tips.length] };
+      check: sess.check || null, day: sess.mode ? { n: sess.lesson, d: sess.day, mode: sess.mode } : null, think: sess.think || null, strategies: sess.strategies, notices: st.notices.filter(n => n.t >= sess.t0).map(n => n.text), tip: tips[(P.treports || []).length % tips.length] };
   }
   const litNow = () => litKeys().length > 0;
+  const DAYNAME = { new: "нов урок", train: "тренировка", check: "Звездна проверка", extra: "допълнително занятие" };
   function screenTutorEnd(rep) {
     // на планетата детето не вижда екран с цифри (те са в отчета за родителя): Зори се радва с едно изречение, после – на пътеката, където фенерът светва
     // планетата – по урока, който току-що мина (MKEY): след Звездната нощ планът вече сочи следващата, още неготова планета, а детето пак трябва да види своя екран и пътеката
@@ -2054,7 +2128,7 @@
     app.innerHTML = `<div class="o-endbox">${zori("joy")}<div class="o-say"></div>
       <div class="o-gres">Урокът е готов!</div>
       <div class="o-res"><div><b>${rep.ok} от ${rep.items}</b>сам, без помощ</div><div><b>${rep.mins} мин</b>днес</div><div><b>${rep.days} от 5</b>дни тази седмица</div></div>
-      ${rep.learned.length ? `<div class="o-newrec">★ Научи: ${rep.learned.join(" · ")}</div>` : ""}${rep.check ? `<div class="o-newrec">Звездна проверка: ${rep.check.good} от 10${rep.check.star ? " ★" : ""}</div>` : ""}
+      ${rep.learned.length ? `<div class="o-newrec">★ Научи: ${rep.learned.join(" · ")}</div>` : ""}${rep.check ? `<div class="o-newrec">Звездна проверка: ${rep.check.good} от 10${rep.check.star ? " ★" : ""}</div>` : ""}${rep.day && rep.day.n ? `<div class="o-newrec">Урок ${rep.day.n} · ${DAYNAME[rep.day.mode]}${rep.day.mode === "extra" ? "" : ` (ден ${rep.day.d})`}</div>` : ""}
       <div class="o-sbar"><button class="o-sec" id="o-tomap">Към картата</button><button class="o-go" id="o-home">Към обсерваторията</button></div></div>`;
     say(rep.learned.length ? "Браво! Днес научи нещо ново!" : "Браво! Утре продължаваме.", "joy"); burst();
     $("#o-tomap").onclick = () => screenMap(); $("#o-home").onclick = one(() => backHome("tutor"));
@@ -2264,6 +2338,9 @@
     app.querySelectorAll(".dz-gogame").forEach(x => x.onclick = () => runGame(x.dataset.g, JSON.parse(x.dataset.o)));
   }
   window.OBS = { _consts: () => CONST.map(c => c.id), _fr: (id, c) => friendChain(TU.BY[id], c), _teen: (c) => teenChain(c), screenWeek, screenDiary, _zm: { start: (n) => zmStart(HW.lessons.find(x => x.n === n)), end: (n) => zmEnd(HW.lessons.find(x => x.n === n)) }, _diaryPages: () => diaryPages(), _scene: () => SC, _discover: (id) => discover(id), _discPending: () => discPending(), _intro: (n) => { tutorState(); tShell("Урок със Зори", TBLOCKS, 3); return digitIntro(n); }, _trace: (n) => { tutorState(); tShell("Урок със Зори", TBLOCKS, 3); return traceDigit(n); }, _tchain: (id, mind) => { tutorState(); tShell("Урок със Зори", TBLOCKS, 3); return tChain(TU.BY[id], { count: 5, speed: 2 }, mind); }, runTutor, screenParentReport, screenRegion, _track: (k, r, s) => track(k, r, s), _const: (v, r, d) => constSVG(v, r, d), _hw: () => HW, runHw, screenTeacher, _hwComplete: (n) => hwComplete(HW.lessons.find(x => x.n === n)), _countSVG: (v) => countSVG(v), screenHome, screenMap, startMission, screenGames, screenSettings, screenResult, runGame, profile: () => P,
+    _think: (id, n, max) => { tutorState(); TB = TBM.train; tShell("Урок със Зори", TB, 4); thinker().run(id, { n, max }).catch(() => {}); return 1; },
+    _mready: () => !!MDATA, _mfill: (k, f) => { if (!MDATA) return 0; const m = mGet(k); m.filled = f; save(); return 1; },
+    _today: (d) => { window.__today = d || null; return 1; }, _week: () => JSON.stringify({ week: (P.tutor || {}).week, passed: (P.tutor || {}).passed, think: ((P.tutor || {}).think || []).map(x => x.id) }),
     _planet: (ign) => screenPlanet(ign || null), _treasure: () => { screenTreasure(); return 1; }, _fix: () => { PLAY.fix({ topic: "s4", rounds: 2 }).catch(() => {}); return 1; }, _chain: (m) => { tChain(TU.BY.P3, { count: 3, speed: 1.2 }, !!m).catch(() => {}); return 1; }, _lg: () => LG ? LG.k : null, _ready: () => { readyNext(); return 1; }, _mreward: (f) => missionReward(f).catch(() => {}), _mfin: (ks) => missionsFinish(ks).catch(() => {}), _tend: (k) => { MKEY = k; screenTutorEnd({ ok: 1, items: 1, mins: 1, days: 1, learned: [], check: null }); return 1; }, _mkey: (k) => { MKEY = k; return missionOn() ? 1 : 0; }, _miss: () => MISS,
     testFinish: (n, r) => { M = Object.assign({ n, ex: [], par: PAR[n], max: MAXN[n], flash: [5, 6], ab: [3, 4], meth: [3, 4], im: [2, 3], help: 0 }, r || {}); return finish(); } };   // само за проверки
 })();
